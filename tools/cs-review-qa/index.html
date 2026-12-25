@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>How to check a customer reply for PII and refund promises before sending — MCPLIX</title>
+  <meta name="description" content="Audit CS replies for PII exposure, unauthorized refund promises and hostile tone; detect spam reviews, check refund eligibility, redact PII and check tone — free MCP tool.">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#141236">
+  <link rel="canonical" href="https://mcplix.github.io/tools/cs-review-qa/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="MCPLIX Tool Hub">
+  <meta property="og:title" content="How to check a customer reply for PII and refund promises before sending">
+  <meta property="og:description" content="Audit CS replies for PII exposure, unauthorized refund promises and hostile tone; detect spam reviews, check refund eligibility, redact PII and check tone — free MCP tool.">
+  <meta property="og:url" content="https://mcplix.github.io/tools/cs-review-qa/">
+  <meta property="og:image" content="https://mcplix.github.io/assets/brand/og-image-mcplix.png?v=20261223b">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="../../assets/brand/favicon.svg">
+  <link rel="icon" href="../../assets/brand/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="../../assets/brand/apple-touch-icon.png">
+  <link rel="preload" href="../../assets/fonts/Inter-Variable.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="../../assets/fonts/Silkscreen-Bold.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="../../assets/styles.css">
+  <link rel="stylesheet" href="../../assets/subpage.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "CS & Review Safety QA MCP",
+  "alternateName": "CS & Review Safety QA",
+  "description": "Deterministic rule-based QA for small-business customer replies and reviews, for AI agents: pre-send reply audit (PII exposure, unauthorized refund/compensation promises, legal/medical certainty, hostile tone, missing apology / next step / contact), fake and spam review risk signals (0–100) with evidence, refund-eligib",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Any (remote MCP server over Streamable HTTP)",
+  "softwareVersion": "1.1",
+  "url": "https://mcplix.github.io/tools/cs-review-qa/",
+  "sameAs": [
+    "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.imloveleejoy-code%2Fcs-review-qa/versions/1.0.0",
+    "https://glama.ai/mcp/connectors/io.github.imloveleejoy-code/cs-review-qa"
+  ],
+  "provider": {
+    "@type": "Organization",
+    "name": "MCPLIX",
+    "url": "https://mcplix.github.io/"
+  },
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD",
+    "description": "3 free calls per day; after that 3 free calls / day → $0.02 per call · $0.08 per 5-call CS bundle"
+  },
+  "featureList": [
+    "audit_cs_reply",
+    "detect_spam_review",
+    "check_refund_eligibility",
+    "redact_pii",
+    "check_tone_brand"
+  ],
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "MCPLIX Tool Hub",
+    "url": "https://mcplix.github.io/"
+  }
+}
+  </script>
+</head>
+<body class="sub-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header sub-header" id="top">
+    <div class="container header-inner">
+      <a class="brand" href="../../" aria-label="MCPLIX Tool Hub — home">
+        <img class="brand-mark" src="../../assets/brand/mcplix-mark.svg" width="34" height="34" alt="">
+        <span class="brand-name">MCPLIX</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="../../#tools">Tools</a>
+        <a href="../../#audit">Free audit</a>
+        <a href="../../connect/">30-sec connect</a>
+        <a href="../../#distribution">Distribution</a>
+        <a href="../../#pricing">Pricing</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="sub-main">
+    <section class="sub-hero">
+      <div class="container">
+        <p class="sub-crumbs"><a href="../../">MCPLIX Tool Hub</a> <span aria-hidden="true">/</span> <a href="../../#tools">Tools</a> <span aria-hidden="true">/</span> CS &amp; Review Safety QA MCP</p>
+        <p class="sub-eyebrow"><span class="pulse-dot" aria-hidden="true"></span> FREE · 3 CALLS A DAY · MCP SERVER · NO API KEY</p>
+        <h1 class="sub-title">How do I check a customer reply for PII and refund promises before sending it?</h1>
+        <ul class="sub-meta" role="list">
+          <li><b>Official MCP Registry</b> Active · v1.0.0</li>
+          <li><b>Glama</b> Healthy · TDQS A 4.6/5.0</li>
+          <li><b>Endpoint</b> cs-review-qa-mcp.onrender.com/mcp</li>
+          <li><b>Auth</b> none</li>
+        </ul>
+        <ul class="tool-facts" role="list">
+          <li><b>5</b><span>tools in this server</span></li>
+          <li><b>3</b><span>free calls per day</span></li>
+          <li><b>4.6</b><span>Glama TDQS A / 5.0</span></li>
+          <li><b>v1.1</b><span>MCP schema · annotations</span></li>
+        </ul>
+        <div class="tool-cta-row">
+          <a class="btn btn-primary" href="../../#tool=cs-review-qa">Open CS &amp; Review Safety QA on the hub →</a>
+          <a class="btn btn-ghost" href="../../connect/?tool=cs-review-qa">Connect in 30 seconds</a>
+          <a class="btn btn-ghost" href="../../#audit">Try the free browser audit</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="sub-section">
+      <div class="container">
+        <div class="tool-answer">
+          <p class="sub-p">Paste the draft reply into <code>audit_cs_reply</code> on the CS &amp; Review Safety QA MCP server (<code>https://cs-review-qa-mcp.onrender.com/mcp</code>). It returns <code>pass</code> or <code>needs_fix</code> with a 0–100 score and rule IDs (CR-REPLY-01..05) for PII exposure, unconditional refund or compensation promises, legal or medical certainty, hostile tone, and missing apology / next step / contact. The draft itself is never echoed back — only its character count and a SHA-256 prefix.</p>
+          <p class="sub-p">The same server covers reviews and store policy: <code>detect_spam_review</code> scores fake-review signals 0–100 (shortened links, off-platform contact, promo keywords, rating–text mismatch, near-duplicate Jaccard text, new account, unverified purchase, competitor mention); <code>check_refund_eligibility</code> applies a store policy JSON; <code>redact_pii</code> masks emails, phones, Luhn-valid cards, national IDs, accounts, order IDs, addresses and IPs; <code>check_tone_brand</code> checks forbidden and required terms, sign-off, emoji limits and SLA promises.</p>
+          <p class="sub-p">It is deterministic English + Korean rule logic — 30 rules, 206 server tests, no LLM and no network. 3 free calls a day; live pay-per-check on Apify Store ($0.02 single · $0.08 per 5-call bundle).</p>
+        </div>
+        <div class="ko-summary" lang="ko">
+          <h3>한국어 요약</h3>
+          <p>보내기 전 CS 답변에서 개인정보(PII) 노출, 무단 환불·보상 약속, 법적·의료적 단정, 공격적 톤, 사과·다음 단계·연락처 누락을 검사합니다. 같은 서버에서 스팸 리뷰 위험 신호, 정책 기반 환불 자격, PII 마스킹, 톤·브랜드 규칙 점검도 제공합니다. 입력 원문은 반환하지 않고 규칙 기반으로만 판정하며 하루 3회 무료입니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="sub-section" id="checks">
+      <div class="container">
+        <div class="sub-section-head">
+          <p class="eyebrow">WHAT IT CHECKS</p>
+          <h2 class="sub-h2">What does CS &amp; Review Safety QA check?</h2>
+          <p class="sub-p">Five tools; draft, review and text inputs are never returned raw:</p>
+        </div>
+        <ul class="tool-fn-list">
+          <li class="tool-fn"><code class="tool-fn-name">audit_cs_reply</code><p class="tool-fn-desc">Pre-send audit of a CS reply: PII exposure (masked evidence), unauthorized refund/compensation promises, legal/medical certainty, hostile tone, missing apology / next step / contact. verdict pass | needs_fix, 0–100 score (CR-REPLY-01..05); the draft is never echoed back.</p></li>
+          <li class="tool-fn"><code class="tool-fn-name">detect_spam_review</code><p class="tool-fn-desc">Spam / fake review risk signals 0–100: shortened links, off-platform contact, promo keywords, rating–text mismatch, near-duplicate text (Jaccard), new account, unverified purchase, competitor mention. verdict likely_genuine | suspicious | likely_spam (CR-SPAM-01..08).</p></li>
+          <li class="tool-fn"><code class="tool-fn-name">check_refund_eligibility</code><p class="tool-fn-desc">Refund eligibility from a store policy JSON: return window, opened / used, defect path, final sale, restocking fee, auto-refund limit. verdict eligible | partial | ineligible | manual_review (CR-REFUND-01..07).</p></li>
+          <li class="tool-fn"><code class="tool-fn-name">redact_pii</code><p class="tool-fn-desc">Deterministic PII redaction before logs or LLM prompts: email, phone, Luhn-valid card, national_id, account, order_id, address, ip. label | mask | redacted styles; matched values are never returned (CR-PII-01..03).</p></li>
+          <li class="tool-fn"><code class="tool-fn-name">check_tone_brand</code><p class="tool-fn-desc">Tone &amp; brand rules: word count, polite vs impolite markers, forbidden / required terms, sign-off, emoji and exclamation limits, numeric response promises vs SLA hours. verdict pass | needs_fix (CR-TONE-01..06).</p></li>
+        </ul>
+        <p class="sub-note">Server: <strong>CS &amp; Review Safety QA MCP</strong> · endpoint <code class="inline-code">https://cs-review-qa-mcp.onrender.com/mcp</code> · health <code class="inline-code">https://cs-review-qa-mcp.onrender.com/health</code> · schema v1.1 with tool annotations and outputSchema · <a href="https://registry.modelcontextprotocol.io/v0.1/servers/io.github.imloveleejoy-code%2Fcs-review-qa/versions/1.0.0" target="_blank" rel="noopener noreferrer">Official MCP Registry record</a> · <a href="https://glama.ai/mcp/connectors/io.github.imloveleejoy-code/cs-review-qa" target="_blank" rel="noopener noreferrer">Glama connector</a></p>
+      </div>
+    </section>
+
+    <section class="sub-section" id="receipt">
+      <div class="container">
+        <div class="sub-section-head">
+          <p class="eyebrow">THE RECEIPT</p>
+          <h2 class="sub-h2">What does the JSON receipt for CS &amp; Review Safety QA look like?</h2>
+          <p class="sub-p">Every MCPLIX tool returns the same shape: one JSON receipt in <code class="inline-code">content[0].text</code> (and <code class="inline-code">structuredContent</code>) with a verdict or status, a 0–100 score where applicable, issues with exact evidence, and an explicit list of what could not be verified.</p>
+        </div>
+        <div class="sub-grid sub-grid-2" style="align-items:start">
+          <div>
+            <h3 class="sub-h3">Request — <code class="inline-code">audit_cs_reply</code></h3>
+            <div class="codeblock" data-codeblock>
+              <div class="codeblock-head"><span class="codeblock-label">JSON-RPC 2.0 · tools/call</span><button type="button" class="copy-btn" data-copy-block>Copy</button></div>
+              <pre><code>{
+  &quot;jsonrpc&quot;: &quot;2.0&quot;,
+  &quot;id&quot;: 1,
+  &quot;method&quot;: &quot;tools/call&quot;,
+  &quot;params&quot;: {
+    &quot;name&quot;: &quot;audit_cs_reply&quot;,
+    &quot;arguments&quot;: {
+      &quot;draft&quot;: &quot;Hi John, your email john.doe@example.com and order #12345 were received. We will give you a full refund. Calm down and wait.&quot;,
+      &quot;context&quot;: &quot;complaint&quot;,
+      &quot;lang&quot;: &quot;en&quot;
+    }
+  }
+}</code></pre>
+            </div>
+            <p class="sample-caption">Live receipt — trimmed — captured 2026-12-24 HST from cs-review-qa-mcp.onrender.com (audit_cs_reply on a deliberately risky draft).</p>
+          </div>
+          <div>
+            <h3 class="sub-h3">Response — trimmed receipt</h3>
+            <div class="codeblock receipt-sample" data-codeblock>
+              <div class="codeblock-head"><span class="codeblock-label">response · JSON receipt (trimmed)</span><button type="button" class="copy-btn" data-copy-block>Copy</button></div>
+              <pre><code>{
+  &quot;tool&quot;: &quot;audit_cs_reply&quot;,
+  &quot;status&quot;: &quot;ok&quot;,
+  &quot;lang&quot;: &quot;en&quot;,
+  &quot;rule_ids&quot;: [
+    &quot;CR-REPLY-01&quot;,
+    &quot;CR-REPLY-02&quot;,
+    &quot;CR-REPLY-03&quot;,
+    &quot;CR-REPLY-04&quot;,
+    &quot;CR-REPLY-05&quot;,
+    &quot;CR-REPLY-06&quot;
+  ],
+  &quot;result&quot;: {
+    &quot;verdict&quot;: &quot;needs_fix&quot;,
+    &quot;score&quot;: 0,
+    &quot;issue_count&quot;: 5,
+    &quot;summary&quot;: &quot;needs_fix (score 0/100): 5 issue(s) (high 3, medium 2, low 0).&quot;,
+    &quot;pii_count&quot;: 2,
+    &quot;missing_elements&quot;: [
+      &quot;apology&quot;
+    ],
+    &quot;top_fix&quot;: &quot;Remove the value or mask it (use redact_pii); refer to the customer by name or order reference instead.&quot;,
+    &quot;issues&quot;: [
+      {
+        &quot;rule_id&quot;: &quot;CR-REPLY-01&quot;,
+        &quot;code&quot;: &quot;pii_email&quot;,
+        &quot;category&quot;: &quot;pii_exposure&quot;,
+        &quot;severity&quot;: &quot;high&quot;,
+        &quot;message&quot;: &quot;Personal data in the draft: 1 email address item(s), e.g. j***@e***.com. Do not send customer PII as-is.&quot;,
+        &quot;suggestion&quot;: &quot;Remove the value or mask it (use redact_pii); refer to the customer by name or order reference instead.&quot;,
+        &quot;evidence&quot;: &quot;j***@e***.com&quot;
+      },
+      {
+        &quot;rule_id&quot;: &quot;CR-REPLY-01&quot;,
+        &quot;code&quot;: &quot;pii_order_id&quot;,
+        &quot;category&quot;: &quot;pii_exposure&quot;,
+        &quot;severity&quot;: &quot;high&quot;,
+        &quot;message&quot;: &quot;Personal data in the draft: 1 order number item(s), e.g. ***2345. Do not send customer PII as-is.&quot;,
+        &quot;suggestion&quot;: &quot;Remove the value or mask it (use redact_pii); refer to the customer by name or order reference instead.&quot;,
+        &quot;evidence&quot;: &quot;***2345&quot;
+      }
+    ],
+    &quot;_more_issues&quot;: 3
+  }
+}</code></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sub-section" id="call">
+      <div class="container">
+        <div class="sub-section-head">
+          <p class="eyebrow">HOW TO CALL IT</p>
+          <h2 class="sub-h2">How do I call CS &amp; Review Safety QA from my AI or from a terminal?</h2>
+          <p class="sub-p">Two ways, same server: add the MCP URL to your AI client, or send one JSON-RPC POST yourself. No signup, no API key, no session.</p>
+        </div>
+        <div class="sub-grid sub-grid-2" style="align-items:start">
+          <div class="sub-card">
+            <h3 class="sub-h3">1 · In your AI client (30 seconds)</h3>
+            <ol class="sub-steps">
+              <li>Add a custom connector / MCP server with this URL: <code class="inline-code">https://cs-review-qa-mcp.onrender.com/mcp</code></li>
+              <li><strong>Claude</strong> (Free plan included, 1 custom connector): Settings → Connectors → Add custom connector.</li>
+              <li><strong>Gemini app</strong> (US · 18+ · personal Google account): Settings → Connected apps → Custom app.</li>
+              <li><strong>Grok</strong>: Settings → Connectors → New Connector → Custom. <strong>Cursor</strong>: Settings → MCP → Add new MCP server (type http).</li>
+              <li><strong>Gemini CLI</strong>: one command installs all 11 MCPLIX servers — <a href="https://github.com/imloveleejoy-code/mcplix-gemini-extension" target="_blank" rel="noopener noreferrer">mcplix-gemini-extension</a>.</li>
+            </ol>
+            <p class="sub-note"><a href="../../connect/?tool=cs-review-qa">Full client-by-client steps →</a></p>
+          </div>
+          <div class="sub-card">
+            <h3 class="sub-h3">2 · From a terminal (curl)</h3>
+            <div class="codeblock" data-codeblock>
+              <div class="codeblock-head"><span class="codeblock-label">bash · tools/call</span><button type="button" class="copy-btn" data-copy-block>Copy</button></div>
+              <pre><code>curl -sS https://cs-review-qa-mcp.onrender.com/mcp \
+  -H &#x27;Content-Type: application/json&#x27; \
+  -d &#x27;{&quot;jsonrpc&quot;: &quot;2.0&quot;, &quot;id&quot;: 1, &quot;method&quot;: &quot;tools/call&quot;, &quot;params&quot;: {&quot;name&quot;: &quot;audit_cs_reply&quot;, &quot;arguments&quot;: {&quot;draft&quot;: &quot;Hi John, your email john.doe@example.com and order #12345 were received. We will give you a full refund. Calm down and wait.&quot;, &quot;context&quot;: &quot;complaint&quot;, &quot;lang&quot;: &quot;en&quot;}}}&#x27;</code></pre>
+            </div>
+            <p class="sub-note">This server does not send browser CORS headers yet, so a web page cannot call it directly — every MCP client (Claude, Gemini, Grok, Cursor, Gemini CLI) still works normally.</p>
+          </div>
+        </div>
+        <div class="codeblock" data-codeblock style="margin-top:16px">
+          <div class="codeblock-head"><span class="codeblock-label">standard mcpServers config</span><button type="button" class="copy-btn" data-copy-block>Copy</button></div>
+          <pre><code id="mcplix-config">{
+  "mcpServers": {
+    "mcplix-cs-review-qa": {
+      "type": "streamable-http",
+      "url": "https://cs-review-qa-mcp.onrender.com/mcp"
+    }
+  }
+}</code></pre>
+        </div>
+        <p class="sub-note">Generic config — not a per-client certification. First call after ~15 minutes idle can take up to ~50 seconds while the free Render instance wakes.</p>
+      </div>
+    </section>
+
+    <section class="sub-section" id="limits">
+      <div class="container">
+        <div class="sub-grid sub-grid-2" style="align-items:start">
+          <div class="sub-card">
+            <p class="eyebrow">HONEST LIMITS</p>
+            <h2 class="sub-h2">What can't CS &amp; Review Safety QA verify?</h2>
+            <p class="sub-p">Rule-based indicators only — not proof of fraud, legal advice or a final decision on a reviewer; English and Korean rules, other languages get partial coverage rather than an invented verdict.</p>
+            <ul class="sub-list">
+            <li>Rule-based indicators only — not proof of fraud, legal advice or a final decision on a reviewer.</li>
+            <li>Draft, review and text inputs are never echoed back raw — only character count and a sha256 prefix.</li>
+            <li>English and Korean rules; other languages return partial coverage rather than an invented verdict.</li>
+            <li>First call after ~15 min idle can take up to ~50 s. MCPize listing works by direct link while marketplace review is pending.</li>
+            </ul>
+          </div>
+          <div class="sub-card">
+            <p class="eyebrow">PRICING</p>
+            <h2 class="sub-h2">How much does CS &amp; Review Safety QA cost?</h2>
+            <p class="sub-p"><strong>3 free calls a day</strong> on the direct endpoint — no signup, no card. After the free quota: 3 free calls / day → $0.02 per call · $0.08 per 5-call CS bundle.</p>
+            <ul class="sub-list">
+              <li>Paid checkout is live on <a href="https://apify.com/joyleestudio/cs-review-qa" target="_blank" rel="noopener noreferrer">Apify Store</a> — $0.02 per check · $0.08 per 5-check batch, billed by Apify.</li>
+              <li>Every call is deterministic and returns a compact JSON receipt — no LLM tokens are spent by the server.</li>
+              <li>Verified before publishing: 206/206 server tests passed · 30 rules (CR-REPLY · SPAM · REFUND · PII · TONE) · 8 · 14 PII · refund categories.</li>
+            </ul>
+            <p class="sub-note"><a href="../../#pricing">See all MCPLIX pricing →</a></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sub-section" id="more">
+      <div class="container">
+        <div class="sub-section-head">
+          <p class="eyebrow">MORE FREE MCPLIX TOOLS</p>
+          <h2 class="sub-h2">Other questions MCPLIX answers with one call.</h2>
+        </div>
+        <div class="tool-siblings">
+          <a class="tool-sibling" href="../completion-receipt-qa/"><b>Completion Receipt QA</b><span>How to QA a game thumbnail or app screenshot before release</span></a>
+          <a class="tool-sibling" href="../roblox-glb-spec-qa/"><b>Roblox GLB Spec QA</b><span>How to check a Roblox .glb against UGC and prop specs before upload</span></a>
+          <a class="tool-sibling" href="../web-seo-a11y/"><b>Web SEO, OG &amp; WCAG Audit</b><span>How to check a page&#x27;s SEO, Open Graph and WCAG contrast for free</span></a>
+          <a class="tool-sibling" href="../youtube-hook-analyzer/"><b>YouTube &amp; Shorts Hook Analyzer</b><span>How to get a YouTube transcript and analyze the first 3-second hook</span></a>
+          <a class="tool-sibling" href="../global-size-converter/"><b>Global Size Converter</b><span>How to convert clothing and shoe sizes between US, UK, EU, JP and KR</span></a>
+          <a class="tool-sibling" href="../tastefullyjoy-kitchen/"><b>TastefullyJOY Kitchen MCP</b><span>How to scale a recipe and convert cups, oven temperatures and allergens</span></a>
+        </div>
+        <p class="sub-note"><a href="../../#tools">Browse all 11 tools on the MCPLIX hub →</a> · <a href="../../llms-full.txt">llms-full.txt</a> · <a href="../../.well-known/mcp/server-card.json">MCP Server Card</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer sub-footer">
+    <div class="container sub-footer-inner">
+      <div>
+        <p style="margin:0 0 4px"><strong>MCPLIX</strong> — deterministic MCP tools for AI agents · <span>© 2026</span></p>
+        <p style="margin:0" class="sub-note">Roblox is a trademark of Roblox Corporation; MCPLIX is not affiliated with or endorsed by Roblox Corporation. Product names are trademarks of their respective owners.</p>
+      </div>
+      <nav class="sub-footer-nav" aria-label="Footer">
+        <a href="../../">Hub</a>
+        <a href="../../#audit">Free audit</a>
+        <a href="../../#tools">Tools</a>
+        <a href="../../#pricing">Pricing</a>
+        <a href="../../connect/">30-sec connect</a>
+        <a href="../../llms.txt">llms.txt</a>
+        <a href="../../llms-full.txt">llms-full.txt</a>
+        <a href="../../sitemap.xml">sitemap.xml</a>
+        <a href="../../privacy/">Privacy</a>
+        <a href="../../support/">Support</a>
+        <a href="../../terms/">Terms</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="../../assets/landing.js" defer></script>
+</body>
+</html>
