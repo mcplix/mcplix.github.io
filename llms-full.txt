@@ -40,7 +40,7 @@
 | 8 | CS & Review Safety QA MCP | https://cs-review-qa-mcp.onrender.com/mcp | 5 | 3 | commerce | `io.github.imloveleejoy-code/cs-review-qa` active v1.0.0 | A 4.6/5.0 |
 | 9 | Roblox UGC Policy QA MCP | https://roblox-ugc-policy-mcp.onrender.com/mcp | 5 | 3 | qa-dev | `io.github.imloveleejoy-code/roblox-ugc-policy` active v1.0.0 | A 4.5/5.0 |
 | 10 | Grain by Joy Woodworking MCP | https://grain-woodworking-mcp.onrender.com/mcp | 5 | 3 | woodworking | `io.github.imloveleejoy-code/grain-woodworking` active v1.0.0 | A 4.6/5.0 |
-| 11 | Review Collector Guard MCP | https://review-collector-guard-mcp.onrender.com/mcp | 4 | 3 | commerce | `io.github.imloveleejoy-code/review-collector-guard` active v1.0.0 | auto-import pending |
+| 11 | Review Collector Guard MCP | https://review-collector-guard-mcp.onrender.com/mcp | 4 | 3 | commerce | `io.github.imloveleejoy-code/review-collector-guard` active v1.0.0 | A 4.4/5.0 |
 
 ## Servers in detail
 
@@ -974,7 +974,7 @@
 - Try on hub (drawer deep link): https://mcplix.github.io/#tool=review-collector-guard
 - Connect: https://mcplix.github.io/connect/?tool=review-collector-guard
 - Registry: `io.github.imloveleejoy-code/review-collector-guard` v1.0.0 · active · published 2026-12-24T23:14:41.491646Z · https://registry.modelcontextprotocol.io/v0.1/servers/io.github.imloveleejoy-code%2Freview-collector-guard/versions/1.0.0
-- Glama: auto-import pending (published to the Official MCP Registry; no Glama test or TDQS yet) · https://glama.ai/mcp/connectors/io.github.imloveleejoy-code/review-collector-guard
+- Glama: Healthy · ownership verified · uptime 100.0% · TDQS A 4.4/5.0 · https://glama.ai/mcp/connectors/io.github.imloveleejoy-code/review-collector-guard
 - Tagline: Deterministic review-request compliance: 16-rule RC gate, legal sequence planner, EN/KO templates and happy-moment send-time score.
 - Description: Deterministic, rule-based compliance toolkit for review requests and review incentives, built for local businesses and AI agents: (1) check_incentive_compliance wraps the RC-001..RC-016 engine over a 4-mode x 5-channel matrix (own_site, google, yelp, amazon, shop_app) — sentiment-conditioned rewards, implied positive wording, missing disclosure badge, selective solicitation / review gating, rewards for editing or removing reviews, fake/guaranteed reviews, in-store pressure, undisclosed insiders, Korean economic disclosure, quiet hours, the 30-day 4-message frequency cap and missing opt-out — returning verdict (block / needs_fix / unverified / allow_with_disclosure / allow), a safe rewrite and required badge text in EN/KO; (2) plan_review_sequence turns an order or visit event into a legal multi-touch sequence (delay table, local 10:00-19:30 window, quiet hours 20:00-09:00, reminders T+24h / T+72h / T+7d, stop rules) with channel reward locks applied automatically; (3) get_legal_templates returns copy-paste EN/KO templates for cafe, local_service, ecommerce, salon and digital x own_site, google, yelp, amazon and shop_app with the mandatory disclosure badge and do-not-say examples (every template passes the RC engine); (4) score_send_timing scores the best send time with a 30-day 4-message frequency-cap hold. Every receipt carries receipt_hash, legal_disclaimer {en, ko} and honest_limits {en, ko}; message text and intake URLs are never echoed back. Pure Python stdlib, no LLM, no network, 3 free calls a day, no paid plans. Rule-based reference only — not legal advice.
 - Category: commerce · channels: direct · schema v1.1 (annotations + outputSchema)
@@ -1074,7 +1074,7 @@
 
 ## Honest status
 - Official MCP Registry: 11/11 active, v1.0.0, isLatest true.
-- Glama: 10 of 11 Healthy, ownership verified via GitHub, uptime 100.0%, TDQS grade A (3.9–4.6 / 5.0); 1 auto-import pending (review-collector-guard).
+- Glama: 11/11 Healthy, ownership verified via GitHub, uptime 100.0%, TDQS grade A (3.9–4.6 / 5.0); review-collector-guard auto-imported and scored on 2026-12-25 (A 4.4/5.0).
 - MCPize: 5 live (3 listed, 2 in review by direct link); Free plan 5-server cap reached.
 - Apify Store: 4 tools live with pay-per-check checkout ($0.02 single · $0.08 per 5-check batch).
 - 0 external users yet; no user counts, reviews or revenue are claimed. Free tier: 3 calls a day on every tool.

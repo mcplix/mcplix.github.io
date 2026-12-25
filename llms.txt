@@ -11,13 +11,13 @@
 - Gemini CLI extension (all 11 servers in one install): https://github.com/imloveleejoy-code/mcplix-gemini-extension
 - Privacy: https://mcplix.github.io/privacy/ · Support: https://mcplix.github.io/support/ · Terms: https://mcplix.github.io/terms/
 - Sitemap: https://mcplix.github.io/sitemap.xml
-- Current totals: 11 tools — all 11 live. Every tool gives 3 free calls a day, no card required. Official MCP Registry: 11/11 Active (v1.0.0). Glama: 10 of 11 connectors Healthy (ownership verified · uptime 100.0% · TDQS grade A, 3.9–4.6 / 5.0); 1 connector (Review Collector Guard) is auto-import pending after its Dec 24 UTC Registry publish. MCPize: 5 Live — 3 listed in the marketplace (Completion Receipt QA, Roblox GLB Spec QA, Web SEO OG & WCAG Audit) and 2 working by direct link while marketplace review is pending (Invoice & Receipt QA, CS & Review Safety QA). Apify Store: 4 Paid Live — Invoice & Receipt QA, CS & Review Safety QA, Web SEO OG & WCAG Audit and Roblox GLB Spec QA at $0.02 per single check · $0.08 per 5-check batch (billed by Apify). Pricing: the 9 standard tools are $0.02 per single check · $0.08 per 5-check batch, Completion Receipt QA is priced per image at $0.90 per image · $4.50 per 5-image bundle (MCPize listing) — not the $0.02 per-call rate, and Review Collector Guard is free only (3 calls a day per client key, no paid plans or checkout links). MCP schema: v1.1 — tool annotations and outputSchema on every tool.
+- Current totals: 11 tools — all 11 live. Every tool gives 3 free calls a day, no card required. Official MCP Registry: 11/11 Active (v1.0.0). Glama: 11/11 connectors Healthy (ownership verified · uptime 100.0% · TDQS grade A, 3.9–4.6 / 5.0). MCPize: 5 Live — 3 listed in the marketplace (Completion Receipt QA, Roblox GLB Spec QA, Web SEO OG & WCAG Audit) and 2 working by direct link while marketplace review is pending (Invoice & Receipt QA, CS & Review Safety QA). Apify Store: 4 Paid Live — Invoice & Receipt QA, CS & Review Safety QA, Web SEO OG & WCAG Audit and Roblox GLB Spec QA at $0.02 per single check · $0.08 per 5-check batch (billed by Apify). Pricing: the 9 standard tools are $0.02 per single check · $0.08 per 5-check batch, Completion Receipt QA is priced per image at $0.90 per image · $4.50 per 5-image bundle (MCPize listing) — not the $0.02 per-call rate, and Review Collector Guard is free only (3 calls a day per client key, no paid plans or checkout links). MCP schema: v1.1 — tool annotations and outputSchema on every tool.
 
 ## Registry & verification
 
 - Official MCP Registry — 11/11 Active · version 1.0.0 · isLatest true · Streamable HTTP remotes · published 2026-12-22 06:21 UTC (five tools) · TastefullyJOY Kitchen published 22:11 UTC · Invoice & Receipt QA and CS & Review Safety QA published 23:26 UTC · Roblox UGC Policy QA and Grain by Joy Woodworking published 23:37 UTC · Review Collector Guard published 2026-12-24 23:14 UTC · namespace io.github.imloveleejoy-code/*
   - Search: https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.imloveleejoy-code
-- Glama — 10 of 11 connector listings Healthy · uptime 100.0% · ownership verified via GitHub · TDQS grade A on all ten with a score (completion-receipt-qa 3.9 · roblox-glb-spec-qa 4.3 · web-seo-a11y 4.4 · youtube-transcript-hook 4.0 · global-size-converter 4.2 · tastefullyjoy-kitchen 4.1 · invoice-receipt-qa 4.6 · cs-review-qa 4.6 · roblox-ugc-policy 4.5 · grain-woodworking 4.6 — out of 5.0). review-collector-guard is auto-import pending (no test or TDQS yet).
+- Glama — 11/11 connector listings Healthy · uptime 100.0% · ownership verified via GitHub · TDQS grade A on all eleven with a score (completion-receipt-qa 3.9 · roblox-glb-spec-qa 4.3 · web-seo-a11y 4.4 · youtube-transcript-hook 4.0 · global-size-converter 4.2 · tastefullyjoy-kitchen 4.1 · invoice-receipt-qa 4.6 · cs-review-qa 4.6 · roblox-ugc-policy 4.5 · grain-woodworking 4.6 · review-collector-guard 4.4 — out of 5.0).
   - Namespace: https://glama.ai/mcp/connectors?query=imloveleejoy-code
 - MCP server schema — v1.1 on all 11 services: tool annotations (title, readOnlyHint, destructiveHint, idempotentHint, openWorldHint), outputSchema on every tool, GET /llms.txt, GET /.well-known/mcp/server-card.json, input examples and a per-IP rate limiter.
 
@@ -172,7 +172,7 @@
 - ID: review-collector-guard · Slug: review-collector-guard
 - Status: live (direct MCP endpoint, free only) · Schema v1.1 (annotations + outputSchema)
 - Official MCP Registry: `io.github.imloveleejoy-code/review-collector-guard` — Active · v1.0.0 — https://registry.modelcontextprotocol.io/v0.1/servers/io.github.imloveleejoy-code%2Freview-collector-guard/versions/1.0.0
-- Glama connector (auto-import pending — no test or TDQS yet): https://glama.ai/mcp/connectors/io.github.imloveleejoy-code/review-collector-guard
+- Glama connector (Healthy · ownership verified · TDQS A 4.4/5.0): https://glama.ai/mcp/connectors/io.github.imloveleejoy-code/review-collector-guard
 - MCP endpoint: https://review-collector-guard-mcp.onrender.com/mcp
 - Health: https://review-collector-guard-mcp.onrender.com/health
 - Server card: https://review-collector-guard-mcp.onrender.com/.well-known/mcp/server-card.json
@@ -202,7 +202,7 @@ Each guide carries the direct answer, the tool list, a real trimmed JSON receipt
 ## Distribution
 
 - Official MCP Registry (Free Community Registry): 11/11 Active — https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.imloveleejoy-code
-- Glama: 10 of 11 connectors Healthy (uptime 100.0%), ownership verified via GitHub, TDQS grade A on all ten (3.9–4.6 / 5.0); 1 auto-import pending (review-collector-guard) — https://glama.ai/mcp/connectors?query=imloveleejoy-code
+- Glama: 11/11 connectors Healthy (uptime 100.0%), ownership verified via GitHub, TDQS grade A on all eleven (3.9–4.6 / 5.0) — https://glama.ai/mcp/connectors?query=imloveleejoy-code
 - MCPize: https://mcpize.com — 5 servers live: 3 listed (completionreceiptqa, robloxglbqamcp, webseoa11y) and 2 by direct link with marketplace review pending (invoicereceiptqa, csreviewqa).
 - MCPLIX Tool Hub: this site — all 11 tools, plain pricing, live status and one-click connect configs for Claude Desktop, Cursor and any MCP client.
 - Apify Store — live pay-per-check checkout ($0.02 per single check · $0.08 per 5-check batch, billed by Apify):
