@@ -1,0 +1,1 @@
+# disable Jekyll processing so .well-known and all static files are served as-is
