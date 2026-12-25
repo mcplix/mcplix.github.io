@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>How to scale a recipe and convert cups, oven temperatures and allergens — MCPLIX</title>
+  <meta name="description" content="Non-linear recipe scaling (salt m^0.75, spice m^0.85), 5-country cup systems, oven/air-fryer/microwave conversion, US/KR/EU allergen cross-check and kimchi salt % — free MCP.">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#141236">
+  <link rel="canonical" href="https://mcplix.github.io/tools/tastefullyjoy-kitchen/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="MCPLIX Tool Hub">
+  <meta property="og:title" content="How to scale a recipe and convert cups, oven temperatures and allergens">
+  <meta property="og:description" content="Non-linear recipe scaling (salt m^0.75, spice m^0.85), 5-country cup systems, oven/air-fryer/microwave conversion, US/KR/EU allergen cross-check and kimchi salt % — free MCP.">
+  <meta property="og:url" content="https://mcplix.github.io/tools/tastefullyjoy-kitchen/">
+  <meta property="og:image" content="https://mcplix.github.io/assets/brand/og-image-mcplix.png?v=20261223b">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="../../assets/brand/favicon.svg">
+  <link rel="icon" href="../../assets/brand/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="../../assets/brand/apple-touch-icon.png">
+  <link rel="preload" href="../../assets/fonts/Inter-Variable.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="../../assets/fonts/Silkscreen-Bold.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="../../assets/styles.css">
+  <link rel="stylesheet" href="../../assets/subpage.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "TastefullyJOY Kitchen MCP",
+  "alternateName": "TastefullyJOY Kitchen",
+  "description": "Deterministic kitchen calculator for AI agents: non-linear recipe scaling (salt and salty seasonings m^0.75, spice/garlic m^0.85, pan oil m^0.8, sweetener m^0.95, leavening m^0.9, whole counts snapped to 0.5, to-taste never scaled), 5-country cup systems (US 236.588 ml · UK/metric 250 ml · AU 250 ml + 20 ml tbsp · KR·J",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any (remote MCP server over Streamable HTTP)",
+  "softwareVersion": "1.1",
+  "url": "https://mcplix.github.io/tools/tastefullyjoy-kitchen/",
+  "sameAs": [
+    "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.imloveleejoy-code%2Ftastefullyjoy-kitchen/versions/1.0.0",
+    "https://glama.ai/mcp/connectors/io.github.imloveleejoy-code/tastefullyjoy-kitchen"
+  ],
+  "provider": {
+    "@type": "Organization",
+    "name": "MCPLIX",
+    "url": "https://mcplix.github.io/"
+  },
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD",
+    "description": "3 free calls per day; after that 3 free calls / day → $0.02 per call · $0.08 per 5-call kitchen bundle"
+  },
+  "featureList": [
+    "scale_recipe",
+    "convert_cooking_unit",
+    "convert_appliance",
+    "decode_allergens",
+    "calc_kimchi_salt"
+  ],
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "MCPLIX Tool Hub",
+    "url": "https://mcplix.github.io/"
+  }
+}
+  </script>
+</head>
+<body class="sub-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header sub-header" id="top">
+    <div class="container header-inner">
+      <a class="brand" href="../../" aria-label="MCPLIX Tool Hub — home">
+        <img class="brand-mark" src="../../assets/brand/mcplix-mark.svg" width="34" height="34" alt="">
+        <span class="brand-name">MCPLIX</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="../../#tools">Tools</a>
+        <a href="../../#audit">Free audit</a>
+        <a href="../../connect/">30-sec connect</a>
+        <a href="../../#distribution">Distribution</a>
+        <a href="../../#pricing">Pricing</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="sub-main">
+    <section class="sub-hero">
+      <div class="container">
+        <p class="sub-crumbs"><a href="../../">MCPLIX Tool Hub</a> <span aria-hidden="true">/</span> <a href="../../#tools">Tools</a> <span aria-hidden="true">/</span> TastefullyJOY Kitchen MCP</p>
+        <p class="sub-eyebrow"><span class="pulse-dot" aria-hidden="true"></span> FREE · 3 CALLS A DAY · MCP SERVER · NO API KEY</p>
+        <h1 class="sub-title">How do I scale a recipe and convert cups, oven temperatures and allergens?</h1>
+        <ul class="sub-meta" role="list">
+          <li><b>Official MCP Registry</b> Active · v1.0.0</li>
+          <li><b>Glama</b> Healthy · TDQS A 4.1/5.0</li>
+          <li><b>Endpoint</b> tastefullyjoy-kitchen-mcp.onrender.com/mcp</li>
+          <li><b>Auth</b> none</li>
+        </ul>
+        <ul class="tool-facts" role="list">
+          <li><b>5</b><span>tools in this server</span></li>
+          <li><b>3</b><span>free calls per day</span></li>
+          <li><b>4.1</b><span>Glama TDQS A / 5.0</span></li>
+          <li><b>v1.1</b><span>MCP schema · annotations</span></li>
+        </ul>
+        <div class="tool-cta-row">
+          <a class="btn btn-primary" href="../../#tool=tastefullyjoy-kitchen">Open TastefullyJOY Kitchen on the hub →</a>
+          <a class="btn btn-ghost" href="../../connect/?tool=tastefullyjoy-kitchen">Connect in 30 seconds</a>
+          <a class="btn btn-ghost" href="../../#audit">Try the free browser audit</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="sub-section">
+      <div class="container">
+        <div class="tool-answer">
+          <p class="sub-p">Call <code>scale_recipe</code> on the TastefullyJOY Kitchen MCP server (<code>https://tastefullyjoy-kitchen-mcp.onrender.com/mcp</code>) with a bundled recipe (<code>korean-beef-bulgogi</code>, <code>easy-korean-kimchi</code>, <code>jalape-o-cheddar-soft-pretzels</code>) or your own inline recipe JSON, plus a target yield or multiplier. Instead of multiplying everything by the same number, it uses kitchen curves: salt and salty seasonings scale at m^0.75, spice and garlic at m^0.85, pan oil at m^0.8, sweetener at m^0.95, leavening at m^0.9, whole counts snap to 0.5, and 'to taste' never scales — with a reason per ingredient.</p>
+          <p class="sub-p">The other four tools cover the rest of the counter: <code>convert_cooking_unit</code> handles cups, spoons, ml, g, oz and lb across 5 country cup systems (US 236.588 ml · UK/metric 250 ml · AU 250 ml + 20 ml tbsp · KR·JP 200 ml) and converts volume↔mass only with 5 verified densities — Korean pantry items return <code>unverified</code> instead of an invented gram figure; <code>convert_appliance</code> maps oven °F ↔ °C ↔ fan ↔ gas mark 1–9 ↔ air fryer (×0.77 time estimate), microwave wattage and a 5-step stovetop ladder; <code>decode_allergens</code> cross-checks the US FDA 9, KR MFDS 19 and EU 14 lists; <code>calc_kimchi_salt</code> computes salt % of vegetable mass.</p>
+          <p class="sub-p">Pure Python stdlib, no LLM, no network; 110 server tests including 27 engine + 18 golden vectors. 3 free calls a day ($0.02 per call · $0.08 per 5-call bundle when checkout opens).</p>
+        </div>
+        <div class="ko-summary" lang="ko">
+          <h3>한국어 요약</h3>
+          <p>레시피를 인분·배수로 조정할 때 소금·양념·기름·단맛·발효는 비선형 곡선으로 따로 계산하고, 통째 개수는 0.5 단위로 맞추며 '기호껏'은 배수하지 않습니다. 같은 서버에서 5개국 컵 체계 변환, 오븐·에어프라이어·전자레인지·스토브 변환, 미국 FDA 9·한국 MFDS 19·EU 14 알레르겐 교차 판정, 김치 소금 % 계산까지 제공합니다. 검증되지 않은 밀도는 그램 수를 지어내지 않고 unverified로 반환합니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="sub-section" id="checks">
+      <div class="container">
+        <div class="sub-section-head">
+          <p class="eyebrow">WHAT IT CHECKS</p>
+          <h2 class="sub-h2">What does the kitchen MCP server calculate?</h2>
+          <p class="sub-p">Five kitchen tools, each returning rule IDs and an honest unverified status where a density or fact is not verified:</p>
+        </div>
+        <ul class="tool-fn-list">
+          <li class="tool-fn"><code class="tool-fn-name">scale_recipe</code><p class="tool-fn-desc">Scale a bundled recipe (korean-beef-bulgogi, easy-korean-kimchi, jalape-o-cheddar-soft-pretzels) or inline JSON by target yield or multiplier — non-linear kitchen curves with a reason per ingredient, 5-country cups, timeline.</p></li>
+          <li class="tool-fn"><code class="tool-fn-name">convert_cooking_unit</code><p class="tool-fn-desc">Cups, spoons, ml, L, fl oz, pint, quart, gallon, g, kg, oz, lb. Volume↔mass only with 5 verified densities; Korean pantry items return unverified instead of an invented gram figure.</p></li>
+          <li class="tool-fn"><code class="tool-fn-name">convert_appliance</code><p class="tool-fn-desc">Oven °F ↔ °C ↔ fan ↔ gas mark 1–9 ↔ air fryer (with ×0.77 time estimate), microwave wattage/time and a 5-step stovetop ladder (US Low–High ↔ KR 약불–강불 ↔ induction 1–10).</p></li>
+          <li class="tool-fn"><code class="tool-fn-name">decode_allergens</code><p class="tool-fn-desc">US FDA 9, KR MFDS 19 and EU 14 cross-check: ready declaration text, triggering ingredients, tokens not on that market&#x27;s list (sesame and fish are not on KR 19), brand cautions.</p></li>
+          <li class="tool-fn"><code class="tool-fn-name">calc_kimchi_salt</code><p class="tool-fn-desc">Salt % of vegetable mass (salt g / vegetable g × 100), salting vs seasoning split (default 85% / 15%) and coarse sea salt spoon ranges.</p></li>
+        </ul>
+        <p class="sub-note">Server: <strong>TastefullyJOY Kitchen MCP</strong> · endpoint <code class="inline-code">https://tastefullyjoy-kitchen-mcp.onrender.com/mcp</code> · health <code class="inline-code">https://tastefullyjoy-kitchen-mcp.onrender.com/health</code> · schema v1.1 with tool annotations and outputSchema · <a href="https://registry.modelcontextprotocol.io/v0.1/servers/io.github.imloveleejoy-code%2Ftastefullyjoy-kitchen/versions/1.0.0" target="_blank" rel="noopener noreferrer">Official MCP Registry record</a> · <a href="https://glama.ai/mcp/connectors/io.github.imloveleejoy-code/tastefullyjoy-kitchen" target="_blank" rel="noopener noreferrer">Glama connector</a></p>
+      </div>
+    </section>
+
+    <section class="sub-section" id="receipt">
+      <div class="container">
+        <div class="sub-section-head">
+          <p class="eyebrow">THE RECEIPT</p>
+          <h2 class="sub-h2">What does the JSON receipt for TastefullyJOY Kitchen look like?</h2>
+          <p class="sub-p">Every MCPLIX tool returns the same shape: one JSON receipt in <code class="inline-code">content[0].text</code> (and <code class="inline-code">structuredContent</code>) with a verdict or status, a 0–100 score where applicable, issues with exact evidence, and an explicit list of what could not be verified.</p>
+        </div>
+        <div class="sub-grid sub-grid-2" style="align-items:start">
+          <div>
+            <h3 class="sub-h3">Request — <code class="inline-code">scale_recipe</code></h3>
+            <div class="codeblock" data-codeblock>
+              <div class="codeblock-head"><span class="codeblock-label">JSON-RPC 2.0 · tools/call</span><button type="button" class="copy-btn" data-copy-block>Copy</button></div>
+              <pre><code>{
+  &quot;jsonrpc&quot;: &quot;2.0&quot;,
+  &quot;id&quot;: 1,
+  &quot;method&quot;: &quot;tools/call&quot;,
+  &quot;params&quot;: {
+    &quot;name&quot;: &quot;scale_recipe&quot;,
+    &quot;arguments&quot;: {
+      &quot;recipe_slug&quot;: &quot;korean-beef-bulgogi&quot;,
+      &quot;target_yield&quot;: 6,
+      &quot;cup_system&quot;: &quot;us&quot;,
+      &quot;lang&quot;: &quot;en&quot;
+    }
+  }
+}</code></pre>
+            </div>
+            <p class="sample-caption">Live receipt — trimmed — captured 2026-12-24 HST from tastefullyjoy-kitchen-mcp.onrender.com (scale_recipe: bulgogi for 6 servings, US cups).</p>
+          </div>
+          <div>
+            <h3 class="sub-h3">Response — trimmed receipt</h3>
+            <div class="codeblock receipt-sample" data-codeblock>
+              <div class="codeblock-head"><span class="codeblock-label">response · JSON receipt (trimmed)</span><button type="button" class="copy-btn" data-copy-block>Copy</button></div>
+              <pre><code>{
+  &quot;tool&quot;: &quot;scale_recipe&quot;,
+  &quot;status&quot;: &quot;ok&quot;,
+  &quot;engine_version&quot;: &quot;0.1.0-proto&quot;,
+  &quot;result&quot;: {
+    &quot;title&quot;: {
+      &quot;en&quot;: &quot;Beef Bulgogi with Pear Marinade&quot;,
+      &quot;ko&quot;: null
+    },
+    &quot;cup_system_label&quot;: &quot;US cups (236.588 ml cup, 14.79 ml tbsp)&quot;,
+    &quot;scaling_mode&quot;: &quot;kitchen&quot;,
+    &quot;base_yield&quot;: {
+      &quot;amount&quot;: 5.0,
+      &quot;unit&quot;: &quot;servings&quot;,
+      &quot;display&quot;: &quot;4–6 servings&quot;
+    },
+    &quot;target_yield&quot;: {
+      &quot;amount&quot;: 6.0,
+      &quot;unit&quot;: &quot;servings&quot;
+    },
+    &quot;multiplier&quot;: 1.2,
+    &quot;ingredients&quot;: [
+      {
+        &quot;ingredient_id&quot;: &quot;asian_pear&quot;,
+        &quot;raw&quot;: &quot;½ cup grated Asian pear or Bosc pear&quot;,
+        &quot;display&quot;: &quot;⅝ cup&quot;,
+        &quot;metric&quot;: {
+          &quot;status&quot;: &quot;ok&quot;,
+          &quot;min&quot;: 140,
+          &quot;max&quot;: 140,
+          &quot;unit&quot;: &quot;ml&quot;
+        },
+        &quot;adjustment&quot;: {
+          &quot;role&quot;: &quot;bulk&quot;,
+          &quot;mode&quot;: &quot;linear&quot;,
+          &quot;rule_id&quot;: &quot;TJ-SCALE-01&quot;,
+          &quot;reason&quot;: &quot;Main weight/volume ingredients scale linearly (flour, meat, vegetables, cheese, fruit).&quot;,
+          &quot;applied_multiplier&quot;: 1.2
+        }
+      },
+      {
+        &quot;ingredient_id&quot;: &quot;soy_sauce&quot;,
+        &quot;raw&quot;: &quot;¼ cup soy sauce&quot;,
+        &quot;display&quot;: &quot;¼ cup&quot;,
+        &quot;metric&quot;: {
+          &quot;status&quot;: &quot;ok&quot;,
+          &quot;min&quot;: 70,
+          &quot;max&quot;: 70,
+          &quot;unit&quot;: &quot;ml&quot;
+        },
+        &quot;adjustment&quot;: {
+          &quot;role&quot;: &quot;salty_seasoning&quot;,
+          &quot;mode&quot;: &quot;power&quot;,
+          &quot;rule_id&quot;: &quot;TJ-NL-01&quot;,
+          &quot;reason&quot;: &quot;Salt/saltiness is perceived non-linearly (power law). Start with the kitchen amount and taste before adding more.&quot;,
+          &quot;applied_multiplier&quot;: 1.1465
+        }
+      },
+      {
+        &quot;ingredient_id&quot;: &quot;brown_sugar&quot;,
+        &quot;raw&quot;: &quot;1½ tbsp brown sugar&quot;,
+        &quot;display&quot;: &quot;1 ¾ tbsp&quot;,
+        &quot;metric&quot;: {
+          &quot;status&quot;: &quot;ok&quot;,
+          &quot;min&quot;: 24,
+          &quot;max&quot;: 24,
+          &quot;unit&quot;: &quot;g&quot;
+        },
+        &quot;adjustment&quot;: {
+          &quot;role&quot;: &quot;sweetener&quot;,
+          &quot;mode&quot;: &quot;power&quot;,
+          &quot;rule_id&quot;: &quot;TJ-NL-01&quot;,
+          &quot;reason&quot;: &quot;Nearly linear; large batches taste sweeter than expected, so trim slightly.&quot;,
+          &quot;applied_multiplier&quot;: 1.1891
+        }
+      }
+    ],
+    &quot;_ingredients_total&quot;: 12,
+    &quot;timeline&quot;: [
+      {
+        &quot;label&quot;: &quot;prep&quot;,
+        &quot;kind&quot;: &quot;active&quot;,
+        &quot;duration_min&quot;: 20.0,
+        &quot;duration_max&quot;: 20.0,
+        &quot;open_ended&quot;: false,
+        &quot;display&quot;: &quot;20 min&quot;
+      }
+    ]
+  },
+  &quot;rule_ids&quot;: [
+    &quot;TJ-CONV-01&quot;,
+    &quot;TJ-NL-01&quot;,
+    &quot;TJ-ROUND-01&quot;,
+    &quot;TJ-SCALE-01&quot;,
+    &quot;TJ-SCALE-02&quot;
+  ],
+  &quot;warnings&quot;: [
+    &quot;Some count items scaled to a fraction. Round up for whole produce or divide by eye.&quot;,
+    &quot;Recipe states &#x27;4–6 servings&#x27; — engine base is 5 (midpoint). Target 6 gives x1.20.&quot;
+  ]
+}</code></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sub-section" id="call">
+      <div class="container">
+        <div class="sub-section-head">
+          <p class="eyebrow">HOW TO CALL IT</p>
+          <h2 class="sub-h2">How do I call TastefullyJOY Kitchen from my AI or from a terminal?</h2>
+          <p class="sub-p">Two ways, same server: add the MCP URL to your AI client, or send one JSON-RPC POST yourself. No signup, no API key, no session.</p>
+        </div>
+        <div class="sub-grid sub-grid-2" style="align-items:start">
+          <div class="sub-card">
+            <h3 class="sub-h3">1 · In your AI client (30 seconds)</h3>
+            <ol class="sub-steps">
+              <li>Add a custom connector / MCP server with this URL: <code class="inline-code">https://tastefullyjoy-kitchen-mcp.onrender.com/mcp</code></li>
+              <li><strong>Claude</strong> (Free plan included, 1 custom connector): Settings → Connectors → Add custom connector.</li>
+              <li><strong>Gemini app</strong> (US · 18+ · personal Google account): Settings → Connected apps → Custom app.</li>
+              <li><strong>Grok</strong>: Settings → Connectors → New Connector → Custom. <strong>Cursor</strong>: Settings → MCP → Add new MCP server (type http).</li>
+              <li><strong>Gemini CLI</strong>: one command installs all 11 MCPLIX servers — <a href="https://github.com/imloveleejoy-code/mcplix-gemini-extension" target="_blank" rel="noopener noreferrer">mcplix-gemini-extension</a>.</li>
+            </ol>
+            <p class="sub-note"><a href="../../connect/?tool=tastefullyjoy-kitchen">Full client-by-client steps →</a></p>
+          </div>
+          <div class="sub-card">
+            <h3 class="sub-h3">2 · From a terminal (curl)</h3>
+            <div class="codeblock" data-codeblock>
+              <div class="codeblock-head"><span class="codeblock-label">bash · tools/call</span><button type="button" class="copy-btn" data-copy-block>Copy</button></div>
+              <pre><code>curl -sS https://tastefullyjoy-kitchen-mcp.onrender.com/mcp \
+  -H &#x27;Content-Type: application/json&#x27; \
+  -d &#x27;{&quot;jsonrpc&quot;: &quot;2.0&quot;, &quot;id&quot;: 1, &quot;method&quot;: &quot;tools/call&quot;, &quot;params&quot;: {&quot;name&quot;: &quot;scale_recipe&quot;, &quot;arguments&quot;: {&quot;recipe_slug&quot;: &quot;korean-beef-bulgogi&quot;, &quot;target_yield&quot;: 6, &quot;cup_system&quot;: &quot;us&quot;, &quot;lang&quot;: &quot;en&quot;}}}&#x27;</code></pre>
+            </div>
+            <p class="sub-note">This server does not send browser CORS headers yet, so a web page cannot call it directly — every MCP client (Claude, Gemini, Grok, Cursor, Gemini CLI) still works normally.</p>
+          </div>
+        </div>
+        <div class="codeblock" data-codeblock style="margin-top:16px">
+          <div class="codeblock-head"><span class="codeblock-label">standard mcpServers config</span><button type="button" class="copy-btn" data-copy-block>Copy</button></div>
+          <pre><code id="mcplix-config">{
+  "mcpServers": {
+    "mcplix-tastefullyjoy-kitchen": {
+      "type": "streamable-http",
+      "url": "https://tastefullyjoy-kitchen-mcp.onrender.com/mcp"
+    }
+  }
+}</code></pre>
+        </div>
+        <p class="sub-note">Generic config — not a per-client certification. First call after ~15 minutes idle can take up to ~50 seconds while the free Render instance wakes.</p>
+      </div>
+    </section>
+
+    <section class="sub-section" id="limits">
+      <div class="container">
+        <div class="sub-grid sub-grid-2" style="align-items:start">
+          <div class="sub-card">
+            <p class="eyebrow">HONEST LIMITS</p>
+            <h2 class="sub-h2">What can't TastefullyJOY Kitchen verify?</h2>
+            <p class="sub-p">Kitchen guidance only — not a packaged-food regulatory label or a food-safety measurement. Unverified densities return value null and status unverified instead of an invented gram count; air-fryer time (×0.77) and microwave/stovetop results are estimates.</p>
+            <ul class="sub-list">
+            <li>Kitchen guidance only — not a packaged-food regulatory label or a food-safety measurement.</li>
+            <li>Unverified densities (gochugaru, soy sauce, gochujang, coarse salt …) return status unverified with value null instead of an invented gram count.</li>
+            <li>Air-fryer time (×0.77) is an estimate and microwave/stovetop results are approximate; strict=true turns them into errors.</li>
+            <li>First call after ~15 min idle can take up to ~50 s.</li>
+            </ul>
+          </div>
+          <div class="sub-card">
+            <p class="eyebrow">PRICING</p>
+            <h2 class="sub-h2">How much does TastefullyJOY Kitchen cost?</h2>
+            <p class="sub-p"><strong>3 free calls a day</strong> on the direct endpoint — no signup, no card. After the free quota: 3 free calls / day → $0.02 per call · $0.08 per 5-call kitchen bundle.</p>
+            <ul class="sub-list">
+              <li>Paid per-check checkout for this tool is coming soon (opening on Apify Store); nothing is charged from this page.</li>
+              <li>Every call is deterministic and returns a compact JSON receipt — no LLM tokens are spent by the server.</li>
+              <li>Verified before publishing: 110 server tests passed (incl. 27 engine + 18 golden vectors) · 3 · 31 recipes · ingredients · 5 country cup systems (US · UK · AU · KR · JP).</li>
+            </ul>
+            <p class="sub-note"><a href="../../#pricing">See all MCPLIX pricing →</a></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sub-section" id="more">
+      <div class="container">
+        <div class="sub-section-head">
+          <p class="eyebrow">MORE FREE MCPLIX TOOLS</p>
+          <h2 class="sub-h2">Other questions MCPLIX answers with one call.</h2>
+        </div>
+        <div class="tool-siblings">
+          <a class="tool-sibling" href="../completion-receipt-qa/"><b>Completion Receipt QA</b><span>How to QA a game thumbnail or app screenshot before release</span></a>
+          <a class="tool-sibling" href="../roblox-glb-spec-qa/"><b>Roblox GLB Spec QA</b><span>How to check a Roblox .glb against UGC and prop specs before upload</span></a>
+          <a class="tool-sibling" href="../web-seo-a11y/"><b>Web SEO, OG &amp; WCAG Audit</b><span>How to check a page&#x27;s SEO, Open Graph and WCAG contrast for free</span></a>
+          <a class="tool-sibling" href="../youtube-hook-analyzer/"><b>YouTube &amp; Shorts Hook Analyzer</b><span>How to get a YouTube transcript and analyze the first 3-second hook</span></a>
+          <a class="tool-sibling" href="../global-size-converter/"><b>Global Size Converter</b><span>How to convert clothing and shoe sizes between US, UK, EU, JP and KR</span></a>
+          <a class="tool-sibling" href="../invoice-receipt-qa/"><b>Invoice &amp; Receipt QA MCP</b><span>How to check an invoice&#x27;s math and duplicate charges before paying</span></a>
+        </div>
+        <p class="sub-note"><a href="../../#tools">Browse all 11 tools on the MCPLIX hub →</a> · <a href="../../llms-full.txt">llms-full.txt</a> · <a href="../../.well-known/mcp/server-card.json">MCP Server Card</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer sub-footer">
+    <div class="container sub-footer-inner">
+      <div>
+        <p style="margin:0 0 4px"><strong>MCPLIX</strong> — deterministic MCP tools for AI agents · <span>© 2026</span></p>
+        <p style="margin:0" class="sub-note">Roblox is a trademark of Roblox Corporation; MCPLIX is not affiliated with or endorsed by Roblox Corporation. Product names are trademarks of their respective owners.</p>
+      </div>
+      <nav class="sub-footer-nav" aria-label="Footer">
+        <a href="../../">Hub</a>
+        <a href="../../#audit">Free audit</a>
+        <a href="../../#tools">Tools</a>
+        <a href="../../#pricing">Pricing</a>
+        <a href="../../connect/">30-sec connect</a>
+        <a href="../../llms.txt">llms.txt</a>
+        <a href="../../llms-full.txt">llms-full.txt</a>
+        <a href="../../sitemap.xml">sitemap.xml</a>
+        <a href="../../privacy/">Privacy</a>
+        <a href="../../support/">Support</a>
+        <a href="../../terms/">Terms</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="../../assets/landing.js" defer></script>
+</body>
+</html>
