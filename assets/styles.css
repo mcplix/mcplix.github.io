@@ -913,9 +913,15 @@ html[data-lang="ko"] .crew-title {
   flex: 1;
   align-content: center;
 }
-/* 11 mascots in a 5-column grid: centre the lone 11th helper on its own row */
-.crew-grid > .crew-item:last-child:nth-child(5n + 1) {
-  grid-column: 1 / -1;
+/* 11 helpers + the pixel MCPlix mark in a 5-column grid: centre the last pair on row 3 */
+.crew-grid > .crew-item:nth-child(11):nth-last-child(2) {
+  grid-column: 2 / span 2;
+  grid-row: 3;
+  justify-self: center;
+}
+.crew-grid > .crew-item:nth-child(12):last-child {
+  grid-column: 3 / span 2;
+  grid-row: 3;
   justify-self: center;
 }
 .crew-item {
@@ -948,6 +954,10 @@ html[data-lang="ko"] .crew-title {
 }
 .crew-item:hover img {
   transform: none;
+}
+.crew-item--mark {
+  pointer-events: none;
+  cursor: default;
 }
 .crew-note {
   margin: 10px 0 0;
@@ -3653,11 +3663,12 @@ html[data-lang="ko"] .crew-title {
     grid-template-columns: 78px minmax(0, 1fr) 52px;
   }
 }
-/* MCPlix v5 icons — smooth 3D-style art (smooth filtering instead of pixel-art hint) */
+/* MCPlix HD pixel-art icons — crisp nearest-neighbour scaling (pixel-art hint restored) */
 .crew-item img,
 .card-icon,
 .empty-icon,
 .drawer-icon {
-     image-rendering: auto;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
 }
 
