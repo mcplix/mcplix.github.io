@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>How to QA a game thumbnail or app screenshot before release — MCPLIX</title>
+  <meta name="description" content="Check game thumbnails, app screenshots and social images before release: clipping, alpha, focal clarity, contrast, 180px legibility, duplicates, spec mismatches — 100-point receipt.">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#141236">
+  <link rel="canonical" href="https://mcplix.github.io/tools/completion-receipt-qa/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="MCPLIX Tool Hub">
+  <meta property="og:title" content="How to QA a game thumbnail or app screenshot before release">
+  <meta property="og:description" content="Check game thumbnails, app screenshots and social images before release: clipping, alpha, focal clarity, contrast, 180px legibility, duplicates, spec mismatches — 100-point receipt.">
+  <meta property="og:url" content="https://mcplix.github.io/tools/completion-receipt-qa/">
+  <meta property="og:image" content="https://mcplix.github.io/assets/brand/og-image-mcplix.png?v=20261223b">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="../../assets/brand/favicon.svg">
+  <link rel="icon" href="../../assets/brand/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="../../assets/brand/apple-touch-icon.png">
+  <link rel="preload" href="../../assets/fonts/Inter-Variable.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="../../assets/fonts/Silkscreen-Bold.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="../../assets/styles.css">
+  <link rel="stylesheet" href="../../assets/subpage.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Completion Receipt QA",
+  "alternateName": "Completion Receipt",
+  "description": "Checks game thumbnails, app UI screenshots and social images before release: edge clipping, alpha, focal clarity, contrast, 180px legibility, near-duplicates and request-spec mismatches. One call returns a compact JSON receipt with pass / needs_fix / unverified, a 0–100 score (PASS at 85+) and a 3-line fix. Runs locall",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Any (remote MCP server over Streamable HTTP)",
+  "softwareVersion": "1.1",
+  "url": "https://mcplix.github.io/tools/completion-receipt-qa/",
+  "sameAs": [
+    "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.imloveleejoy-code%2Fcompletion-receipt-qa/versions/1.0.0",
+    "https://glama.ai/mcp/connectors/io.github.imloveleejoy-code/completion-receipt-qa"
+  ],
+  "provider": {
+    "@type": "Organization",
+    "name": "MCPLIX",
+    "url": "https://mcplix.github.io/"
+  },
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD",
+    "description": "3 free calls per day; after that 3 free single-image checks / day → $0.90 per image · $4.50 per 5-image bundle"
+  },
+  "featureList": [
+    "audit_single_asset",
+    "audit_asset_bundle"
+  ],
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "MCPLIX Tool Hub",
+    "url": "https://mcplix.github.io/"
+  }
+}
+  </script>
+</head>
+<body class="sub-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header sub-header" id="top">
+    <div class="container header-inner">
+      <a class="brand" href="../../" aria-label="MCPLIX Tool Hub — home">
+        <img class="brand-mark" src="../../assets/brand/mcplix-mark.svg" width="34" height="34" alt="">
+        <span class="brand-name">MCPLIX</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="../../#tools">Tools</a>
+        <a href="../../#audit">Free audit</a>
+        <a href="../../connect/">30-sec connect</a>
+        <a href="../../#distribution">Distribution</a>
+        <a href="../../#pricing">Pricing</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="sub-main">
+    <section class="sub-hero">
+      <div class="container">
+        <p class="sub-crumbs"><a href="../../">MCPLIX Tool Hub</a> <span aria-hidden="true">/</span> <a href="../../#tools">Tools</a> <span aria-hidden="true">/</span> Completion Receipt QA</p>
+        <p class="sub-eyebrow"><span class="pulse-dot" aria-hidden="true"></span> FREE · 3 CALLS A DAY · MCP SERVER · NO API KEY</p>
+        <h1 class="sub-title">How do I QA a game thumbnail or app screenshot before releasing it?</h1>
+        <ul class="sub-meta" role="list">
+          <li><b>Official MCP Registry</b> Active · v1.0.0</li>
+          <li><b>Glama</b> Healthy · TDQS A 3.9/5.0</li>
+          <li><b>Endpoint</b> completion-receipt-mcp.onrender.com/mcp</li>
+          <li><b>Auth</b> none</li>
+        </ul>
+        <ul class="tool-facts" role="list">
+          <li><b>2</b><span>tools in this server</span></li>
+          <li><b>3</b><span>free calls per day</span></li>
+          <li><b>3.9</b><span>Glama TDQS A / 5.0</span></li>
+          <li><b>v1.1</b><span>MCP schema · annotations</span></li>
+        </ul>
+        <div class="tool-cta-row">
+          <a class="btn btn-primary" href="../../#tool=completion-receipt-qa">Open Completion Receipt on the hub →</a>
+          <a class="btn btn-ghost" href="../../connect/?tool=completion-receipt-qa">Connect in 30 seconds</a>
+          <a class="btn btn-ghost" href="../../#audit">Try the free browser audit</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="sub-section">
+      <div class="container">
+        <div class="tool-answer">
+          <p class="sub-p">Send one image (public URL, base64 or data URI) to <code>audit_single_asset</code> on the Completion Receipt QA MCP server (<code>https://completion-receipt-mcp.onrender.com/mcp</code>), optionally with a request spec (expected size, ratio, format, count). You get a verdict (<code>pass | needs_fix | unverified</code>), a 0–100 score with PASS at 85+, a Korean/English receipt text, numeric evidence per item and a 3-line fix: what is wrong, how to fix it, what improves.</p>
+          <p class="sub-p">It checks edge clipping (per-side edge-change bands), alpha, focal clarity in the centre, contrast, title legibility at 180 px, near-duplicate pairs, and mismatches against your request spec (size, aspect ratio, format, count). <code>audit_asset_bundle</code> takes up to 5 images and adds per-file verdicts, duplicate pairs, the spec check and a prioritized fix list.</p>
+          <p class="sub-p">The engine (check_assets.py v2.4) runs locally on Pillow + OpenCV + NumPy: no LLM vision, no third-party upload. Pricing is per image: 3 free single-image checks a day, then $0.90 per image or $4.50 per 5-image bundle (listed on MCPize).</p>
+        </div>
+        <div class="ko-summary" lang="ko">
+          <h3>한국어 요약</h3>
+          <p>출시 전 게임 썸네일·앱 스크린샷·소셜 이미지를 100점 만점 영수증으로 검수합니다. 4면 잘림, 알파, 초점 명료도, 대비, 180px 가독성, 근접 중복, 요청서 규격(크기·비율·형식·장수) 불일치를 확인하고 pass / needs_fix / unverified 판정과 '문제–고치는 법–좋아지는 점' 3줄 수정안을 돌려줍니다. 이미지당 $0.90(5장 $4.50)이고 하루 3회 무료입니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="sub-section" id="checks">
+      <div class="container">
+        <div class="sub-section-head">
+          <p class="eyebrow">WHAT IT CHECKS</p>
+          <h2 class="sub-h2">What does the image QA receipt check?</h2>
+          <p class="sub-p">One call returns verdict, 0–100 score, counts, issues with deductions, language-aware fix lines and limitations:</p>
+        </div>
+        <ul class="tool-fn-list">
+          <li class="tool-fn"><code class="tool-fn-name">audit_single_asset</code><p class="tool-fn-desc">1 image → full numeric receipt with score, evidence and a 3-line fix (free daily taste).</p></li>
+          <li class="tool-fn"><code class="tool-fn-name">audit_asset_bundle</code><p class="tool-fn-desc">Up to 5 images → per-file verdicts, duplicate pairs, request-spec check and prioritized fix list.</p></li>
+        </ul>
+        <p class="sub-note">Server: <strong>Completion Receipt QA</strong> · endpoint <code class="inline-code">https://completion-receipt-mcp.onrender.com/mcp</code> · health <code class="inline-code">https://completion-receipt-mcp.onrender.com/health</code> · schema v1.1 with tool annotations and outputSchema · <a href="https://registry.modelcontextprotocol.io/v0.1/servers/io.github.imloveleejoy-code%2Fcompletion-receipt-qa/versions/1.0.0" target="_blank" rel="noopener noreferrer">Official MCP Registry record</a> · <a href="https://glama.ai/mcp/connectors/io.github.imloveleejoy-code/completion-receipt-qa" target="_blank" rel="noopener noreferrer">Glama connector</a></p>
+      </div>
+    </section>
+
+    <section class="sub-section" id="receipt">
+      <div class="container">
+        <div class="sub-section-head">
+          <p class="eyebrow">THE RECEIPT</p>
+          <h2 class="sub-h2">What does the JSON receipt for Completion Receipt look like?</h2>
+          <p class="sub-p">Every MCPLIX tool returns the same shape: one JSON receipt in <code class="inline-code">content[0].text</code> (and <code class="inline-code">structuredContent</code>) with a verdict or status, a 0–100 score where applicable, issues with exact evidence, and an explicit list of what could not be verified.</p>
+        </div>
+        <div class="sub-grid sub-grid-2" style="align-items:start">
+          <div>
+            <h3 class="sub-h3">Request — <code class="inline-code">audit_single_asset</code></h3>
+            <div class="codeblock" data-codeblock>
+              <div class="codeblock-head"><span class="codeblock-label">JSON-RPC 2.0 · tools/call</span><button type="button" class="copy-btn" data-copy-block>Copy</button></div>
+              <pre><code>{
+  &quot;jsonrpc&quot;: &quot;2.0&quot;,
+  &quot;id&quot;: 1,
+  &quot;method&quot;: &quot;tools/call&quot;,
+  &quot;params&quot;: {
+    &quot;name&quot;: &quot;audit_single_asset&quot;,
+    &quot;arguments&quot;: {
+      &quot;image&quot;: &quot;https://mcplix.github.io/assets/brand/og-image-mcplix.png&quot;,
+      &quot;file_name&quot;: &quot;og-image-mcplix.png&quot;
+    }
+  }
+}</code></pre>
+            </div>
+            <p class="sample-caption">Live receipt — trimmed — captured 2026-12-24 HST from completion-receipt-mcp.onrender.com (audit_single_asset on a 1200×630 OG image with a 1280×720 spec).</p>
+          </div>
+          <div>
+            <h3 class="sub-h3">Response — trimmed receipt</h3>
+            <div class="codeblock receipt-sample" data-codeblock>
+              <div class="codeblock-head"><span class="codeblock-label">response · JSON receipt (trimmed)</span><button type="button" class="copy-btn" data-copy-block>Copy</button></div>
+              <pre><code>{
+  &quot;tool&quot;: &quot;audit_single_asset&quot;,
+  &quot;engine&quot;: {
+    &quot;name&quot;: &quot;check_assets.py&quot;,
+    &quot;version&quot;: &quot;2.4&quot;,
+    &quot;cost_usd&quot;: 0.0,
+    &quot;basis&quot;: &quot;local Pillow+OpenCV+NumPy; no external API/LLM calls&quot;
+  },
+  &quot;verdict&quot;: &quot;needs_fix&quot;,
+  &quot;verdict_display&quot;: &quot;수정 필요&quot;,
+  &quot;score&quot;: 25,
+  &quot;file&quot;: &quot;og-image-mcplix.png&quot;,
+  &quot;counts&quot;: {
+    &quot;pass&quot;: 0,
+    &quot;needs_fix&quot;: 1,
+    &quot;unverified&quot;: 0,
+    &quot;total&quot;: 1
+  },
+  &quot;reason&quot;: &quot;크기·비율 오류 — 이미지가 1200×630(비율 1.90:1)로 기준 1280×720(16:9)이 아님 외 2건&quot;,
+  &quot;issues&quot;: [
+    {
+      &quot;code&quot;: &quot;size_aspect&quot;,
+      &quot;label&quot;: &quot;크기·비율 오류&quot;,
+      &quot;deduct&quot;: 20,
+      &quot;detail&quot;: &quot;이미지가 1200×630(비율 1.90:1)로 기준 1280×720(16:9)이 아님&quot;
+    },
+    {
+      &quot;code&quot;: &quot;hero_obscured&quot;,
+      &quot;label&quot;: &quot;주인공 가림/중앙 난잡&quot;,
+      &quot;deduct&quot;: 15,
+      &quot;detail&quot;: &quot;중앙 엣지 밀도 0.19(기준 0.12 이하) / 중앙에 보이는 얼굴(피부톤) 픽셀 482px(기준 6,000px 이상) / 비인물/판타지 캐릭터 초점 명료도 0.25(기준 0.75 이상; 미달 항목: entropy, entropy_ratio, silhouette) — 중앙/테두리 대비 3.176, 중앙 엔트로피 1.161, 엔트로피 비 2.869, 실루엣 점유 0.0091&quot;
+    },
+    {
+      &quot;code&quot;: &quot;glitch_text&quot;,
+      &quot;label&quot;: &quot;깨진 글자·글리치&quot;,
+      &quot;deduct&quot;: 25,
+      &quot;detail&quot;: &quot;제목 영역 상위 4색 커버율 0.53(기준 0.75 이상) / 제목 영역 색상 수 332개(기준 300 이하)&quot;
+    }
+  ],
+  &quot;fix&quot;: {
+    &quot;problem&quot;: &quot;제일 큰 문제: 이미지 크기/비율이 요청 규격이 아닙니다. 이미지가 1200×630(비율 1.90:1)로 기준 1280×720(16:9)이 아님. 그 외: 깨진 글자·글리치, 주인공 가림/중앙 난잡.&quot;,
+    &quot;fix&quot;: &quot;고치는 법: 요청 규격 캔버스로 다시 내보내고, 주인공을 가운데로 옮겨 사방에 여백을 주세요.&quot;,
+    &quot;benefit&quot;: &quot;고치면 뭐가 좋아지나: 플랫폼이 자동으로 잘라내지 않아 제목과 주인공이 그대로 노출됩니다.&quot;
+  },
+  &quot;breakdown&quot;: {
+    &quot;파일 실수&quot;: 10,
+    &quot;잘 보이나&quot;: 15,
+    &quot;실수 그림&quot;: 0,
+    &quot;바로 고칠 수 있나&quot;: 0
+  },
+  &quot;summary&quot;: {
+    &quot;overall_summary_line&quot;: &quot;전체 요약: 정상 통과 0/1장 · 수정 필요 1/1장 · 확인 불가 0/1장&quot;,
+    &quot;spec_check_line&quot;: &quot;요청서 대조: 수정 필요(FAIL) ❌ — 장수 1/1 ✓ · 크기 0/1 ✗(og-image-mcplix.png 1200×630≠1280×720) · 비율 0/1 ✗(og-image-mcplix.png 1.90:1≠16:9) · 형식 1/1 ✓ · 중복 0건(정확 0·근접 0) ✓&quot;
+  },
+  &quot;limitations&quot;: [
+    &quot;Deterministic local engine (check_assets.py v2.4, Pillow+OpenCV+NumPy). No LLM vision is called. Thresholds were calibrated on a synthetic 10-image set (5 normal + 5 flawed); photo-style or complex real-world art may need tuning (possible false positives/negatives).&quot;,
+    &quot;Title legibility is scored on the detected &#x27;title text line&#x27;; small glyphs inside label/code boxes are reported as numeric evidence only (not deducted).&quot;
+  ]
+}</code></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sub-section" id="call">
+      <div class="container">
+        <div class="sub-section-head">
+          <p class="eyebrow">HOW TO CALL IT</p>
+          <h2 class="sub-h2">How do I call Completion Receipt from my AI or from a terminal?</h2>
+          <p class="sub-p">Two ways, same server: add the MCP URL to your AI client, or send one JSON-RPC POST yourself. No signup, no API key, no session.</p>
+        </div>
+        <div class="sub-grid sub-grid-2" style="align-items:start">
+          <div class="sub-card">
+            <h3 class="sub-h3">1 · In your AI client (30 seconds)</h3>
+            <ol class="sub-steps">
+              <li>Add a custom connector / MCP server with this URL: <code class="inline-code">https://completion-receipt-mcp.onrender.com/mcp</code></li>
+              <li><strong>Claude</strong> (Free plan included, 1 custom connector): Settings → Connectors → Add custom connector.</li>
+              <li><strong>Gemini app</strong> (US · 18+ · personal Google account): Settings → Connected apps → Custom app.</li>
+              <li><strong>Grok</strong>: Settings → Connectors → New Connector → Custom. <strong>Cursor</strong>: Settings → MCP → Add new MCP server (type http).</li>
+              <li><strong>Gemini CLI</strong>: one command installs all 11 MCPLIX servers — <a href="https://github.com/imloveleejoy-code/mcplix-gemini-extension" target="_blank" rel="noopener noreferrer">mcplix-gemini-extension</a>.</li>
+            </ol>
+            <p class="sub-note"><a href="../../connect/?tool=completion-receipt-qa">Full client-by-client steps →</a></p>
+          </div>
+          <div class="sub-card">
+            <h3 class="sub-h3">2 · From a terminal (curl)</h3>
+            <div class="codeblock" data-codeblock>
+              <div class="codeblock-head"><span class="codeblock-label">bash · tools/call</span><button type="button" class="copy-btn" data-copy-block>Copy</button></div>
+              <pre><code>curl -sS https://completion-receipt-mcp.onrender.com/mcp \
+  -H &#x27;Content-Type: application/json&#x27; \
+  -d &#x27;{&quot;jsonrpc&quot;: &quot;2.0&quot;, &quot;id&quot;: 1, &quot;method&quot;: &quot;tools/call&quot;, &quot;params&quot;: {&quot;name&quot;: &quot;audit_single_asset&quot;, &quot;arguments&quot;: {&quot;image&quot;: &quot;https://mcplix.github.io/assets/brand/og-image-mcplix.png&quot;, &quot;file_name&quot;: &quot;og-image-mcplix.png&quot;}}}&#x27;</code></pre>
+            </div>
+            <p class="sub-note">This server does not send browser CORS headers yet, so a web page cannot call it directly — every MCP client (Claude, Gemini, Grok, Cursor, Gemini CLI) still works normally.</p>
+          </div>
+        </div>
+        <div class="codeblock" data-codeblock style="margin-top:16px">
+          <div class="codeblock-head"><span class="codeblock-label">standard mcpServers config</span><button type="button" class="copy-btn" data-copy-block>Copy</button></div>
+          <pre><code id="mcplix-config">{
+  "mcpServers": {
+    "mcplix-completion-receipt-qa": {
+      "type": "streamable-http",
+      "url": "https://completion-receipt-mcp.onrender.com/mcp"
+    }
+  }
+}</code></pre>
+        </div>
+        <p class="sub-note">Generic config — not a per-client certification. First call after ~15 minutes idle can take up to ~50 seconds while the free Render instance wakes.</p>
+      </div>
+    </section>
+
+    <section class="sub-section" id="limits">
+      <div class="container">
+        <div class="sub-grid sub-grid-2" style="align-items:start">
+          <div class="sub-card">
+            <p class="eyebrow">HONEST LIMITS</p>
+            <h2 class="sub-h2">What can't Completion Receipt verify?</h2>
+            <p class="sub-p">Deterministic pixel heuristics validate technical and visual completion, not artistic quality or brand fit; thresholds were calibrated on a synthetic 10-image set, so unusual art may need tuning; read-only — it tells you what to fix, never edits the image.</p>
+            <ul class="sub-list">
+            <li>First call after ~15 min idle can take up to ~50 s to wake.</li>
+            <li>Deterministic pixel heuristics: it validates technical/visual completion, not artistic quality or brand fit.</li>
+            <li>Read-only QA: the receipt tells you what to fix, it never edits the image.</li>
+            <li>MCPize listing is the Free Community Catalog; paid per-call billing is not connected to a payment provider yet.</li>
+            </ul>
+          </div>
+          <div class="sub-card">
+            <p class="eyebrow">PRICING</p>
+            <h2 class="sub-h2">How much does Completion Receipt cost?</h2>
+            <p class="sub-p"><strong>3 free calls a day</strong> on the direct endpoint — no signup, no card. After the free quota: 3 free single-image checks / day → $0.90 per image · $4.50 per 5-image bundle.</p>
+            <ul class="sub-list">
+              <li>Paid per-check checkout for this tool is coming soon (opening on Apify Store); nothing is charged from this page.</li>
+              <li>Every call is deterministic and returns a compact JSON receipt — no LLM tokens are spent by the server.</li>
+              <li>Verified before publishing: v2.4 check_assets.py engine · 53/53 MCP server tests passed · 5/5 · 0/5 synthetic defects caught · false positives.</li>
+            </ul>
+            <p class="sub-note"><a href="../../#pricing">See all MCPLIX pricing →</a></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sub-section" id="more">
+      <div class="container">
+        <div class="sub-section-head">
+          <p class="eyebrow">MORE FREE MCPLIX TOOLS</p>
+          <h2 class="sub-h2">Other questions MCPLIX answers with one call.</h2>
+        </div>
+        <div class="tool-siblings">
+          <a class="tool-sibling" href="../roblox-glb-spec-qa/"><b>Roblox GLB Spec QA</b><span>How to check a Roblox .glb against UGC and prop specs before upload</span></a>
+          <a class="tool-sibling" href="../web-seo-a11y/"><b>Web SEO, OG &amp; WCAG Audit</b><span>How to check a page&#x27;s SEO, Open Graph and WCAG contrast for free</span></a>
+          <a class="tool-sibling" href="../youtube-hook-analyzer/"><b>YouTube &amp; Shorts Hook Analyzer</b><span>How to get a YouTube transcript and analyze the first 3-second hook</span></a>
+          <a class="tool-sibling" href="../global-size-converter/"><b>Global Size Converter</b><span>How to convert clothing and shoe sizes between US, UK, EU, JP and KR</span></a>
+          <a class="tool-sibling" href="../tastefullyjoy-kitchen/"><b>TastefullyJOY Kitchen MCP</b><span>How to scale a recipe and convert cups, oven temperatures and allergens</span></a>
+          <a class="tool-sibling" href="../invoice-receipt-qa/"><b>Invoice &amp; Receipt QA MCP</b><span>How to check an invoice&#x27;s math and duplicate charges before paying</span></a>
+        </div>
+        <p class="sub-note"><a href="../../#tools">Browse all 11 tools on the MCPLIX hub →</a> · <a href="../../llms-full.txt">llms-full.txt</a> · <a href="../../.well-known/mcp/server-card.json">MCP Server Card</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer sub-footer">
+    <div class="container sub-footer-inner">
+      <div>
+        <p style="margin:0 0 4px"><strong>MCPLIX</strong> — deterministic MCP tools for AI agents · <span>© 2026</span></p>
+        <p style="margin:0" class="sub-note">Roblox is a trademark of Roblox Corporation; MCPLIX is not affiliated with or endorsed by Roblox Corporation. Product names are trademarks of their respective owners.</p>
+      </div>
+      <nav class="sub-footer-nav" aria-label="Footer">
+        <a href="../../">Hub</a>
+        <a href="../../#audit">Free audit</a>
+        <a href="../../#tools">Tools</a>
+        <a href="../../#pricing">Pricing</a>
+        <a href="../../connect/">30-sec connect</a>
+        <a href="../../llms.txt">llms.txt</a>
+        <a href="../../llms-full.txt">llms-full.txt</a>
+        <a href="../../sitemap.xml">sitemap.xml</a>
+        <a href="../../privacy/">Privacy</a>
+        <a href="../../support/">Support</a>
+        <a href="../../terms/">Terms</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="../../assets/landing.js" defer></script>
+</body>
+</html>
