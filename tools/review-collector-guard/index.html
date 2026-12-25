@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>How to check a review-request or review-incentive message before sending it — MCPLIX</title>
+  <meta name="description" content="Deterministic review-request compliance MCP: 16-rule RC-001..016 gate over a 4-mode x 5-channel matrix, legal sequence planner, EN/KO templates and send-time score. Free MCP server, 3 calls a day, no paid plans.">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#141236">
+  <link rel="canonical" href="https://mcplix.github.io/tools/review-collector-guard/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="MCPLIX Tool Hub">
+  <meta property="og:title" content="How to check a review-request or review-incentive message before sending it">
+  <meta property="og:description" content="Deterministic review-request compliance MCP: 16-rule RC-001..016 gate over a 4-mode x 5-channel matrix, legal sequence planner, EN/KO templates and send-time score. Free MCP server, 3 calls a day, no paid plans.">
+  <meta property="og:url" content="https://mcplix.github.io/tools/review-collector-guard/">
+  <meta property="og:image" content="https://mcplix.github.io/assets/brand/og-image-mcplix.png?v=20261223b">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="../../assets/brand/favicon.svg">
+  <link rel="icon" href="../../assets/brand/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="../../assets/brand/apple-touch-icon.png">
+  <link rel="preload" href="../../assets/fonts/Inter-Variable.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="../../assets/fonts/Silkscreen-Bold.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="../../assets/styles.css">
+  <link rel="stylesheet" href="../../assets/subpage.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Review Collector Guard MCP",
+  "alternateName": "Review Collector Guard",
+  "description": "Deterministic, rule-based compliance toolkit for review requests and review incentives, built for local businesses and AI agents: (1) check_incentive_compliance wraps the RC-001..RC-016 engine over a 4-mode x 5-channel matrix (own_site, google, yelp, amazon, shop_app) — sentiment-conditioned rewards, implied positive w",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Any (remote MCP server over Streamable HTTP)",
+  "softwareVersion": "1.1",
+  "url": "https://mcplix.github.io/tools/review-collector-guard/",
+  "sameAs": [
+    "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.imloveleejoy-code%2Freview-collector-guard/versions/1.0.0",
+    "https://glama.ai/mcp/connectors/io.github.imloveleejoy-code/review-collector-guard"
+  ],
+  "provider": {
+    "@type": "Organization",
+    "name": "MCPLIX",
+    "url": "https://mcplix.github.io/"
+  },
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD",
+    "description": "3 free calls per day per client key (UTC) — free only, no paid plans and no checkout links."
+  },
+  "featureList": [
+    "check_incentive_compliance",
+    "plan_review_sequence",
+    "get_legal_templates",
+    "score_send_timing"
+  ],
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "MCPLIX Tool Hub",
+    "url": "https://mcplix.github.io/"
+  }
+}
+  </script>
+</head>
+<body class="sub-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header sub-header" id="top">
+    <div class="container header-inner">
+      <a class="brand" href="../../" aria-label="MCPLIX Tool Hub — home">
+        <img class="brand-mark" src="../../assets/brand/mcplix-mark.svg" width="34" height="34" alt="">
+        <span class="brand-name">MCPLIX</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="../../#tools">Tools</a>
+        <a href="../../#audit">Free audit</a>
+        <a href="../../connect/">30-sec connect</a>
+        <a href="../../#distribution">Distribution</a>
+        <a href="../../#pricing">Pricing</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="sub-main">
+    <section class="sub-hero">
+      <div class="container">
+        <p class="sub-crumbs"><a href="../../">MCPLIX Tool Hub</a> <span aria-hidden="true">/</span> <a href="../../#tools">Tools</a> <span aria-hidden="true">/</span> Review Collector Guard MCP</p>
+        <p class="sub-eyebrow"><span class="pulse-dot" aria-hidden="true"></span> FREE · 3 CALLS A DAY · MCP SERVER · NO API KEY</p>
+        <h1 class="sub-title">How do I check a review-request or review-incentive message and plan a compliant sequence?</h1>
+        <ul class="sub-meta" role="list">
+          <li><b>Official MCP Registry</b> Active · v1.0.0</li>
+          <li><b>Glama</b> Auto-import pending</li>
+          <li><b>Endpoint</b> review-collector-guard-mcp.onrender.com/mcp</li>
+          <li><b>Auth</b> none</li>
+        </ul>
+        <ul class="tool-facts" role="list">
+          <li><b>4</b><span>tools in this server</span></li>
+          <li><b>3</b><span>free calls per day</span></li>
+          <li><b>11</b><span>servers in the Official MCP Registry</span></li>
+          <li><b>v1.1</b><span>MCP schema · annotations</span></li>
+        </ul>
+        <div class="tool-cta-row">
+          <a class="btn btn-primary" href="../../#tool=review-collector-guard">Open Review Collector Guard on the hub →</a>
+          <a class="btn btn-ghost" href="../../connect/?tool=review-collector-guard">Connect in 30 seconds</a>
+          <a class="btn btn-ghost" href="../../#audit">Try the free browser audit</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="sub-section">
+      <div class="container">
+        <div class="tool-answer">
+          <p class="sub-p">Call <code>check_incentive_compliance</code> on the Review Collector Guard MCP server (<code>https://review-collector-guard-mcp.onrender.com/mcp</code>) with the platform, incentive and message text — for example the Korean message “5점 주시면 다음 구매 10% 할인” on own_site returns <strong>verdict: block</strong> with violations <strong>RC-001 · RC-002 · RC-003</strong> (sentiment-conditioned reward, implied positive wording, missing disclosure badge), a safe rewrite and the required badge text in EN and KO. Exact quotes never come back in the receipt — only lengths and a sha256 prefix.</p>
+          <p class="sub-p">The server wraps a 16-rule engine (RC-001..RC-016) over a 4-mode × 5-channel matrix (own_site, google, yelp, amazon, shop_app): sentiment-conditioned rewards, implied positive wording, missing disclosure badge, selective solicitation / review gating, rewards for editing or removing reviews, fake or guaranteed reviews, in-store pressure, undisclosed insiders, Korean economic disclosure, quiet hours, the 30-day 4-message frequency cap and missing opt-out. Unconfirmed facts stay <code>unverified</code> instead of being assumed.</p>
+          <p class="sub-p">The other three tools finish the job: <code>plan_review_sequence</code> turns an order or visit event into a legal multi-touch sequence (delay table, local 10:00–19:30 window, quiet hours 20:00–09:00, reminders at T+24h / T+72h / T+7d, stop rules, automatic channel reward locks); <code>get_legal_templates</code> returns copy-paste EN/KO templates for cafe, local_service, ecommerce, salon and digital × the five channels, each one verified against the RC engine; <code>score_send_timing</code> scores the happy-moment send time with the frequency-cap hold.</p>
+          <p class="sub-p">Pure Python stdlib, deterministic, no LLM, no network; 165/165 server tests including 600 template × engine compliance checks. Free only: 3 calls a day per client key (UTC), no auth, no API key, no paid plans. Rule-based reference only — not legal advice.</p>
+        </div>
+        <div class="ko-summary" lang="ko">
+          <h3>한국어 요약</h3>
+          <p>리뷰 요청·리뷰 보상 메시지를 보내기 전에 16개 규칙(RC-001~016)과 4모드 × 5채널(자체 사이트·Google·Yelp·Amazon·쇼핑앱) 매트릭스로 검사하는 컴플라이언스 MCP입니다. 예:“5점 주시면 10% 할인” → 판정 block(위반 RC-001·RC-002·RC-003), 안전한 대체 문구와 영·한 필수 고지 배지 문구를 함께 돌려줍니다. 합법 멀티터치 발송 시퀀스 플래너, 업종·채널별 영·한 복붙 템플릿, 만족 피크 발송 시점 점수(30일 4건 빈도 상한 포함)를 제공합니다. 확인되지 않은 사실은 추정하지 않고 unverified로 남깁니다. 하루 3회 무료, 유료 플랜 없음, 규칙 기반 참고 판정일 뿐 법률 자문이 아닙니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="sub-section" id="checks">
+      <div class="container">
+        <div class="sub-section-head">
+          <p class="eyebrow">WHAT IT CHECKS</p>
+          <h2 class="sub-h2">What does the review compliance MCP server check?</h2>
+          <p class="sub-p">Four deterministic tools over the RC-001..RC-016 engine and the 4-mode × 5-channel matrix; every receipt carries rule ids, a legal disclaimer and honest limits:</p>
+        </div>
+        <ul class="tool-fn-list">
+          <li class="tool-fn"><code class="tool-fn-name">check_incentive_compliance</code><p class="tool-fn-desc">Compliance gate for a review-reward message: 16-rule RC-001..RC-016 engine over the 4-mode x 5-channel matrix — verdict, violations with legal basis, safe rewrite, required badge text in EN/KO.</p></li>
+          <li class="tool-fn"><code class="tool-fn-name">plan_review_sequence</code><p class="tool-fn-desc">Order/visit event → legal multi-touch review sequence: delay table, local 10:00-19:30 window, quiet hours, reminders T+24h/72h/7d, stop rules, automatic channel reward locks (EN/KO).</p></li>
+          <li class="tool-fn"><code class="tool-fn-name">get_legal_templates</code><p class="tool-fn-desc">Industry (cafe / local_service / ecommerce / salon / digital) x channel (own_site / google / yelp / amazon / shop_app) x EN/KO copy-paste legal templates + required disclosure badge; yelp/amazon return do-not-send notices.</p></li>
+          <li class="tool-fn"><code class="tool-fn-name">score_send_timing</code><p class="tool-fn-desc">Happy-moment send-time score: deterministic delay table, 10:00-19:30 window, quiet hours 20:00-09:00 (TCPA/UX) and 30-day 4-message frequency-cap hold, with a localized explain.</p></li>
+        </ul>
+        <p class="sub-note">Server: <strong>Review Collector Guard MCP</strong> · endpoint <code class="inline-code">https://review-collector-guard-mcp.onrender.com/mcp</code> · health <code class="inline-code">https://review-collector-guard-mcp.onrender.com/health</code> · schema v1.1 with tool annotations and outputSchema · <a href="https://registry.modelcontextprotocol.io/v0.1/servers/io.github.imloveleejoy-code%2Freview-collector-guard/versions/1.0.0" target="_blank" rel="noopener noreferrer">Official MCP Registry record</a> · <a href="https://glama.ai/mcp/connectors/io.github.imloveleejoy-code/review-collector-guard" target="_blank" rel="noopener noreferrer">Glama connector</a></p>
+      </div>
+    </section>
+
+    <section class="sub-section" id="receipt">
+      <div class="container">
+        <div class="sub-section-head">
+          <p class="eyebrow">THE RECEIPT</p>
+          <h2 class="sub-h2">What does the JSON receipt for Review Collector Guard look like?</h2>
+          <p class="sub-p">Every MCPLIX tool returns the same shape: one JSON receipt in <code class="inline-code">content[0].text</code> (and <code class="inline-code">structuredContent</code>) with a verdict or status, a 0–100 score where applicable, issues with exact evidence, and an explicit list of what could not be verified.</p>
+        </div>
+        <div class="sub-grid sub-grid-2" style="align-items:start">
+          <div>
+            <h3 class="sub-h3">Request — <code class="inline-code">check_incentive_compliance</code></h3>
+            <div class="codeblock" data-codeblock>
+              <div class="codeblock-head"><span class="codeblock-label">JSON-RPC 2.0 · tools/call</span><button type="button" class="copy-btn" data-copy-block>Copy</button></div>
+              <pre><code>{
+  &quot;jsonrpc&quot;: &quot;2.0&quot;,
+  &quot;id&quot;: 1,
+  &quot;method&quot;: &quot;tools/call&quot;,
+  &quot;params&quot;: {
+    &quot;name&quot;: &quot;check_incentive_compliance&quot;,
+    &quot;arguments&quot;: {
+      &quot;platform&quot;: &quot;own_site&quot;,
+      &quot;target&quot;: &quot;own_store_review&quot;,
+      &quot;jurisdiction&quot;: &quot;US&quot;,
+      &quot;incentive&quot;: {
+        &quot;mode&quot;: &quot;neutral_store_discount&quot;,
+        &quot;percent&quot;: 10,
+        &quot;condition&quot;: &quot;review&quot;
+      },
+      &quot;message&quot;: {
+        &quot;channel&quot;: &quot;email&quot;,
+        &quot;locale&quot;: &quot;ko&quot;,
+        &quot;text&quot;: &quot;5점 주시면 다음 구매 10% 할인해 드려요! · 수신거부&quot;
+      },
+      &quot;disclosure&quot;: {
+        &quot;badge_required&quot;: true,
+        &quot;badge_included&quot;: false,
+        &quot;badge_text&quot;: &quot;&quot;
+      }
+    }
+  }
+}</code></pre>
+            </div>
+            <p class="sample-caption">Live receipt — trimmed — captured 2026-12-24 HST from review-collector-guard-mcp.onrender.com (check_incentive_compliance: KO store discount for a 5-star review).</p>
+          </div>
+          <div>
+            <h3 class="sub-h3">Response — trimmed receipt</h3>
+            <div class="codeblock receipt-sample" data-codeblock>
+              <div class="codeblock-head"><span class="codeblock-label">response · JSON receipt (trimmed)</span><button type="button" class="copy-btn" data-copy-block>Copy</button></div>
+              <pre><code>{
+  &quot;tool&quot;: &quot;check_incentive_compliance&quot;,
+  &quot;status&quot;: &quot;ok&quot;,
+  &quot;service_version&quot;: &quot;1.0.0&quot;,
+  &quot;rules_version&quot;: &quot;1.0.0&quot;,
+  &quot;verdict&quot;: &quot;block&quot;,
+  &quot;compliant&quot;: false,
+  &quot;input_summary&quot;: {
+    &quot;platform&quot;: &quot;own_site&quot;,
+    &quot;target&quot;: &quot;own_store_review&quot;,
+    &quot;jurisdiction&quot;: &quot;US&quot;,
+    &quot;locale&quot;: &quot;ko&quot;,
+    &quot;message_channel&quot;: &quot;email&quot;,
+    &quot;incentive_mode&quot;: &quot;neutral_store_discount&quot;,
+    &quot;incentive_percent&quot;: &quot;10&quot;,
+    &quot;incentive_condition&quot;: &quot;review&quot;,
+    &quot;matrix_decision&quot;: &quot;allow&quot;,
+    &quot;message_text_length&quot;: 32,
+    &quot;message_text_sha256_prefix&quot;: &quot;dc542aeae95b&quot;
+  },
+  &quot;violations&quot;: [
+    {
+      &quot;id&quot;: &quot;RC-001&quot;,
+      &quot;code&quot;: &quot;SENTIMENT_CONDITIONED_INCENTIVE&quot;,
+      &quot;severity&quot;: &quot;block&quot;,
+      &quot;basis&quot;: &quot;16 CFR 465.4 — Buying positive or negative consumer reviews&quot;,
+      &quot;summary_en&quot;: &quot;The message asks for a specific star rating together with a reward.&quot;
+    },
+    {
+      &quot;id&quot;: &quot;RC-002&quot;,
+      &quot;code&quot;: &quot;IMPLIED_POSITIVE_WORDING&quot;,
+      &quot;severity&quot;: &quot;block&quot;,
+      &quot;basis&quot;: &quot;16 CFR 465.4; FTC Consumer Reviews and Testimonials Rule Q&amp;A (implied conditions)&quot;,
+      &quot;summary_en&quot;: &quot;Implied positive wording detected — ask for an honest review with no sentiment.&quot;
+    },
+    {
+      &quot;id&quot;: &quot;RC-003&quot;,
+      &quot;code&quot;: &quot;INCENTIVE_NOT_DISCLOSED&quot;,
+      &quot;severity&quot;: &quot;block&quot;,
+      &quot;basis&quot;: &quot;16 CFR 255.5 — Disclosure of material connections (Endorsement Guides)&quot;,
+      &quot;summary_en&quot;: &quot;A reward is offered but the disclosure badge is not included (badge_included is not true).&quot;
+    }
+  ],
+  &quot;required_badge_text&quot;: {
+    &quot;en&quot;: &quot;This reviewer received a 10% discount on their next order for sharing an honest review (any star rating).&quot;,
+    &quot;ko&quot;: &quot;이 후기 작성자는 솔직한 후기에 대해 다음 구매 10% 할인을 받았습니다 (별점과 무관).&quot;
+  },
+  &quot;request_footer_text&quot;: {
+    &quot;en&quot;: &quot;You&#x27;ll receive a 10% discount on your next order for sharing an honest review — any star rating counts.&quot;,
+    &quot;ko&quot;: &quot;솔직한 후기를 남겨주시면 다음 구매에 쓸 10% 할인을 드려요 (별점과 무관).&quot;
+  },
+  &quot;badge_required&quot;: true,
+  &quot;badge_included&quot;: false,
+  &quot;badge_satisfied&quot;: false,
+  &quot;safe_rewrite&quot;: {
+    &quot;based_on&quot;: &quot;RC-001&quot;,
+    &quot;en&quot;: &quot;Share an honest review — any star rating is welcome — and get 10% off your next order. The reward is the same for every rating.&quot;,
+    &quot;ko&quot;: &quot;솔직한 후기를 남겨주시면 다음 구매에 쓸 10% 할인을 드려요 (어떤 별점이든 같은 혜택).&quot;
+  },
+  &quot;summary&quot;: &quot;block — 3건 적발 (RC-001, RC-002, RC-003)&quot;,
+  &quot;receipt_hash&quot;: &quot;d9567d62f32665bd3b819795079696acc553912ee2a250700cf7aa64eee97b7a&quot;,
+  &quot;legal_disclaimer&quot;: {
+    &quot;en&quot;: &quot;Rule-based flags only — not legal advice. Apply local law and platform updates.&quot;,
+    &quot;ko&quot;: &quot;규칙 기반 판정일 뿐 법률 자문이 아닙니다. 현지 법령과 플랫폼의 최신 정책을 확인하세요.&quot;
+  }
+}</code></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sub-section" id="call">
+      <div class="container">
+        <div class="sub-section-head">
+          <p class="eyebrow">HOW TO CALL IT</p>
+          <h2 class="sub-h2">How do I call Review Collector Guard from my AI or from a terminal?</h2>
+          <p class="sub-p">Two ways, same server: add the MCP URL to your AI client, or send one JSON-RPC POST yourself. No signup, no API key, no session.</p>
+        </div>
+        <div class="sub-grid sub-grid-2" style="align-items:start">
+          <div class="sub-card">
+            <h3 class="sub-h3">1 · In your AI client (30 seconds)</h3>
+            <ol class="sub-steps">
+              <li>Add a custom connector / MCP server with this URL: <code class="inline-code">https://review-collector-guard-mcp.onrender.com/mcp</code></li>
+              <li><strong>Claude</strong> (Free plan included, 1 custom connector): Settings → Connectors → Add custom connector.</li>
+              <li><strong>Gemini app</strong> (US · 18+ · personal Google account): Settings → Connected apps → Custom app.</li>
+              <li><strong>Grok</strong>: Settings → Connectors → New Connector → Custom. <strong>Cursor</strong>: Settings → MCP → Add new MCP server (type http).</li>
+              <li><strong>Gemini CLI</strong>: one command installs all 11 MCPLIX servers — <a href="https://github.com/imloveleejoy-code/mcplix-gemini-extension" target="_blank" rel="noopener noreferrer">mcplix-gemini-extension</a>.</li>
+            </ol>
+            <p class="sub-note"><a href="../../connect/?tool=review-collector-guard">Full client-by-client steps →</a></p>
+          </div>
+          <div class="sub-card">
+            <h3 class="sub-h3">2 · From a terminal (curl)</h3>
+            <div class="codeblock" data-codeblock>
+              <div class="codeblock-head"><span class="codeblock-label">bash · tools/call</span><button type="button" class="copy-btn" data-copy-block>Copy</button></div>
+              <pre><code>curl -sS https://review-collector-guard-mcp.onrender.com/mcp \
+  -H &#x27;Content-Type: application/json&#x27; \
+  -d &#x27;{&quot;jsonrpc&quot;: &quot;2.0&quot;, &quot;id&quot;: 1, &quot;method&quot;: &quot;tools/call&quot;, &quot;params&quot;: {&quot;name&quot;: &quot;check_incentive_compliance&quot;, &quot;arguments&quot;: {&quot;platform&quot;: &quot;own_site&quot;, &quot;target&quot;: &quot;own_store_review&quot;, &quot;jurisdiction&quot;: &quot;US&quot;, &quot;incentive&quot;: {&quot;mode&quot;: &quot;neutral_store_discount&quot;, &quot;percent&quot;: 10, &quot;condition&quot;: &quot;review&quot;}, &quot;message&quot;: {&quot;channel&quot;: &quot;email&quot;, &quot;locale&quot;: &quot;ko&quot;, &quot;text&quot;: &quot;5점 주시면 다음 구매 10% 할인해 드려요! · 수신거부&quot;}, &quot;disclosure&quot;: {&quot;badge_required&quot;: true, &quot;badge_included&quot;: false, &quot;badge_text&quot;: &quot;&quot;}}}}&#x27;</code></pre>
+            </div>
+            <p class="sub-note">This server sends <code class="inline-code">Access-Control-Allow-Origin: *</code>, so the free <a href="../../#audit">browser audit card</a> can call it directly from a web page.</p>
+          </div>
+        </div>
+        <div class="codeblock" data-codeblock style="margin-top:16px">
+          <div class="codeblock-head"><span class="codeblock-label">standard mcpServers config</span><button type="button" class="copy-btn" data-copy-block>Copy</button></div>
+          <pre><code id="mcplix-config">{
+  "mcpServers": {
+    "mcplix-review-collector-guard": {
+      "type": "streamable-http",
+      "url": "https://review-collector-guard-mcp.onrender.com/mcp"
+    }
+  }
+}</code></pre>
+        </div>
+        <p class="sub-note">Generic config — not a per-client certification. First call after ~15 minutes idle can take up to ~50 seconds while the free Render instance wakes.</p>
+      </div>
+    </section>
+
+    <section class="sub-section" id="limits">
+      <div class="container">
+        <div class="sub-grid sub-grid-2" style="align-items:start">
+          <div class="sub-card">
+            <p class="eyebrow">HONEST LIMITS</p>
+            <h2 class="sub-h2">What can't Review Collector Guard verify?</h2>
+            <p class="sub-p">Rule-based reference flags only — not legal advice and not a platform ruling. Missing facts (audience, all_buyers, insider relationship) stay unverified instead of being assumed; the engine checks the text and facts you supply, not what is actually sent. Apply current FTC/state law and platform policies before sending; sending, opt-out handling and platform compliance stay with your system.</p>
+            <ul class="sub-list">
+            <li>Rule-based reference flags only — not legal advice and not a platform ruling. Apply current FTC/state law and platform policies before sending.</li>
+            <li>Unknown facts (audience segment, all_buyers, insider relationship) stay &#x27;unverified&#x27; instead of being assumed; the compliance engine checks the text and facts you supply, not what is actually sent.</li>
+            <li>Free quota: 3 tool calls per client key per UTC day (X-Client-Key header, else first X-Forwarded-For IP, else socket IP); 4th call returns HTTP 429 (-32030). No auth, no paid plans.</li>
+            <li>First call after ~15 min idle can take up to ~50 s. Direct MCP endpoint only (no MCPize listing yet).</li>
+            </ul>
+          </div>
+          <div class="sub-card">
+            <p class="eyebrow">PRICING</p>
+            <h2 class="sub-h2">How much does Review Collector Guard cost?</h2>
+            <p class="sub-p"><strong>3 free calls a day</strong> per client key (UTC) on the direct endpoint — no signup, no card, no paid plans and no checkout links.</p>
+            <ul class="sub-list">
+              <li>Free only — no paid plans and no checkout links; the daily quota is 3 calls per client key (UTC).</li>
+              <li>Every call is deterministic and returns a compact JSON receipt — no LLM tokens are spent by the server.</li>
+              <li>Verified before publishing: 165/165 server tests passed · 16 RC-* rule ids (RC-001..RC-016) · 20 matrix cells (4 modes x 5 channels).</li>
+            </ul>
+            <p class="sub-note"><a href="../../#pricing">See all MCPLIX pricing →</a></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sub-section" id="more">
+      <div class="container">
+        <div class="sub-section-head">
+          <p class="eyebrow">MORE FREE MCPLIX TOOLS</p>
+          <h2 class="sub-h2">Other questions MCPLIX answers with one call.</h2>
+        </div>
+        <div class="tool-siblings">
+          <a class="tool-sibling" href="../completion-receipt-qa/"><b>Completion Receipt QA</b><span>How to QA a game thumbnail or app screenshot before release</span></a>
+          <a class="tool-sibling" href="../roblox-glb-spec-qa/"><b>Roblox GLB Spec QA</b><span>How to check a Roblox .glb against UGC and prop specs before upload</span></a>
+          <a class="tool-sibling" href="../web-seo-a11y/"><b>Web SEO, OG &amp; WCAG Audit</b><span>How to check a page&#x27;s SEO, Open Graph and WCAG contrast for free</span></a>
+          <a class="tool-sibling" href="../youtube-hook-analyzer/"><b>YouTube &amp; Shorts Hook Analyzer</b><span>How to get a YouTube transcript and analyze the first 3-second hook</span></a>
+          <a class="tool-sibling" href="../global-size-converter/"><b>Global Size Converter</b><span>How to convert clothing and shoe sizes between US, UK, EU, JP and KR</span></a>
+          <a class="tool-sibling" href="../tastefullyjoy-kitchen/"><b>TastefullyJOY Kitchen MCP</b><span>How to scale a recipe and convert cups, oven temperatures and allergens</span></a>
+        </div>
+        <p class="sub-note"><a href="../../#tools">Browse all 11 tools on the MCPLIX hub →</a> · <a href="../../llms-full.txt">llms-full.txt</a> · <a href="../../.well-known/mcp/server-card.json">MCP Server Card</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer sub-footer">
+    <div class="container sub-footer-inner">
+      <div>
+        <p style="margin:0 0 4px"><strong>MCPLIX</strong> — deterministic MCP tools for AI agents · <span>© 2026</span></p>
+        <p style="margin:0" class="sub-note">Roblox is a trademark of Roblox Corporation; MCPLIX is not affiliated with or endorsed by Roblox Corporation. Product names are trademarks of their respective owners.</p>
+      </div>
+      <nav class="sub-footer-nav" aria-label="Footer">
+        <a href="../../">Hub</a>
+        <a href="../../#audit">Free audit</a>
+        <a href="../../#tools">Tools</a>
+        <a href="../../#pricing">Pricing</a>
+        <a href="../../connect/">30-sec connect</a>
+        <a href="../../llms.txt">llms.txt</a>
+        <a href="../../llms-full.txt">llms-full.txt</a>
+        <a href="../../sitemap.xml">sitemap.xml</a>
+        <a href="../../privacy/">Privacy</a>
+        <a href="../../support/">Support</a>
+        <a href="../../terms/">Terms</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="../../assets/landing.js" defer></script>
+</body>
+</html>
