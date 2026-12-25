@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Connect MCPLIX to your AI in 30 seconds — Claude, ChatGPT, Gemini, Grok, Cursor, Windsurf</title>
+  <meta name="description" content="Copy one URL and connect any MCPLIX tool to Claude (Free plan included), ChatGPT, Gemini, Grok, Cursor, Windsurf or Gemini CLI. No API key, no install, 3 free calls a day on every tool.">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#141236">
+  <link rel="canonical" href="https://mcplix.github.io/connect/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="MCPLIX Tool Hub">
+  <meta property="og:title" content="Connect MCPLIX to your AI in 30 seconds">
+  <meta property="og:description" content="One MCP URL for Claude, ChatGPT, Gemini, Grok, Cursor, Windsurf and Gemini CLI. No API key, no install, 3 free calls a day.">
+  <meta property="og:url" content="https://mcplix.github.io/connect/">
+  <meta property="og:image" content="https://mcplix.github.io/assets/brand/og-image-mcplix.png?v=20261223b">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="../assets/brand/favicon.svg">
+  <link rel="icon" href="../assets/brand/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="../assets/brand/apple-touch-icon.png">
+  <link rel="preload" href="../assets/fonts/Inter-Variable.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="../assets/fonts/Silkscreen-Bold.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="../assets/styles.css">
+  <link rel="stylesheet" href="../assets/subpage.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Connect MCPLIX to your AI in 30 seconds",
+    "description": "Copy one URL and connect any MCPLIX MCP server to Claude, ChatGPT, Gemini, Grok, Cursor, Windsurf or Gemini CLI. No API key, no install, 3 free calls a day.",
+    "url": "https://mcplix.github.io/connect/",
+    "isPartOf": { "@type": "WebSite", "url": "https://mcplix.github.io/", "name": "MCPLIX Tool Hub" },
+    "publisher": { "@type": "Organization", "name": "MCPLIX", "url": "https://mcplix.github.io/" },
+    "inLanguage": "en"
+  }
+  </script>
+</head>
+<body class="sub-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header sub-header" id="top">
+    <div class="container header-inner">
+      <a class="brand" href="../" aria-label="MCPLIX Tool Hub — home">
+        <img class="brand-mark" src="../assets/brand/mcplix-mark.svg" width="34" height="34" alt="">
+        <span class="brand-name">MCPLIX</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="../#tools">Tools</a>
+        <a href="../#audit">Free audit</a>
+        <a href="./" aria-current="page">30-sec connect</a>
+        <a href="../#distribution">Distribution</a>
+        <a href="../#pricing">Pricing</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="sub-main">
+    <section class="sub-hero">
+      <div class="container">
+        <p class="sub-crumbs"><a href="../">MCPLIX Tool Hub</a> <span aria-hidden="true">/</span> Connect in 30 seconds</p>
+        <p class="sub-eyebrow"><span class="pulse-dot" aria-hidden="true"></span> ZERO INSTALL · NO API KEY · 3 FREE CALLS A DAY</p>
+        <h1 class="sub-title">Connect MCPLIX to your AI in 30 seconds.</h1>
+        <p class="sub-lede">Every MCPLIX server is a public, stateless <strong>Streamable HTTP MCP</strong> endpoint. There is nothing to install, no API key and no sign-up: copy one URL, paste it into your AI client's connector settings, and ask your question. All eleven servers give you <strong>3 free calls a day</strong>.</p>
+        <ul class="sub-meta" role="list">
+          <li><b>11</b> live servers</li>
+          <li><b>40</b> tools ready now</li>
+          <li>No auth header</li>
+          <li>Deterministic JSON receipts</li>
+          <li>Official MCP Registry · 11/11 active</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="sub-section" id="pick">
+      <div class="container">
+        <div class="connect-picker">
+          <div class="connect-picker-row">
+            <label class="connect-picker-label" for="connect-tool-select">1 · Pick a tool</label>
+            <select class="connect-select" id="connect-tool-select" aria-label="Pick an MCPLIX tool">
+              <option value="web-seo-a11y">Web SEO, OG &amp; WCAG Audit — web-seo-a11y</option>
+            </select>
+          </div>
+          <div class="connect-url-row">
+            <span class="connect-picker-label">2 · Copy its MCP URL</span>
+            <code data-connect-endpoint>https://web-seo-a11y-mcp.onrender.com/mcp</code>
+            <button type="button" class="copy-btn" id="connect-copy-url">Copy URL</button>
+          </div>
+          <div class="connect-picker-row">
+            <span class="connect-picker-label">3 · Paste it into one of the clients below</span>
+          </div>
+          <div class="connect-test-row">
+            <button type="button" class="copy-btn" id="connect-test-btn">Ping from this browser</button>
+            <span class="connect-test-out" id="connect-test-out" role="status" aria-live="polite"></span>
+          </div>
+          <p class="sub-note" id="connect-test-hint">Browser check available for this server (it sends CORS headers).</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="sub-section" id="quickstart-ko" lang="ko">
+      <div class="container">
+        <div class="ko-summary">
+          <h3>한국어 30초 요약 — 클라이언트별 연결법</h3>
+          <p>
+            <strong>Claude(무료 포함)</strong>: claude.ai → 설정 → Connectors → Add custom connector → 이름 아무거나, URL에 위 주소를 붙여넣기. 무료 플랜은 커스텀 커넥터 1개까지 허용됩니다.<br>
+            <strong>Gemini 앱</strong>: 미국·18세 이상·개인 Google 계정·영어·Gemini 앱 활동 ON·웹에서만 → 설정 → 연결된 앱(Connected apps) → Custom app → MCP 서버 URL 붙여넣기.<br>
+            <strong>Gemini CLI</strong>: 터미널에 <code class="inline-code">gemini extensions install https://github.com/imloveleejoy-code/mcplix-gemini-extension</code> 한 줄 — 11개 서버가 한 번에 붙습니다.<br>
+            <strong>Grok</strong>: grok.com → Settings → Connectors → New Connector → Custom → MCP URL 붙여넣기.<br>
+            <strong>Cursor</strong>: Settings → MCP → Add new MCP server (Type: http) → URL 붙여넣기. <strong>Windsurf</strong>: <code class="inline-code">mcp_config.json</code>에 <code class="inline-code">serverUrl</code>로 추가.<br>
+            <strong>ChatGPT</strong>: Plus/Pro/Business 등 일부 플랜에서만 커스텀 MCP 서버 추가가 가능하며(플랜별 상이), 무료 플랜은 아직 공식 지원 문서가 없습니다. 무료로 쓰려면 위 Claude·Gemini·Grok·Cursor·Gemini CLI를 권장합니다.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="sub-section" id="clients">
+      <div class="container">
+        <div class="sub-section-head">
+          <p class="eyebrow">CLIENT BY CLIENT</p>
+          <h2 class="sub-h2">Pick your AI client.</h2>
+          <p class="sub-p">Steps below are copied from each provider's current official documentation (checked 2026-12-24). Where a plan or region limits a feature, it is stated plainly.</p>
+        </div>
+
+        <ul class="client-nav" role="list" aria-label="Jump to a client">
+          <li><a href="#claude">Claude</a></li>
+          <li><a href="#claude-code">Claude Code</a></li>
+          <li><a href="#chatgpt">ChatGPT</a></li>
+          <li><a href="#gemini">Gemini app</a></li>
+          <li><a href="#gemini-cli">Gemini CLI</a></li>
+          <li><a href="#grok">Grok</a></li>
+          <li><a href="#cursor">Cursor</a></li>
+          <li><a href="#windsurf">Windsurf</a></li>
+          <li><a href="#raw">Any client / curl</a></li>
+        </ul>
+
+        <div class="sub-grid sub-grid-2">
+          <!-- Claude -->
+          <article class="sub-card sub-card-accent client-card" id="claude">
+            <div class="client-card-head">
+              <h3 class="client-name">Claude (claude.ai — Free plan included)</h3>
+              <span class="pill pill-live">Free: 1 custom connector</span>
+            </div>
+            <p class="sub-p">Add the server as a <strong>custom connector</strong>. It works on Free, Pro, Max, Ultra, Team and Enterprise plans; <strong>Free accounts are limited to one custom connector</strong>.</p>
+            <ol class="sub-steps">
+              <li>Open <a href="https://claude.ai" target="_blank" rel="noopener noreferrer">claude.ai</a> → <strong>Settings → Connectors</strong>.</li>
+              <li>Click <strong>Add custom connector</strong>.</li>
+              <li>Name it e.g. <code class="inline-code">MCPlix — <span data-connect-name>Web SEO, OG &amp; WCAG Audit</span></code>.</li>
+              <li>Paste the MCP URL from step 2: <code class="inline-code" data-connect-endpoint>https://web-seo-a11y-mcp.onrender.com/mcp</code></li>
+              <li>Save, start a chat, and ask: <em>"Use the MCPlix Web SEO tool to audit https://example.com"</em>.</li>
+            </ol>
+            <p class="client-note client-note-info">Free plan gives you one custom connector — connect the tool you need most, or use Gemini CLI (below) to load all ten at once.</p>
+            <p class="client-src">Source: <a href="https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp" target="_blank" rel="noopener noreferrer">Anthropic Help — Get started with custom connectors using remote MCP</a></p>
+          </article>
+
+          <!-- Claude Code -->
+          <article class="sub-card client-card" id="claude-code">
+            <div class="client-card-head">
+              <h3 class="client-name">Claude Code (CLI)</h3>
+              <span class="pill pill-cyan">one command</span>
+            </div>
+            <p class="sub-p">Add the server with the Claude Code CLI, then restart Claude Code if the tools do not appear:</p>
+            <div class="codeblock">
+              <div class="codeblock-head"><span class="codeblock-label">terminal</span><button type="button" class="copy-btn" data-copy-target="connect-claude-cli-code">Copy</button></div>
+              <pre><code id="connect-claude-cli-code">claude mcp add --transport http mcplix-web-seo-a11y https://web-seo-a11y-mcp.onrender.com/mcp</code></pre>
+            </div>
+            <p class="sub-note">Claude Desktop uses the same <strong>Settings → Connectors → Add custom connector</strong> flow as claude.ai. After adding, check <code class="inline-code">/mcp</code> in Claude Code to confirm the server shows its tools.</p>
+            <p class="client-src">Source: <a href="https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp" target="_blank" rel="noopener noreferrer">Anthropic Help — remote MCP connectors</a></p>
+          </article>
+
+          <!-- ChatGPT -->
+          <article class="sub-card client-card" id="chatgpt">
+            <div class="client-card-head">
+              <h3 class="client-name">ChatGPT</h3>
+              <span class="pill pill-amber">plan-dependent</span>
+            </div>
+            <p class="sub-p">ChatGPT's <strong>custom MCP servers</strong> are available on some plans only: Business, Enterprise and Edu support full MCP; Pro can connect custom MCP servers with read/fetch permissions. Free, Go and Plus custom-MCP availability is <strong>not documented</strong> by OpenAI, so treat it as plan-dependent.</p>
+            <ol class="sub-steps">
+              <li>Open ChatGPT on the web → <strong>Settings → Connectors</strong> (or Apps).</li>
+              <li>Open <strong>Advanced settings</strong> and switch on <strong>Developer mode</strong> if it is offered.</li>
+              <li>Choose <strong>Create custom connector</strong> / <strong>Add custom MCP server</strong>.</li>
+              <li>Paste the MCP URL: <code class="inline-code">https://web-seo-a11y-mcp.onrender.com/mcp</code> (or the one you copied above) and save.</li>
+            </ol>
+            <p class="client-note">Free ChatGPT users: a MCPLIX plugin for the ChatGPT plugin directory is in preparation. Until it is listed, connect through Claude, Gemini, Grok, Cursor or Gemini CLI — all free.</p>
+            <p class="client-src">Sources: <a href="https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt" target="_blank" rel="noopener noreferrer">OpenAI Help — Connecting custom MCP servers</a> · <a href="https://developers.openai.com/api/docs/guides/custom-mcp-server" target="_blank" rel="noopener noreferrer">Developer docs</a></p>
+          </article>
+
+          <!-- Gemini app -->
+          <article class="sub-card client-card" id="gemini">
+            <div class="client-card-head">
+              <h3 class="client-name">Gemini app (gemini.google.com)</h3>
+              <span class="pill pill-cyan">US · 18+ · personal Google account</span>
+            </div>
+            <p class="sub-p">Gemini's consumer app can add a custom app that speaks MCP. Google's requirements: <strong>United States, 18+, personal Google account, English UI, Gemini Apps Activity turned on, and the web version</strong>.</p>
+            <ol class="sub-steps">
+              <li>Open <a href="https://gemini.google.com" target="_blank" rel="noopener noreferrer">gemini.google.com</a> → <strong>Settings → Connected apps</strong> (Manage apps).</li>
+              <li>Choose <strong>Custom app</strong> → <strong>Add MCP server</strong>.</li>
+              <li>Paste the MCP URL from step 2 and save.</li>
+              <li>In a chat, ask: <em>"Use the MCPlix tool to convert women's US 7 shoe size"</em> (or whichever tool you connected).</li>
+            </ol>
+            <p class="client-note">If "Custom app" is not shown, the feature is not yet enabled for that account — nothing about your setup is wrong.</p>
+            <p class="client-src">Source: <a href="https://support.google.com/gemini/answer/17209137" target="_blank" rel="noopener noreferrer">Google Help — Gemini connected apps / custom app</a></p>
+          </article>
+
+          <!-- Gemini CLI -->
+          <article class="sub-card sub-card-accent client-card" id="gemini-cli">
+            <div class="client-card-head">
+              <h3 class="client-name">Gemini CLI extension — all 11 servers in one command</h3>
+              <span class="pill pill-live">1 command · 11 servers</span>
+            </div>
+            <p class="sub-p">The public <a href="https://github.com/imloveleejoy-code/mcplix-gemini-extension" target="_blank" rel="noopener noreferrer">mcplix-gemini-extension</a> repository bundles every MCPLIX server as a Gemini CLI extension (Streamable HTTP, no API key).</p>
+            <div class="codeblock">
+              <div class="codeblock-head"><span class="codeblock-label">terminal</span><button type="button" class="copy-btn" data-copy-target="connect-gemini-cli-code">Copy</button></div>
+              <pre><code id="connect-gemini-cli-code">gemini extensions install https://github.com/imloveleejoy-code/mcplix-gemini-extension</code></pre>
+            </div>
+            <p class="sub-note">Restart Gemini CLI and run <code class="inline-code">/mcp</code> to see the servers. Update later with <code class="inline-code">gemini extensions update mcplix-gemini-extension</code>. The manifest uses <code class="inline-code">httpUrl</code> per Gemini CLI's MCP configuration.</p>
+            <p class="client-src">Source: <a href="https://github.com/google-gemini/gemini-cli/blob/main/docs/extensions/releasing.md" target="_blank" rel="noopener noreferrer">Gemini CLI — Releasing extensions</a> · <a href="https://github.com/google-gemini/gemini-cli/blob/main/docs/tools/mcp-server.md" target="_blank" rel="noopener noreferrer">MCP servers with Gemini CLI</a></p>
+          </article>
+
+          <!-- Grok -->
+          <article class="sub-card client-card" id="grok">
+            <div class="client-card-head">
+              <h3 class="client-name">Grok (grok.com)</h3>
+              <span class="pill pill-cyan">custom connector</span>
+            </div>
+            <ol class="sub-steps">
+              <li>Open <a href="https://grok.com" target="_blank" rel="noopener noreferrer">grok.com</a> → <strong>Settings → Connectors</strong>.</li>
+              <li>Click <strong>New Connector → Custom</strong>.</li>
+              <li>Paste the MCP URL from step 2 as the server URL and save.</li>
+              <li>Ask Grok to run the tool in a chat.</li>
+            </ol>
+            <p class="client-src">Source: <a href="https://docs.grok.com/grok/connectors" target="_blank" rel="noopener noreferrer">Grok docs — Connectors</a></p>
+          </article>
+
+          <!-- Cursor -->
+          <article class="sub-card client-card" id="cursor">
+            <div class="client-card-head">
+              <h3 class="client-name">Cursor</h3>
+              <span class="pill pill-cyan">MCP settings</span>
+            </div>
+            <ol class="sub-steps">
+              <li>Cursor → <strong>Settings → MCP → Add new MCP server</strong>.</li>
+              <li>Type: <strong>http</strong> (Streamable HTTP) → paste the MCP URL → Save.</li>
+            </ol>
+            <p class="sub-p" style="margin-top:12px">Or edit <code class="inline-code">~/.cursor/mcp.json</code>:</p>
+            <div class="codeblock">
+              <div class="codeblock-head"><span class="codeblock-label">~/.cursor/mcp.json</span><button type="button" class="copy-btn" data-copy-target="connect-cursor-code">Copy</button></div>
+              <pre><code id="connect-cursor-code">{
+  "mcpServers": {
+    "mcplix-web-seo-a11y": {
+      "url": "https://web-seo-a11y-mcp.onrender.com/mcp"
+    }
+  }
+}</code></pre>
+            </div>
+          </article>
+
+          <!-- Windsurf -->
+          <article class="sub-card client-card" id="windsurf">
+            <div class="client-card-head">
+              <h3 class="client-name">Windsurf</h3>
+              <span class="pill pill-cyan">mcp_config.json</span>
+            </div>
+            <ol class="sub-steps">
+              <li>Windsurf → <strong>Settings → Cascade → MCP Servers → View raw config</strong>.</li>
+              <li>Add the server entry below to <code class="inline-code">~/.codeium/windsurf/mcp_config.json</code> and save.</li>
+            </ol>
+            <div class="codeblock">
+              <div class="codeblock-head"><span class="codeblock-label">mcp_config.json</span><button type="button" class="copy-btn" data-copy-target="connect-windsurf-code">Copy</button></div>
+              <pre><code id="connect-windsurf-code">{
+  "mcpServers": {
+    "mcplix-web-seo-a11y": {
+      "serverUrl": "https://web-seo-a11y-mcp.onrender.com/mcp"
+    }
+  }
+}</code></pre>
+            </div>
+          </article>
+
+          <!-- Universal config -->
+          <article class="sub-card client-card" id="universal">
+            <div class="client-card-head">
+              <h3 class="client-name">Any MCP client — universal config</h3>
+              <span class="pill">mcpServers JSON</span>
+            </div>
+            <p class="sub-p">Most MCP-capable clients (Claude Desktop, Cursor, Windsurf, Codex, n8n and others) accept a standard <code class="inline-code">mcpServers</code> entry. This is a generic config — not a per-client certification.</p>
+            <div class="codeblock">
+              <div class="codeblock-head"><span class="codeblock-label">mcpServers · streamable-http</span><button type="button" class="copy-btn" data-copy-target="connect-universal-code">Copy</button></div>
+              <pre><code id="connect-universal-code">{
+  "mcpServers": {
+    "mcplix-web-seo-a11y": {
+      "type": "streamable-http",
+      "url": "https://web-seo-a11y-mcp.onrender.com/mcp"
+    }
+  }
+}</code></pre>
+            </div>
+          </article>
+
+          <!-- Raw HTTP -->
+          <article class="sub-card client-card" id="raw">
+            <div class="client-card-head">
+              <h3 class="client-name">Any language — raw JSON-RPC over HTTP</h3>
+              <span class="pill">no SDK needed</span>
+            </div>
+            <p class="sub-p">The endpoints are stateless Streamable HTTP: one <code class="inline-code">POST</code> with JSON-RPC 2.0. No session id, no auth header.</p>
+            <div class="codeblock">
+              <div class="codeblock-head"><span class="codeblock-label">curl · tools/list</span><button type="button" class="copy-btn" data-copy-target="connect-raw-code">Copy</button></div>
+              <pre><code id="connect-raw-code">curl -sS https://web-seo-a11y-mcp.onrender.com/mcp \
+  -H 'Content-Type: application/json' \
+  -d '{"jsonrpc":"2.0","id":1,"method":"tools/list","params":{}}'</code></pre>
+            </div>
+            <p class="sub-note">To call a tool, send <code class="inline-code">method: "tools/call"</code> with <code class="inline-code">params.name</code> and <code class="inline-code">params.arguments</code>. Every input and output field is documented in <a href="../llms-full.txt">llms-full.txt</a>.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="sub-section" id="notes">
+      <div class="container">
+        <div class="sub-grid sub-grid-2">
+          <div class="sub-card">
+            <h2 class="sub-h3">Honest limits</h2>
+            <ul class="sub-list">
+              <li><strong>Cold start:</strong> after ~15 minutes idle the free Render instance can take up to ~50 seconds to wake. The first call waits; later calls answer in 0.1–1.5 s.</li>
+              <li><strong>3 free calls a day</strong> per tool is the published free tier. Direct endpoints also enforce a rate limit of 60 tool calls a minute per IP.</li>
+              <li><strong>Public URLs only:</strong> private, loopback and non-http(s) addresses are blocked on purpose (SSRF guard).</li>
+              <li><strong>No auth header, no API key</strong> — that is why these servers can be added to free plans. Paid per-check checkout (where live) is handled on Apify Store, not here.</li>
+            </ul>
+          </div>
+          <div class="sub-card">
+            <h2 class="sub-h3">Why the browser ping only works on some servers</h2>
+            <ul class="sub-list">
+              <li>Cross-origin browser calls need the server to send <code class="inline-code">Access-Control-Allow-Origin</code>. Today <strong>4 of 11</strong> MCPLIX servers send it: Web SEO &amp; WCAG, Roblox GLB Spec QA, YouTube Hook Analyzer and Review Collector Guard — the first three are the ones the free <a href="../#audit">1-click audit card</a> uses.</li>
+              <li>The other 7 servers do not send CORS headers yet (Review Collector Guard does). They work in every MCP client (CORS does not apply there) but a web page cannot read their response directly. Adding CORS to them is a server change queued for a later deploy.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer sub-footer">
+    <div class="container sub-footer-inner">
+      <div>
+        <p style="margin:0 0 4px"><strong>MCPLIX</strong> — deterministic MCP tools for AI agents · <span id="footer-year">© 2026</span></p>
+        <p style="margin:0" class="sub-note">Roblox is a trademark of Roblox Corporation; MCPLIX is not affiliated with or endorsed by Roblox Corporation. Product names are trademarks of their respective owners.</p>
+      </div>
+      <nav class="sub-footer-nav" aria-label="Footer">
+        <a href="../">Hub</a>
+        <a href="../#audit">Free audit</a>
+        <a href="../#tools">Tools</a>
+        <a href="../#pricing">Pricing</a>
+        <a href="../llms.txt">llms.txt</a>
+        <a href="../llms-full.txt">llms-full.txt</a>
+        <a href="../sitemap.xml">sitemap.xml</a>
+        <a href="../privacy/">Privacy</a>
+        <a href="../support/">Support</a>
+        <a href="../terms/">Terms</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="../assets/connect.js" defer></script>
+</body>
+</html>
