@@ -1,0 +1,1961 @@
+{
+  "meta": {
+    "site_name": "MCPLIX Tool Hub",
+    "brand": "MCPLIX",
+    "base_url": "https://mcplix.github.io/",
+    "repo": "imloveleejoy-code/joyleestudio-tools",
+    "updated_at": "2026-12-24",
+    "verification": {
+      "verified_at": "2026-12-24",
+      "verified_at_hst": "2026-12-24 13:41 HST",
+      "mcp_registry": {
+        "total": 11,
+        "active": 11,
+        "version": "1.0.0",
+        "published_at": "2026-12-22T06:21:08Z",
+        "kitchen_published_at": "2026-12-22T22:11:59.781974Z",
+        "invoice_receipt_published_at": "2026-12-22T23:26:49.803208Z",
+        "cs_review_published_at": "2026-12-22T23:26:49.975185Z",
+        "roblox_ugc_published_at": "2026-12-22T23:37:36.69376Z",
+        "grain_woodworking_published_at": "2026-12-22T23:37:36.847631Z",
+        "review_collector_published_at": "2026-12-24T23:14:41.491646Z"
+      },
+      "glama": {
+        "total": 11,
+        "healthy": 10,
+        "pending": 1,
+        "ownership": "verified",
+        "ownership_verified": 10,
+        "uptime": "100.0%",
+        "tdqs_scored": 10,
+        "tdqs_grade": "A"
+      },
+      "mcpize": {
+        "total": 10,
+        "live": 5,
+        "listed": 3,
+        "review_pending": 2
+      },
+      "schema": {
+        "version": "1.1",
+        "annotations": true,
+        "output_schema": true
+      },
+      "apify": {
+        "live": 4,
+        "single_usd": "0.02",
+        "bundle_usd": "0.08",
+        "urls": [
+          "https://apify.com/joyleestudio/invoice-receipt-qa",
+          "https://apify.com/joyleestudio/cs-review-qa",
+          "https://apify.com/joyleestudio/web-seo-a11y",
+          "https://apify.com/joyleestudio/roblox-glb-spec-qa"
+        ]
+      }
+    },
+    "categories": [
+      {
+        "id": "qa-dev",
+        "label": {
+          "en": "QA & Dev",
+          "ko": "QA & 개발"
+        }
+      },
+      {
+        "id": "creator",
+        "label": {
+          "en": "Creator",
+          "ko": "크리에이터"
+        }
+      },
+      {
+        "id": "commerce",
+        "label": {
+          "en": "Commerce",
+          "ko": "커머스"
+        }
+      },
+      {
+        "id": "kitchen",
+        "label": {
+          "en": "Kitchen",
+          "ko": "주방·요리"
+        }
+      },
+      {
+        "id": "woodworking",
+        "label": {
+          "en": "Woodworking",
+          "ko": "목공"
+        }
+      }
+    ]
+  },
+  "tools": [
+    {
+      "id": "completion-receipt-qa",
+      "order": 1,
+      "slug": "completionreceiptqa",
+      "name": {
+        "en": "Completion Receipt QA",
+        "ko": "완료 영수증 QA"
+      },
+      "short_name": "Completion Receipt",
+      "tagline": {
+        "en": "Pre-release image & asset QA with a 100-point deterministic receipt.",
+        "ko": "출시 전 이미지·에셋을 100점 만점 결정론적 영수증으로 검수."
+      },
+      "description": {
+        "en": "Checks game thumbnails, app UI screenshots and social images before release: edge clipping, alpha, focal clarity, contrast, 180px legibility, near-duplicates and request-spec mismatches. One call returns a compact JSON receipt with pass / needs_fix / unverified, a 0–100 score (PASS at 85+) and a 3-line fix. Runs locally on Pillow + OpenCV + NumPy — no LLM, no third-party uploads.",
+        "ko": "출시 전 게임 썸네일·앱 UI 스크린샷·소셜 이미지를 검수합니다. 4면 잘림, 알파, 초점 명료도, 대비, 180px 가독성, 근접 중복, 요청서 불일치를 확인해 pass / needs_fix / unverified 판정, 0–100 점수(85점 이상 PASS), 3줄 수정안을 JSON 영수증으로 돌려줍니다. Pillow + OpenCV + NumPy 로컬 처리 — LLM도 외부 업로드도 없습니다."
+      },
+      "status": "live",
+      "status_note": {
+        "en": "Live MCP endpoint · 3 free calls a day",
+        "ko": "MCP 엔드포인트 라이브 · 하루 3회 무료"
+      },
+      "category": "qa-dev",
+      "channels": [
+        "mcpize",
+        "direct"
+      ],
+      "mcpize_url": "https://mcpize.com/mcp/completionreceiptqa",
+      "mcp_endpoint": "https://completion-receipt-mcp.onrender.com/mcp",
+      "health_url": "https://completion-receipt-mcp.onrender.com/health",
+      "verification": {
+        "schema": "1.1",
+        "annotations": true,
+        "output_schema": true,
+        "mcp_registry": {
+          "id": "io.github.imloveleejoy-code/completion-receipt-qa",
+          "version": "1.0.0",
+          "status": "active",
+          "is_latest": true,
+          "published_at": "2026-12-22T06:21:08.20296Z",
+          "url": "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.imloveleejoy-code%2Fcompletion-receipt-qa/versions/1.0.0"
+        },
+        "glama": {
+          "id": "io.github.imloveleejoy-code/completion-receipt-qa",
+          "status": "healthy",
+          "ownership": "verified",
+          "uptime": "100.0%",
+          "tdqs": {
+            "grade": "A",
+            "score": 3.9,
+            "scale": 5.0
+          },
+          "url": "https://glama.ai/mcp/connectors/io.github.imloveleejoy-code/completion-receipt-qa",
+          "badge_url": "https://glama.ai/mcp/connectors/io.github.imloveleejoy-code/completion-receipt-qa/badges/score.svg"
+        }
+      },
+      "docs_url": null,
+      "icon": "assets/brand/icon-completion-receipt-256.webp",
+      "icon_96": "assets/brand/icon-completion-receipt-96.webp",
+      "accent": "#2DD4BF",
+      "apify_slot": null,
+      "apify": null,
+      "tools": [
+        {
+          "name": "audit_single_asset",
+          "desc": {
+            "en": "1 image → full numeric receipt with score, evidence and a 3-line fix (free daily taste).",
+            "ko": "이미지 1장 → 점수·근거·3줄 수정안이 담긴 전체 수치 영수증 (무료 맛보기)."
+          }
+        },
+        {
+          "name": "audit_asset_bundle",
+          "desc": {
+            "en": "Up to 5 images → per-file verdicts, duplicate pairs, request-spec check and prioritized fix list.",
+            "ko": "최대 5장 → 파일별 판정, 중복 쌍, 요청서 대조, 우선순위 수정 목록."
+          }
+        }
+      ],
+      "pricing": {
+        "free_per_day": 3,
+        "currency": "USD",
+        "single_usd": "0.90",
+        "single_unit": {
+          "en": "per image",
+          "ko": "이미지당"
+        },
+        "bundle_usd": "4.50",
+        "bundle_items": 5,
+        "bundle_label": {
+          "en": "5-image bundle",
+          "ko": "5장 묶음"
+        },
+        "summary": {
+          "en": "3 free single-image checks / day → $0.90 per image · $4.50 per 5-image bundle",
+          "ko": "하루 무료 단건 3회 → 이미지당 $0.90 · 5장 묶음 $4.50"
+        },
+        "note": {
+          "en": "3 free single-image checks a day. Per-image pricing — $0.90 per image or $4.50 per 5-image bundle — not the $0.02 flat per-call rate. Listed on MCPize; paid checkout for this tool is coming soon.",
+          "ko": "하루 무료 단건 3회. 1회 $0.02 정액이 아닌 이미지 단위 요금(이미지당 $0.90 · 5장 묶음 $4.50)입니다. MCPize에 등록되어 있으며, 이 도구의 유료 결제는 곧 열립니다."
+        }
+      },
+      "test_metrics": [
+        {
+          "value": "v2.4",
+          "label": {
+            "en": "check_assets.py engine",
+            "ko": "check_assets.py 엔진"
+          }
+        },
+        {
+          "value": "53/53",
+          "label": {
+            "en": "MCP server tests passed",
+            "ko": "MCP 서버 테스트 통과"
+          }
+        },
+        {
+          "value": "5/5 · 0/5",
+          "label": {
+            "en": "synthetic defects caught · false positives",
+            "ko": "합성 결함 검출 · 정상 오탐"
+          }
+        },
+        {
+          "value": "0.50 s",
+          "label": {
+            "en": "for a 10-image set (local, $0.00)",
+            "ko": "10장 세트 처리 (로컬, $0.00)"
+          }
+        }
+      ],
+      "limits": [
+        {
+          "en": "First call after ~15 min idle can take up to ~50 s to wake.",
+          "ko": "약 15분 유휴 후 첫 호출은 깨어나는 데 최대 ~50초 걸릴 수 있습니다."
+        },
+        {
+          "en": "Deterministic pixel heuristics: it validates technical/visual completion, not artistic quality or brand fit.",
+          "ko": "결정론적 픽셀 휴리스틱입니다. 기술·시각적 완성도를 검사할 뿐 예술성이나 브랜드 적합성은 판단하지 않습니다."
+        },
+        {
+          "en": "Read-only QA: the receipt tells you what to fix, it never edits the image.",
+          "ko": "읽기 전용 검수입니다. 무엇을 고칠지 알려주지만 이미지를 수정하지는 않습니다."
+        },
+        {
+          "en": "MCPize listing is the Free Community Catalog; paid per-call billing is not connected to a payment provider yet.",
+          "ko": "MCPize 등록은 무료 Community Catalog이며, 유료 건당 과금은 아직 결제사와 연동되지 않았습니다."
+        }
+      ],
+      "updated_at": "2026-12-21"
+    },
+    {
+      "id": "roblox-glb-spec-qa",
+      "order": 2,
+      "slug": "robloxglbqamcp",
+      "name": {
+        "en": "Roblox GLB Spec QA",
+        "ko": "로블록스 GLB 규격 QA"
+      },
+      "short_name": "Roblox GLB Spec QA",
+      "tagline": {
+        "en": "Validates any .glb against documented Roblox UGC & prop specs in ~3 ms.",
+        "ko": "Roblox UGC·소품 .glb를 문서화된 규격과 대조해 ~3 ms 만에 검사."
+      },
+      "description": {
+        "en": "Deterministic Roblox 3D asset QA for AI agents and creators: 4,000-triangle rigid accessory budget (20,000 for generic props), single mesh & material, embedded textures ≤1024×1024 MCPlix optimization target (Roblox official max 2048×2048), UVs, normals, bounding-box reference sizes and full GLB file integrity across 9 asset types. Returns verdict, 0–100 score, per-rule checks, fix suggestions and an explicit studio_unverified list. Pure Python stdlib — no Blender, GPU or LLM.",
+        "ko": "AI 에이전트와 크리에이터를 위한 결정론적 Roblox 3D 에셋 검수기입니다. 리지드 액세서리 4,000 삼각형 예산(일반 소품 20,000), 단일 메시·재질, 내장 텍스처 ≤1024×1024 MCPlix 최적화 권장 기준(Roblox 공식 최대치 2048×2048), UV, 노멀, 바운딩 박스 참고 규격, GLB 파일 무결성을 9종 asset_type에 대해 확인합니다. verdict, 0–100 점수, 규칙별 체크, 수정 제안, studio_unverified 목록을 반환합니다. 순수 Python 표준 라이브러리 — Blender·GPU·LLM 불필요."
+      },
+      "status": "live",
+      "status_note": {
+        "en": "Live MCP endpoint · Paid checkout on Apify Store",
+        "ko": "MCP 엔드포인트 라이브 · Apify Store 결제 가능"
+      },
+      "category": "qa-dev",
+      "channels": [
+        "mcpize",
+        "direct",
+        "apify"
+      ],
+      "mcpize_url": "https://mcpize.com/mcp/robloxglbqamcp",
+      "mcp_endpoint": "https://roblox-glb-qa-mcp.onrender.com/mcp",
+      "health_url": "https://roblox-glb-qa-mcp.onrender.com/health",
+      "verification": {
+        "schema": "1.1",
+        "annotations": true,
+        "output_schema": true,
+        "mcp_registry": {
+          "id": "io.github.imloveleejoy-code/roblox-glb-spec-qa",
+          "version": "1.0.0",
+          "status": "active",
+          "is_latest": true,
+          "published_at": "2026-12-22T06:21:08.386323Z",
+          "url": "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.imloveleejoy-code%2Froblox-glb-spec-qa/versions/1.0.0"
+        },
+        "glama": {
+          "id": "io.github.imloveleejoy-code/roblox-glb-spec-qa",
+          "status": "healthy",
+          "ownership": "verified",
+          "uptime": "100.0%",
+          "tdqs": {
+            "grade": "A",
+            "score": 4.3,
+            "scale": 5.0
+          },
+          "url": "https://glama.ai/mcp/connectors/io.github.imloveleejoy-code/roblox-glb-spec-qa",
+          "badge_url": "https://glama.ai/mcp/connectors/io.github.imloveleejoy-code/roblox-glb-spec-qa/badges/score.svg"
+        }
+      },
+      "docs_url": null,
+      "icon": "assets/brand/icon-roblox-glb-qa-256.webp",
+      "icon_96": "assets/brand/icon-roblox-glb-qa-96.webp",
+      "accent": "#A78BFA",
+      "apify_slot": 1,
+      "apify": {
+        "actor": "joyleestudio/roblox-glb-spec-qa",
+        "actor_id": "g2emshkbBzppLhIbs",
+        "slot": 1,
+        "status": "published",
+        "status_label": {
+          "en": "Live on Apify Store · pay per check",
+          "ko": "Apify Store 라이브 · 건당 결제"
+        },
+        "url": "https://apify.com/joyleestudio/roblox-glb-spec-qa",
+        "build": "0.0.3",
+        "build_status": "Succeeded",
+        "verified_run": "Test run succeeded",
+        "endpoint": "https://joyleestudio--roblox-glb-spec-qa.apify.actor/mcp",
+        "note": {
+          "en": "Pay-per-event pricing: $0.02 per single check · $0.08 per 5-check batch. Payment and billing are handled by Apify Store. Direct endpoint calls require an Apify API token.",
+          "ko": "건당 결제: 단건 점검 $0.02 · 5회 배치 $0.08. 결제·청구는 Apify Store가 처리합니다. 엔드포인트 직접 호출에는 Apify API 토큰이 필요합니다."
+        }
+      },
+      "tools": [
+        {
+          "name": "validate_roblox_glb",
+          "desc": {
+            "en": "One GLB via HTTPS URL or base64 → full receipt with verdict, score, metrics, checks and fixes.",
+            "ko": "HTTPS URL 또는 base64 GLB 1개 → verdict·점수·지표·체크·수정안이 담긴 전체 영수증."
+          }
+        },
+        {
+          "name": "validate_roblox_glb_batch",
+          "desc": {
+            "en": "1–5 GLBs in one call; a bad item never fails the rest of the batch.",
+            "ko": "한 번에 1–5개 GLB; 잘못된 항목이 있어도 나머지 결과는 유지됩니다."
+          }
+        }
+      ],
+      "pricing": {
+        "free_per_day": 3,
+        "currency": "USD",
+        "single_usd": "0.02",
+        "single_unit": {
+          "en": "per GLB",
+          "ko": "GLB당"
+        },
+        "bundle_usd": "0.08",
+        "bundle_items": 5,
+        "bundle_label": {
+          "en": "5-GLB batch",
+          "ko": "5개 배치"
+        },
+        "summary": {
+          "en": "3 free single checks / day → $0.02 per GLB · $0.08 per 5-GLB batch ($0.016 each)",
+          "ko": "하루 무료 단건 3회 → GLB당 $0.02 · 5개 배치 $0.08 (개당 $0.016)"
+        },
+        "note": {
+          "en": "3 free calls a day. Need more? Pay per check on Apify Store — $0.02 single · $0.08 per 5-check batch. Billing is handled by Apify.",
+          "ko": "하루 3회 무료. 더 필요하면 Apify Store에서 건당 결제 — 단건 $0.02 · 5회 배치 $0.08. 결제는 Apify가 처리합니다."
+        }
+      },
+      "test_metrics": [
+        {
+          "value": "191/191",
+          "label": {
+            "en": "server checks passed (~0.5 s)",
+            "ko": "서버 체크 통과 (~0.5초)"
+          }
+        },
+        {
+          "value": "~2.5 ms",
+          "label": {
+            "en": "per 4,000-triangle GLB",
+            "ko": "4,000 삼각형 GLB당"
+          }
+        },
+        {
+          "value": "24.5 MB",
+          "label": {
+            "en": "measured idle RSS",
+            "ko": "측정 유휴 메모리(RSS)"
+          }
+        },
+        {
+          "value": "100/100",
+          "label": {
+            "en": "Apify run verdict · build 0.0.3 · 292.9 ms",
+            "ko": "Apify 실행 판정 · 빌드 0.0.3 · 292.9 ms"
+          }
+        }
+      ],
+      "limits": [
+        {
+          "en": "Draco / meshopt compressed GLBs are rejected as unsupported_version instead of guessed.",
+          "ko": "Draco·meshopt 압축 GLB는 추측하지 않고 unsupported_version으로 거부합니다."
+        },
+        {
+          "en": "studio_unverified: avatar clipping, lighting, upload eligibility, watertightness and attachment points cannot be proven from the binary — check them in Roblox Studio.",
+          "ko": "studio_unverified: 아바타 착용 시 겹침, 조명, 업로드 자격, 워터타이트, 부착점은 파일만으로 증명할 수 없어 Roblox Studio에서 확인해야 합니다."
+        },
+        {
+          "en": "Bounding box uses mesh-local bounds; Roblox decides final upload eligibility. Not affiliated with or endorsed by Roblox Corporation.",
+          "ko": "바운딩 박스는 메시 로컬 기준이며 최종 업로드 적격 여부는 Roblox가 결정합니다. Roblox Corporation과 제휴·보증 관계가 없습니다."
+        },
+        {
+          "en": "First call after ~15 min idle can take up to ~50 s. Direct Apify endpoint calls require an Apify API token.",
+          "ko": "약 15분 유휴 후 첫 호출은 최대 ~50초 걸릴 수 있습니다. Apify 엔드포인트 직접 호출에는 Apify API 토큰이 필요합니다."
+        }
+      ],
+      "updated_at": "2026-12-21"
+    },
+    {
+      "id": "web-seo-a11y",
+      "order": 3,
+      "slug": "webseoa11y",
+      "name": {
+        "en": "Web SEO, OG & WCAG Audit",
+        "ko": "웹 SEO·OG·WCAG 감사"
+      },
+      "short_name": "Web SEO & WCAG Audit",
+      "tagline": {
+        "en": "Zero-browser audit for any public URL: SEO meta, Open Graph, WCAG contrast, broken links.",
+        "ko": "브라우저 없이 공개 URL 감사: SEO 메타, Open Graph, WCAG 대비, 깨진 링크."
+      },
+      "description": {
+        "en": "One public URL in, one compact JSON receipt out: title and description length, canonical, lang, viewport, noindex, h1, JSON-LD, Open Graph / Twitter cards, image alt coverage, form labels, WCAG 2.1 literal color contrast and up to 20 broken links. Verdict pass / needs_fix / unverified with a 0–100 score, capped issues and up to 3 fixes. ~0.1 s for a live page — pure Python stdlib, no headless Chrome.",
+        "ko": "공개 URL 하나를 넣으면 간결한 JSON 영수증 하나가 나옵니다. title·description 길이, canonical, lang, viewport, noindex, h1, JSON-LD, Open Graph·Twitter 카드, 이미지 alt, 폼 라벨, WCAG 2.1 색 대비, 최대 20개 깨진 링크를 점검합니다. pass / needs_fix / unverified 판정, 0–100 점수, 상한이 있는 이슈 목록, 최대 3개 수정안을 반환합니다. 라이브 페이지 ~0.1초 — 순수 Python 표준 라이브러리, 헤드리스 Chrome 불필요."
+      },
+      "status": "live",
+      "status_note": {
+        "en": "Live MCP endpoint · Paid checkout on Apify Store",
+        "ko": "MCP 엔드포인트 라이브 · Apify Store 결제 가능"
+      },
+      "category": "qa-dev",
+      "channels": [
+        "mcpize",
+        "direct",
+        "apify"
+      ],
+      "mcpize_url": "https://mcpize.com/mcp/webseoa11y",
+      "mcp_endpoint": "https://web-seo-a11y-mcp.onrender.com/mcp",
+      "health_url": "https://web-seo-a11y-mcp.onrender.com/health",
+      "verification": {
+        "schema": "1.1",
+        "annotations": true,
+        "output_schema": true,
+        "mcp_registry": {
+          "id": "io.github.imloveleejoy-code/web-seo-a11y",
+          "version": "1.0.0",
+          "status": "active",
+          "is_latest": true,
+          "published_at": "2026-12-22T06:21:08.590607Z",
+          "url": "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.imloveleejoy-code%2Fweb-seo-a11y/versions/1.0.0"
+        },
+        "glama": {
+          "id": "io.github.imloveleejoy-code/web-seo-a11y",
+          "status": "healthy",
+          "ownership": "verified",
+          "uptime": "100.0%",
+          "tdqs": {
+            "grade": "A",
+            "score": 4.4,
+            "scale": 5.0
+          },
+          "url": "https://glama.ai/mcp/connectors/io.github.imloveleejoy-code/web-seo-a11y",
+          "badge_url": "https://glama.ai/mcp/connectors/io.github.imloveleejoy-code/web-seo-a11y/badges/score.svg"
+        }
+      },
+      "docs_url": null,
+      "icon": "assets/brand/icon-web-seo-wcag-256.webp",
+      "icon_96": "assets/brand/icon-web-seo-wcag-96.webp",
+      "accent": "#38BDF8",
+      "apify_slot": 4,
+      "apify": {
+        "actor": "joyleestudio/web-seo-a11y",
+        "actor_id": "H5m8LiuyHo3jSAhD9",
+        "slot": 4,
+        "status": "published",
+        "status_label": {
+          "en": "Live on Apify Store · pay per check",
+          "ko": "Apify Store 라이브 · 건당 결제"
+        },
+        "url": "https://apify.com/joyleestudio/web-seo-a11y",
+        "build": "0.0.3",
+        "build_status": "Succeeded",
+        "verified_run": "Test run succeeded",
+        "endpoint": "https://joyleestudio--web-seo-a11y.apify.actor/mcp",
+        "note": {
+          "en": "Pay-per-event pricing: $0.02 per single check · $0.08 per 5-check batch. Payment and billing are handled by Apify Store. Direct endpoint calls require an Apify API token.",
+          "ko": "건당 결제: 단건 점검 $0.02 · 5회 배치 $0.08. 결제·청구는 Apify Store가 처리합니다. 엔드포인트 직접 호출에는 Apify API 토큰이 필요합니다."
+        }
+      },
+      "tools": [
+        {
+          "name": "audit_web_page",
+          "desc": {
+            "en": "Audit one public page across SEO 40 · Social/OG 20 · A11y 25 · Links 15 (check_links toggles link probing).",
+            "ko": "공개 페이지 1개 감사: SEO 40 · 소셜/OG 20 · 접근성 25 · 링크 15 (check_links로 링크 점검 선택)."
+          }
+        },
+        {
+          "name": "check_color_contrast",
+          "desc": {
+            "en": "Free WCAG 2.1 contrast ratio calculator with nearest-passing color hint.",
+            "ko": "무료 WCAG 2.1 대비 계산기 — 기준을 통과하는 가장 가까운 색 제안 포함."
+          }
+        }
+      ],
+      "pricing": {
+        "free_per_day": 3,
+        "currency": "USD",
+        "single_usd": "0.02",
+        "single_unit": {
+          "en": "per page",
+          "ko": "페이지당"
+        },
+        "bundle_usd": "0.08",
+        "bundle_items": 5,
+        "bundle_label": {
+          "en": "5-URL batch",
+          "ko": "5개 URL 배치"
+        },
+        "free_utility": "check_color_contrast",
+        "summary": {
+          "en": "3 free page audits / day → $0.02 per page · $0.08 per 5-page batch · check_color_contrast is always free",
+          "ko": "하루 무료 페이지 감사 3회 → 페이지당 $0.02 · 5페이지 배치 $0.08 · check_color_contrast는 항상 무료"
+        },
+        "note": {
+          "en": "3 free calls a day. Need more? Pay per check on Apify Store — $0.02 single · $0.08 per 5-check batch. Billing is handled by Apify.",
+          "ko": "하루 3회 무료. 더 필요하면 Apify Store에서 건당 결제 — 단건 $0.02 · 5회 배치 $0.08. 결제는 Apify가 처리합니다."
+        }
+      },
+      "test_metrics": [
+        {
+          "value": "230/230",
+          "label": {
+            "en": "mocked unit + E2E tests passed (+4/4 live)",
+            "ko": "모의 단위·E2E 테스트 통과 (+라이브 4/4)"
+          }
+        },
+        {
+          "value": "0.09 s",
+          "label": {
+            "en": "live fetch of example.com",
+            "ko": "example.com 라이브 조회"
+          }
+        },
+        {
+          "value": "~24 MB",
+          "label": {
+            "en": "measured idle RSS",
+            "ko": "측정 유휴 메모리(RSS)"
+          }
+        },
+        {
+          "value": "3.3 KB",
+          "label": {
+            "en": "receipt for a clean page",
+            "ko": "정상 페이지 영수증 크기"
+          }
+        }
+      ],
+      "limits": [
+        {
+          "en": "No JavaScript execution and no external CSS fetching — JS-rendered DOM and computed CSS contrast are always listed under unverified.",
+          "ko": "JavaScript를 실행하지 않고 외부 CSS도 가져오지 않습니다. JS로 렌더링된 DOM과 계산된 CSS 대비는 항상 unverified로 표시됩니다."
+        },
+        {
+          "en": "HTML-level heuristics, not a full axe/WCAG audit (no keyboard or screen-reader testing).",
+          "ko": "HTML 수준 휴리스틱이며 전체 axe/WCAG 감사가 아닙니다 (키보드·스크린리더 테스트 없음)."
+        },
+        {
+          "en": "Link probing caps at 20 unique anchor links per page; some sites answer 403/429 to non-browser clients.",
+          "ko": "링크 점검은 페이지당 고유 링크 20개까지이며, 일부 사이트는 비브라우저 클라이언트에 403/429를 반환합니다."
+        },
+        {
+          "en": "First call after ~15 min idle can take up to ~50 s; only public http(s) URLs on ports 80/443 are accepted.",
+          "ko": "약 15분 유휴 후 첫 호출은 최대 ~50초 걸릴 수 있습니다. 공개 http(s) URL의 80/443 포트만 허용합니다."
+        }
+      ],
+      "updated_at": "2026-12-21"
+    },
+    {
+      "id": "youtube-hook-analyzer",
+      "order": 4,
+      "slug": "youtube-transcript-hook-analyzer",
+      "name": {
+        "en": "YouTube & Shorts Hook Analyzer",
+        "ko": "유튜브·쇼츠 훅 분석기"
+      },
+      "short_name": "YouTube Hook Analyzer",
+      "tagline": {
+        "en": "Transcript + first-3-second hook analysis for any YouTube video or Short, as structured JSON.",
+        "ko": "유튜브 영상·쇼츠의 자막과 첫 3초 훅을 구조화된 JSON으로 분석."
+      },
+      "description": {
+        "en": "Takes any YouTube URL (watch, youtu.be, shorts, live, embed, mobile or an 11-char ID) and returns a deduped transcript plus deterministic hook analysis: exact hook_3s / hook_10s text, EN/KO pattern tags, a 0–100 hook_score, slow-intro detection and grounded notes. Two fetchers with automatic fallback, structured error codes, and a batch tool for up to 5 URLs. No LLM, no paid API, no cookies.",
+        "ko": "유튜브 URL(watch, youtu.be, shorts, live, embed, 모바일, 11자 ID)을 받아 중복 제거된 자막과 결정론적 훅 분석을 돌려줍니다. 정확한 hook_3s / hook_10s 텍스트, EN/KO 패턴 태그, 0–100 hook_score, 느린 도입부 감지, 근거 기반 노트를 제공합니다. 자동 폴백이 있는 두 가지 자막 엔진, 구조화된 오류 코드, 최대 5개 URL 배치 도구 포함. LLM·유료 API·쿠키 없음."
+      },
+      "status": "live",
+      "status_note": {
+        "en": "Live MCP endpoint · 3 free calls a day",
+        "ko": "MCP 엔드포인트 라이브 · 하루 3회 무료"
+      },
+      "category": "creator",
+      "channels": [
+        "direct"
+      ],
+      "mcpize_url": null,
+      "mcp_endpoint": "https://youtube-transcript-hook-mcp.onrender.com/mcp",
+      "health_url": "https://youtube-transcript-hook-mcp.onrender.com/health",
+      "verification": {
+        "schema": "1.1",
+        "annotations": true,
+        "output_schema": true,
+        "mcp_registry": {
+          "id": "io.github.imloveleejoy-code/youtube-transcript-hook",
+          "version": "1.0.0",
+          "status": "active",
+          "is_latest": true,
+          "published_at": "2026-12-22T06:21:08.78838Z",
+          "url": "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.imloveleejoy-code%2Fyoutube-transcript-hook/versions/1.0.0"
+        },
+        "glama": {
+          "id": "io.github.imloveleejoy-code/youtube-transcript-hook",
+          "status": "healthy",
+          "ownership": "verified",
+          "uptime": "100.0%",
+          "tdqs": {
+            "grade": "A",
+            "score": 4.0,
+            "scale": 5.0
+          },
+          "url": "https://glama.ai/mcp/connectors/io.github.imloveleejoy-code/youtube-transcript-hook",
+          "badge_url": "https://glama.ai/mcp/connectors/io.github.imloveleejoy-code/youtube-transcript-hook/badges/score.svg"
+        }
+      },
+      "docs_url": null,
+      "icon": "assets/brand/icon-youtube-hook-256.webp",
+      "icon_96": "assets/brand/icon-youtube-hook-96.webp",
+      "accent": "#FB7185",
+      "apify_slot": null,
+      "apify": null,
+      "tools": [
+        {
+          "name": "extract_transcript_hook",
+          "desc": {
+            "en": "One video → deduped transcript, hook_3s / hook_10s, pattern tags, 0–100 hook score (free daily taste).",
+            "ko": "영상 1개 → 중복 제거 자막, hook_3s / hook_10s, 패턴 태그, 0–100 훅 점수 (무료 맛보기)."
+          }
+        },
+        {
+          "name": "extract_transcript_batch",
+          "desc": {
+            "en": "Up to 5 URLs in one call with per-URL results and error codes; partial failures stay isolated.",
+            "ko": "한 번에 최대 5개 URL, URL별 결과·오류 코드 반환, 부분 실패 격리."
+          }
+        }
+      ],
+      "pricing": {
+        "free_per_day": 3,
+        "currency": "USD",
+        "single_usd": "0.02",
+        "single_unit": {
+          "en": "per video",
+          "ko": "영상당"
+        },
+        "bundle_usd": "0.08",
+        "bundle_items": 5,
+        "bundle_label": {
+          "en": "5-video batch",
+          "ko": "5개 영상 배치"
+        },
+        "summary": {
+          "en": "3 free single calls / day → $0.02 per video · $0.08 per 5-video batch ($0.016 each)",
+          "ko": "하루 무료 단건 3회 → 영상당 $0.02 · 5개 배치 $0.08 (개당 $0.016)"
+        },
+        "subscription_note": {
+          "en": "3 free calls a day. Paid per-check checkout on Apify Store is coming soon.",
+          "ko": "하루 3회 무료. Apify Store 건당 결제는 곧 열립니다."
+        },
+        "note": {
+          "en": "3 free calls a day. Paid per-check checkout for this tool is coming soon.",
+          "ko": "하루 3회 무료. 이 도구의 유료 건당 결제는 곧 열립니다."
+        }
+      },
+      "test_metrics": [
+        {
+          "value": "230/230",
+          "label": {
+            "en": "hermetic tests passed (~0.8 s)",
+            "ko": "자체 완결 테스트 통과 (~0.8초)"
+          }
+        },
+        {
+          "value": "0.5–1.3 s",
+          "label": {
+            "en": "live transcript fetch when YouTube allows",
+            "ko": "YouTube가 허용할 때 라이브 자막 조회"
+          }
+        },
+        {
+          "value": "28.3 MB",
+          "label": {
+            "en": "measured idle RSS",
+            "ko": "측정 유휴 메모리(RSS)"
+          }
+        },
+        {
+          "value": "11",
+          "label": {
+            "en": "EN/KO hook pattern tags",
+            "ko": "EN/KO 훅 패턴 태그"
+          }
+        }
+      ],
+      "limits": [
+        {
+          "en": "YouTube throttles shared cloud IPs: the endpoint returns a structured error_code: rate_limited instead of guessing (observed on Render at deploy time).",
+          "ko": "YouTube는 공유 클라우드 IP를 제한합니다. 엔드포인트는 추측 대신 구조화된 error_code: rate_limited를 반환합니다 (배포 당시 Render에서 확인됨)."
+        },
+        {
+          "en": "Public videos with captions only; live streams need a caption track. Hook scoring is a deterministic heuristic rubric, not semantic understanding, and transcripts are not translated.",
+          "ko": "자막이 있는 공개 영상만 지원하며 라이브 스트림은 자막 트랙이 있어야 합니다. 훅 점수는 결정론적 휴리스틱이며 의미 이해가 아니고 자막 번역도 하지 않습니다."
+        },
+        {
+          "en": "Free quota is tracked in memory and resets when the instance restarts.",
+          "ko": "무료 할당량은 메모리에서 계산되며 인스턴스가 재시작되면 초기화됩니다."
+        },
+        {
+          "en": "First call after ~15 min idle can take up to ~50 s.",
+          "ko": "약 15분 유휴 후 첫 호출은 최대 ~50초 걸릴 수 있습니다."
+        }
+      ],
+      "updated_at": "2026-12-21"
+    },
+    {
+      "id": "global-size-converter",
+      "order": 5,
+      "slug": "global-size-converter",
+      "name": {
+        "en": "Global Size Converter",
+        "ko": "글로벌 사이즈 변환기"
+      },
+      "short_name": "Global Size Converter",
+      "tagline": {
+        "en": "Source-cited clothing, shoe, ring, belt, hat and pet size conversions across 11 tables.",
+        "ko": "출처를 밝힌 의류·신발·반지·벨트·모자·반려동물 사이즈 변환표 11종."
+      },
+      "description": {
+        "en": "Exact-row size lookups across Women / Men / Kids shoes and apparel, rings, belts, hats, and dog & cat apparel — 11 tables, 150 rows, 30 cited sources. One SKU or a 1–50 SKU bundle returns status ok / unverified, nearest rows instead of invented sizes, variance notes, fit tips and a CSV export. Pure Python stdlib, deterministic lookup, no interpolation.",
+        "ko": "여성·남성·키즈 신발과 의류, 반지, 벨트, 모자, 강아지·고양이 옷까지 정확한 행 단위 사이즈 조회 — 표 11종, 150행, 출처 30개. SKU 1개 또는 1–50개 번들 요청에 ok / unverified 상태, 추측 대신 가장 가까운 행, 오차 안내, 핏 팁, CSV 내보내기를 반환합니다. 순수 Python 표준 라이브러리, 보간 없는 결정론적 조회."
+      },
+      "status": "live",
+      "status_note": {
+        "en": "Live MCP endpoint · 3 free calls a day",
+        "ko": "MCP 엔드포인트 라이브 · 하루 3회 무료"
+      },
+      "category": "commerce",
+      "channels": [
+        "direct"
+      ],
+      "mcpize_url": null,
+      "mcp_endpoint": "https://global-size-converter-mcp.onrender.com/mcp",
+      "health_url": "https://global-size-converter-mcp.onrender.com/health",
+      "verification": {
+        "schema": "1.1",
+        "annotations": true,
+        "output_schema": true,
+        "mcp_registry": {
+          "id": "io.github.imloveleejoy-code/global-size-converter",
+          "version": "1.0.0",
+          "status": "active",
+          "is_latest": true,
+          "published_at": "2026-12-22T06:21:08.984117Z",
+          "url": "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.imloveleejoy-code%2Fglobal-size-converter/versions/1.0.0"
+        },
+        "glama": {
+          "id": "io.github.imloveleejoy-code/global-size-converter",
+          "status": "healthy",
+          "ownership": "verified",
+          "uptime": "100.0%",
+          "tdqs": {
+            "grade": "A",
+            "score": 4.2,
+            "scale": 5.0
+          },
+          "url": "https://glama.ai/mcp/connectors/io.github.imloveleejoy-code/global-size-converter",
+          "badge_url": "https://glama.ai/mcp/connectors/io.github.imloveleejoy-code/global-size-converter/badges/score.svg"
+        }
+      },
+      "docs_url": null,
+      "icon": "assets/brand/icon-global-size-converter-256.webp",
+      "icon_96": "assets/brand/icon-global-size-converter-96.webp",
+      "accent": "#FBBF24",
+      "apify_slot": null,
+      "apify": null,
+      "tools": [
+        {
+          "name": "convert_single_size",
+          "desc": {
+            "en": "One size lookup (e.g. Women's US 7 → UK 4.5 · EU 38 · JP 24.0 cm · KR 240 mm) with fit tip, variance note and sources.",
+            "ko": "사이즈 1개 조회(예: 여성 US 7 → UK 4.5 · EU 38 · JP 24.0 cm · KR 240 mm), 핏 팁·오차 안내·출처 포함."
+          }
+        },
+        {
+          "name": "convert_size_chart_bundle",
+          "desc": {
+            "en": "1–50 SKUs per call with per-row status, nearest rows for misses, summary counts and a CSV export string.",
+            "ko": "한 번에 1–50 SKU, 행별 상태·미스 시 근접 행·요약 집계·CSV 내보내기 문자열."
+          }
+        },
+        {
+          "name": "list_supported_categories",
+          "desc": {
+            "en": "Catalog of categories, segments, systems, value ranges, row counts and sources.",
+            "ko": "카테고리·세그먼트·표기 시스템·값 범위·행 수·출처 목록."
+          }
+        }
+      ],
+      "pricing": {
+        "free_per_day": 3,
+        "currency": "USD",
+        "single_usd": "0.02",
+        "single_unit": {
+          "en": "per lookup",
+          "ko": "조회당"
+        },
+        "bundle_usd": "0.08",
+        "bundle_items": 50,
+        "bundle_label": {
+          "en": "50-SKU bundle",
+          "ko": "50 SKU 번들"
+        },
+        "summary": {
+          "en": "3 free lookups / day → $0.02 per lookup · $0.08 per 50-SKU bundle",
+          "ko": "하루 무료 3회 → 조회당 $0.02 · 50 SKU 번들 $0.08"
+        },
+        "note": {
+          "en": "3 free calls a day. Paid per-check checkout for this tool is coming soon.",
+          "ko": "하루 3회 무료. 이 도구의 유료 건당 결제는 곧 열립니다."
+        }
+      },
+      "test_metrics": [
+        {
+          "value": "109/109",
+          "label": {
+            "en": "tests passed (2026-12-21)",
+            "ko": "테스트 통과 (2026-12-21)"
+          }
+        },
+        {
+          "value": "11 · 150",
+          "label": {
+            "en": "tables · rows",
+            "ko": "표 · 행"
+          }
+        },
+        {
+          "value": "30",
+          "label": {
+            "en": "cited sources",
+            "ko": "인용 출처"
+          }
+        },
+        {
+          "value": "US 7 → 240",
+          "label": {
+            "en": "women's shoe → UK 4.5 · EU 38 · KR 240",
+            "ko": "여성 신발 → UK 4.5 · EU 38 · KR 240"
+          }
+        }
+      ],
+      "limits": [
+        {
+          "en": "First call after ~15 min idle can take up to ~50 s.",
+          "ko": "약 15분 유휴 후 첫 호출은 최대 ~50초 걸릴 수 있습니다."
+        },
+        {
+          "en": "Exact rows only: unknown values return status unverified with nearest rows, never interpolated sizes.",
+          "ko": "정확한 행만 사용합니다. 모르는 값은 보간하지 않고 근접 행과 함께 unverified로 반환합니다."
+        },
+        {
+          "en": "Brand-specific charts (Nike/Adidas/Uniqlo/Zara) are a variance note, not separate tables.",
+          "ko": "브랜드별 차트(Nike/Adidas/Uniqlo/Zara)는 별도 표가 아니라 오차 안내로 다룹니다."
+        },
+        {
+          "en": "Pet ranges follow one cited brand chart per species — measure your pet before ordering.",
+          "ko": "반려동물 범위는 종별로 인용한 브랜드 차트 1개 기준입니다. 주문 전에 직접 측정하세요."
+        }
+      ],
+      "updated_at": "2026-12-21"
+    },
+    {
+      "id": "tastefullyjoy-kitchen",
+      "order": 6,
+      "slug": "tastefullyjoy-kitchen",
+      "name": {
+        "en": "TastefullyJOY Kitchen MCP",
+        "ko": "TastefullyJOY 키친 MCP"
+      },
+      "short_name": "TastefullyJOY Kitchen",
+      "tagline": {
+        "en": "Deterministic kitchen calculator: non-linear recipe scaling, 5-country cups, appliances, allergens and kimchi salt %.",
+        "ko": "비선형 레시피 배수, 5개국 컵, 조리기기 변환, 알레르겐 교차 판정, 김치 소금 %까지."
+      },
+      "description": {
+        "en": "Deterministic kitchen calculator for AI agents: non-linear recipe scaling (salt and salty seasonings m^0.75, spice/garlic m^0.85, pan oil m^0.8, sweetener m^0.95, leavening m^0.9, whole counts snapped to 0.5, to-taste never scaled), 5-country cup systems (US 236.588 ml · UK/metric 250 ml · AU 250 ml + 20 ml tbsp · KR·JP 200 ml), density-based volume↔mass with 5 verified densities (Korean pantry items return unverified), oven / air-fryer / microwave / stovetop conversions, US FDA 9 / KR MFDS 19 / EU 14 allergen cross-check and kimchi salt %. Compact JSON receipts with rule ids, engine_version and pricing metadata. Pure Python stdlib, no LLM, no network.",
+        "ko": "AI 에이전트용 결정론적 요리 계산기: 비선형 레시피 배수(소금·짠양념 m^0.75, 향신료·마늘 m^0.85, 팬 기름 m^0.8, 단맛 m^0.95, 발효 m^0.9, 통째 개수 0.5 단위, 기호 조절은 자동 배수 없음), 5개국 컵 체계(US 236.588 ml · UK·미터법 250 ml · AU 250 ml + 큰술 20 ml · KR·JP 200 ml), 검증된 밀도 5종 기반 부피↔무게 변환(한국 팬트리는 unverified로 정직하게 반환), 오븐·에어프라이어·전자레인지·스토브 변환, US FDA 9 / KR MFDS 19 / EU 14 알레르겐 교차 판정, 김치 소금 % 계산. 규칙 ID와 engine_version, 가격 메타데이터가 붙은 간결한 JSON 영수증. 순수 Python 표준 라이브러리, LLM·네트워크 호출 없음."
+      },
+      "status": "live",
+      "status_note": {
+        "en": "Live MCP endpoint · 3 free calls a day",
+        "ko": "MCP 엔드포인트 라이브 · 하루 3회 무료"
+      },
+      "category": "kitchen",
+      "channels": [
+        "direct"
+      ],
+      "mcpize_url": null,
+      "mcp_endpoint": "https://tastefullyjoy-kitchen-mcp.onrender.com/mcp",
+      "health_url": "https://tastefullyjoy-kitchen-mcp.onrender.com/health",
+      "verification": {
+        "schema": "1.1",
+        "annotations": true,
+        "output_schema": true,
+        "mcp_registry": {
+          "id": "io.github.imloveleejoy-code/tastefullyjoy-kitchen",
+          "version": "1.0.0",
+          "status": "active",
+          "is_latest": true,
+          "published_at": "2026-12-22T22:11:59.781974Z",
+          "url": "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.imloveleejoy-code%2Ftastefullyjoy-kitchen/versions/1.0.0"
+        },
+        "glama": {
+          "id": "io.github.imloveleejoy-code/tastefullyjoy-kitchen",
+          "status": "healthy",
+          "ownership": "verified",
+          "uptime": "100.0%",
+          "tdqs": {
+            "grade": "A",
+            "score": 4.1,
+            "scale": 5.0
+          },
+          "url": "https://glama.ai/mcp/connectors/io.github.imloveleejoy-code/tastefullyjoy-kitchen",
+          "badge_url": "https://glama.ai/mcp/connectors/io.github.imloveleejoy-code/tastefullyjoy-kitchen/badges/score.svg"
+        }
+      },
+      "docs_url": null,
+      "icon": "assets/brand/icon-kitchen-256.webp",
+      "icon_96": "assets/brand/icon-kitchen-96.webp",
+      "accent": "#FB923C",
+      "apify_slot": null,
+      "apify": null,
+      "tools": [
+        {
+          "name": "scale_recipe",
+          "desc": {
+            "en": "Scale a bundled recipe (korean-beef-bulgogi, easy-korean-kimchi, jalape-o-cheddar-soft-pretzels) or inline JSON by target yield or multiplier — non-linear kitchen curves with a reason per ingredient, 5-country cups, timeline.",
+            "ko": "기본 레시피 3종 또는 인라인 JSON을 인분·배수로 조정 — 재료별 보정 사유가 붙는 비선형 주방 곡선, 5개국 컵, 타임라인."
+          }
+        },
+        {
+          "name": "convert_cooking_unit",
+          "desc": {
+            "en": "Cups, spoons, ml, L, fl oz, pint, quart, gallon, g, kg, oz, lb. Volume↔mass only with 5 verified densities; Korean pantry items return unverified instead of an invented gram figure.",
+            "ko": "컵·큰술·ml·L·fl oz·pint·quart·gallon·g·kg·oz·lb. 부피↔무게는 검증된 밀도 5종만 사용하고, 고춧가루·간장 등 한국 팬트리는 그램 수를 지어내지 않고 unverified로 반환합니다."
+          }
+        },
+        {
+          "name": "convert_appliance",
+          "desc": {
+            "en": "Oven °F ↔ °C ↔ fan ↔ gas mark 1–9 ↔ air fryer (with ×0.77 time estimate), microwave wattage/time and a 5-step stovetop ladder (US Low–High ↔ KR 약불–강불 ↔ induction 1–10).",
+            "ko": "오븐 °F ↔ °C ↔ 컨벡션 ↔ 가스 마크 1–9 ↔ 에어프라이어(시간 ×0.77 추정), 전자레인지 와트·시간, 5단계 스토브 사다리(US Low–High ↔ 약불–강불 ↔ 인덕션 1–10)."
+          }
+        },
+        {
+          "name": "decode_allergens",
+          "desc": {
+            "en": "US FDA 9, KR MFDS 19 and EU 14 cross-check: ready declaration text, triggering ingredients, tokens not on that market's list (sesame and fish are not on KR 19), brand cautions.",
+            "ko": "US FDA 9·KR MFDS 19·EU 14 교차 판정: 완성 선언문, 원인 재료, 해당 시장 목록에 없는 성분(참깨·생선은 KR 19종 밖), 브랜드별 주의 포인트."
+          }
+        },
+        {
+          "name": "calc_kimchi_salt",
+          "desc": {
+            "en": "Salt % of vegetable mass (salt g / vegetable g × 100), salting vs seasoning split (default 85% / 15%) and coarse sea salt spoon ranges.",
+            "ko": "채소 무게 대비 소금 %(소금 g / 채소 g × 100), 절임·양념 분배(기본 85% / 15%), 굵은 천일염 큰술 범위."
+          }
+        }
+      ],
+      "pricing": {
+        "free_per_day": 3,
+        "currency": "USD",
+        "single_usd": "0.02",
+        "single_unit": {
+          "en": "per call",
+          "ko": "호출당"
+        },
+        "bundle_usd": "0.08",
+        "bundle_items": 5,
+        "bundle_label": {
+          "en": "5-call kitchen bundle",
+          "ko": "5회 키친 번들"
+        },
+        "summary": {
+          "en": "3 free calls / day → $0.02 per call · $0.08 per 5-call kitchen bundle",
+          "ko": "하루 무료 3회 → 호출당 $0.02 · 5회 키친 번들 $0.08"
+        },
+        "note": {
+          "en": "3 free calls a day. Paid per-check checkout for this tool is coming soon.",
+          "ko": "하루 3회 무료. 이 도구의 유료 건당 결제는 곧 열립니다."
+        }
+      },
+      "test_metrics": [
+        {
+          "value": "110",
+          "label": {
+            "en": "server tests passed (incl. 27 engine + 18 golden vectors)",
+            "ko": "서버 테스트 통과 (엔진 27 + 골든 벡터 18 포함)"
+          }
+        },
+        {
+          "value": "3 · 31",
+          "label": {
+            "en": "recipes · ingredients",
+            "ko": "레시피 · 재료"
+          }
+        },
+        {
+          "value": "5",
+          "label": {
+            "en": "country cup systems (US · UK · AU · KR · JP)",
+            "ko": "국가별 컵 체계 (US · UK · AU · KR · JP)"
+          }
+        },
+        {
+          "value": "9 · 19 · 14",
+          "label": {
+            "en": "US · KR · EU allergens",
+            "ko": "US · KR · EU 알레르겐"
+          }
+        }
+      ],
+      "limits": [
+        {
+          "en": "Kitchen guidance only — not a packaged-food regulatory label or a food-safety measurement.",
+          "ko": "주방 안내용이며 포장식품 규제 표시나 식품 안전 측정값이 아닙니다."
+        },
+        {
+          "en": "Unverified densities (gochugaru, soy sauce, gochujang, coarse salt …) return status unverified with value null instead of an invented gram count.",
+          "ko": "검증되지 않은 밀도(고춧가루·간장·고추장·굵은소금 등)는 그램 수를 지어내지 않고 value null과 unverified 상태로 반환합니다."
+        },
+        {
+          "en": "Air-fryer time (×0.77) is an estimate and microwave/stovetop results are approximate; strict=true turns them into errors.",
+          "ko": "에어프라이어 시간(×0.77)은 추정값이고 전자레인지·스토브 결과는 근사값입니다. strict=true면 구조화된 오류로 바뀝니다."
+        },
+        {
+          "en": "First call after ~15 min idle can take up to ~50 s.",
+          "ko": "약 15분 유휴 후 첫 호출은 최대 ~50초 걸릴 수 있습니다."
+        }
+      ],
+      "updated_at": "2026-12-22"
+    },
+    {
+      "id": "invoice-receipt-qa",
+      "order": 7,
+      "slug": "invoice-receipt-qa",
+      "name": {
+        "en": "Invoice & Receipt QA MCP",
+        "ko": "인보이스·영수증 QA MCP"
+      },
+      "short_name": "Invoice & Receipt QA",
+      "tagline": {
+        "en": "Deterministic invoice & receipt QA: Decimal-exact math audit, duplicate charges, fraud screening, field normalization and margin.",
+        "ko": "소수점 정확한 계산 검산, 중복 청구 탐지, 사기 위험 스크리닝, 필드 정규화, 마진·손익분기까지."
+      },
+      "description": {
+        "en": "Deterministic invoice & receipt QA for AI bookkeeping agents: Decimal-exact invoice math audit (every stated value checked within one minor unit), duplicate charge detection across 1–200 transactions, rule-based invoice-fraud screening in English and Korean, ambiguity-safe normalization of dates / money / phones / postal codes, and margin / breakeven pricing. Money is returned as exact decimal strings quantized to the currency's minor units (never binary floating point) and ambiguous dates come back with both candidates instead of a guess. Compact JSON receipts carry verdict, 0–100 score, rule ids (IR-MATH, IR-DUP, IR-FRAUD, IR-NORM, IR-MB), engine_version and pricing metadata. Pure Python stdlib, no LLM, no network.",
+        "ko": "AI 부기 에이전트를 위한 결정론적 인보이스·영수증 QA: 소수점 정확한 계산 검산(모든 기재 값을 최소 화폐 단위 오차 안에서 확인), 1–200건 거래의 중복 청구 탐지, 영·한 규칙 기반 사기 위험 스크리닝, 날짜·금액·전화·우편번호의 모호성 안전 정규화, 마진·손익분기 계산. 금액은 이진 부동소수점 없이 통화 최소 단위로 반올림한 정확한 십진 문자열로 반환하고, 모호한 날짜는 추측 대신 두 후보를 함께 돌려줍니다. verdict, 0–100 점수, 규칙 ID(IR-MATH·IR-DUP·IR-FRAUD·IR-NORM·IR-MB), engine_version, 가격 메타데이터가 붙은 간결한 JSON 영수증. 순수 Python 표준 라이브러리, LLM·네트워크 호출 없음."
+      },
+      "status": "live",
+      "status_note": {
+        "en": "Live MCP endpoint · Paid checkout on Apify Store",
+        "ko": "MCP 엔드포인트 라이브 · Apify Store 결제 가능"
+      },
+      "category": "commerce",
+      "channels": [
+        "mcpize",
+        "direct",
+        "apify"
+      ],
+      "mcpize_url": "https://mcpize.com/mcp/invoicereceiptqa",
+      "mcpize_listing": "review_pending",
+      "mcp_endpoint": "https://invoice-receipt-qa-mcp.onrender.com/mcp",
+      "health_url": "https://invoice-receipt-qa-mcp.onrender.com/health",
+      "verification": {
+        "schema": "1.1",
+        "annotations": true,
+        "output_schema": true,
+        "mcp_registry": {
+          "id": "io.github.imloveleejoy-code/invoice-receipt-qa",
+          "version": "1.0.0",
+          "status": "active",
+          "is_latest": true,
+          "published_at": "2026-12-22T23:26:49.803208Z",
+          "url": "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.imloveleejoy-code%2Finvoice-receipt-qa/versions/1.0.0"
+        },
+        "glama": {
+          "id": "io.github.imloveleejoy-code/invoice-receipt-qa",
+          "status": "healthy",
+          "ownership": "verified",
+          "uptime": "100.0%",
+          "tdqs": {
+            "grade": "A",
+            "score": 4.6,
+            "scale": 5.0
+          },
+          "url": "https://glama.ai/mcp/connectors/io.github.imloveleejoy-code/invoice-receipt-qa",
+          "badge_url": "https://glama.ai/mcp/connectors/io.github.imloveleejoy-code/invoice-receipt-qa/badges/score.svg"
+        }
+      },
+      "docs_url": null,
+      "icon": "assets/brand/icon-invoice-receipt-256.webp",
+      "icon_96": "assets/brand/icon-invoice-receipt-96.webp",
+      "accent": "#4ADE80",
+      "apify_slot": 2,
+      "apify": {
+        "actor": "joyleestudio/invoice-receipt-qa",
+        "actor_id": "hUJFAgEYmDM8wa3sP",
+        "slot": 2,
+        "status": "published",
+        "status_label": {
+          "en": "Live on Apify Store · pay per check",
+          "ko": "Apify Store 라이브 · 건당 결제"
+        },
+        "url": "https://apify.com/joyleestudio/invoice-receipt-qa",
+        "build": "0.0.2",
+        "build_status": "Succeeded",
+        "verified_run": "Test run succeeded",
+        "endpoint": "https://joyleestudio--invoice-receipt-qa.apify.actor/mcp",
+        "note": {
+          "en": "Pay-per-event pricing: $0.02 per single check · $0.08 per 5-check batch. Payment and billing are handled by Apify Store. Direct endpoint calls require an Apify API token.",
+          "ko": "건당 결제: 단건 점검 $0.02 · 5회 배치 $0.08. 결제·청구는 Apify Store가 처리합니다. 엔드포인트 직접 호출에는 Apify API 토큰이 필요합니다."
+        }
+      },
+      "tools": [
+        {
+          "name": "audit_invoice_math",
+          "desc": {
+            "en": "Decimal-exact invoice math audit: line totals, subtotal, discount, tax (after/before discount base), shipping, tip and total checked within one minor unit; verdict pass | needs_fix | unverified with a one-line fix per issue (IR-MATH-01..06).",
+            "ko": "소수점 정확한 인보이스 계산 검산: 라인 합계·소계·할인·세금(할인 전·후 과세 기준)·배송비·팁·총액을 최소 화폐 단위 오차 안에서 확인. pass | needs_fix | unverified 판정과 이슈별 한 줄 수정안(IR-MATH-01..06)."
+          }
+        },
+        {
+          "name": "detect_duplicate_charges",
+          "desc": {
+            "en": "Finds exact, same-reference, near-date and likely duplicate charges across 1–200 transactions, clusters the pairs and reports saveable savings (duplicate risk 0–100, IR-DUP-01..07).",
+            "ko": "1–200건 거래에서 완전 중복·같은 참조번호·근접 날짜·유사 중복을 찾아 쌍을 묶고 절감 가능액을 계산합니다(중복 위험 0–100, IR-DUP-01..07)."
+          }
+        },
+        {
+          "name": "screen_invoice_fraud",
+          "desc": {
+            "en": "Rule-based invoice fraud screening in English and Korean: urgency, bank-account changes, gift cards / crypto, lookalike and mismatched domains, risky links and attachment types. verdict low_risk | caution | high_risk, 0–100 score (IR-FRAUD-01..17).",
+            "ko": "영·한 규칙 기반 인보이스 사기 스크리닝: 긴박감·계좌 변경·기프트카드·가상화폐·유사 도메인·발신 도메인 불일치·위험 링크·첨부 형식을 검사합니다. low_risk | caution | high_risk 판정, 0–100 점수(IR-FRAUD-01..17)."
+          }
+        },
+        {
+          "name": "normalize_financial_fields",
+          "desc": {
+            "en": "Ambiguity-safe normalization: dates → ISO 8601 (both candidates returned when ambiguous), locale money and numbers → exact decimal strings, phones → E.164, postal codes validated per country (IR-NORM-01..10).",
+            "ko": "모호성 안전 정규화: 날짜 → ISO 8601(모호하면 두 후보 모두), 로캘 금액·숫자 → 정확한 십진 문자열, 전화 → E.164, 국가별 우편번호 검증(IR-NORM-01..10)."
+          }
+        },
+        {
+          "name": "calc_margin_breakeven",
+          "desc": {
+            "en": "Waste-adjusted cost, payment / platform / delivery fees, net profit and margin, breakeven price, target-margin and floor price, max discount (IR-MB-01..09).",
+            "ko": "로스 반영 원가, 결제·플랫폼·배송 수수료, 순이익·마진, 손익분기 가격, 목표 마진가·최저가, 최대 할인(IR-MB-01..09)."
+          }
+        }
+      ],
+      "pricing": {
+        "free_per_day": 3,
+        "currency": "USD",
+        "single_usd": "0.02",
+        "single_unit": {
+          "en": "per call",
+          "ko": "호출당"
+        },
+        "bundle_usd": "0.08",
+        "bundle_items": 5,
+        "bundle_label": {
+          "en": "5-call invoice bundle",
+          "ko": "5회 인보이스 번들"
+        },
+        "summary": {
+          "en": "3 free calls / day → $0.02 per call · $0.08 per 5-call invoice bundle",
+          "ko": "하루 무료 3회 → 호출당 $0.02 · 5회 인보이스 번들 $0.08"
+        },
+        "note": {
+          "en": "3 free calls a day. Need more? Pay per check on Apify Store — $0.02 single · $0.08 per 5-check batch. Billing is handled by Apify.",
+          "ko": "하루 3회 무료. 더 필요하면 Apify Store에서 건당 결제 — 단건 $0.02 · 5회 배치 $0.08. 결제는 Apify가 처리합니다."
+        }
+      },
+      "test_metrics": [
+        {
+          "value": "158/158",
+          "label": {
+            "en": "server tests passed",
+            "ko": "서버 테스트 통과"
+          }
+        },
+        {
+          "value": "51",
+          "label": {
+            "en": "rule ids (IR-MATH · DUP · FRAUD · NORM · MB)",
+            "ko": "규칙 ID (IR-MATH · DUP · FRAUD · NORM · MB)"
+          }
+        },
+        {
+          "value": "32",
+          "label": {
+            "en": "ISO 4217 currencies (4 zero-decimal)",
+            "ko": "ISO 4217 통화 (소수점 없는 통화 4종)"
+          }
+        },
+        {
+          "value": "36 · 31",
+          "label": {
+            "en": "phone · postal-code countries",
+            "ko": "전화 · 우편번호 국가"
+          }
+        }
+      ],
+      "limits": [
+        {
+          "en": "Rule-based red flags only — not a legal determination or proof of fraud.",
+          "ko": "규칙 기반 위험 신호일 뿐 법적 판단이나 사기 증명이 아닙니다."
+        },
+        {
+          "en": "Ambiguous dates are never guessed: both candidates are returned until date_order is set explicitly.",
+          "ko": "모호한 날짜는 추측하지 않고 date_order를 명시할 때까지 두 후보를 함께 반환합니다."
+        },
+        {
+          "en": "Decimal-exact arithmetic only — no currency conversion and no live exchange rates.",
+          "ko": "십진 정확 계산만 하며 통화 변환이나 실시간 환율은 제공하지 않습니다."
+        },
+        {
+          "en": "First call after ~15 min idle can take up to ~50 s. MCPize listing works by direct link while marketplace review is pending.",
+          "ko": "약 15분 유휴 후 첫 호출은 최대 ~50초 걸릴 수 있습니다. MCPize 리스팅은 마켓 심사 중에도 직접 링크로 동작합니다."
+        }
+      ],
+      "updated_at": "2026-12-22"
+    },
+    {
+      "id": "cs-review-qa",
+      "order": 8,
+      "slug": "cs-review-qa",
+      "name": {
+        "en": "CS & Review Safety QA MCP",
+        "ko": "CS·리뷰 안전 QA MCP"
+      },
+      "short_name": "CS & Review Safety QA",
+      "tagline": {
+        "en": "Deterministic CS reply & review QA: PII, refund promises, spam signals, refund policy, redaction and tone.",
+        "ko": "CS 답변·리뷰의 PII 노출, 환불 약속, 스팸 신호, 환불 정책, 마스킹, 톤 검사."
+      },
+      "description": {
+        "en": "Deterministic rule-based QA for small-business customer replies and reviews, for AI agents: pre-send reply audit (PII exposure, unauthorized refund/compensation promises, legal/medical certainty, hostile tone, missing apology / next step / contact), fake and spam review risk signals (0–100) with evidence, refund-eligibility verdict from a store policy JSON, deterministic PII redaction before logs or LLM prompts, and tone / brand / SLA-promise checks. Draft, review and text inputs are never echoed back raw. Compact JSON receipts carry verdict, 0–100 score, rule ids (CR-REPLY, CR-SPAM, CR-REFUND, CR-PII, CR-TONE), engine_version and pricing metadata. Pure Python stdlib, no LLM, no network.",
+        "ko": "소규모 사업자의 고객 답변·리뷰를 위한 AI 에이전트용 결정론적 규칙 기반 QA: 발송 전 답변 감사(PII 노출, 무단 환불·보상 약속, 법적·의료적 단정, 공격적 톤, 사과·다음 단계·연락처 누락), 증거가 붙은 가짜·스팸 리뷰 위험 신호(0–100), 매장 정책 JSON 기반 환불 자격 판정, 로그·LLM 프롬프트 전 결정론적 PII 마스킹, 톤·브랜드·SLA 약속 검사. 초안·리뷰·본문 입력은 원문 그대로 반환하지 않습니다. verdict, 0–100 점수, 규칙 ID(CR-REPLY·CR-SPAM·CR-REFUND·CR-PII·CR-TONE), engine_version, 가격 메타데이터가 붙은 간결한 JSON 영수증. 순수 Python 표준 라이브러리, LLM·네트워크 호출 없음."
+      },
+      "status": "live",
+      "status_note": {
+        "en": "Live MCP endpoint · Paid checkout on Apify Store",
+        "ko": "MCP 엔드포인트 라이브 · Apify Store 결제 가능"
+      },
+      "category": "commerce",
+      "channels": [
+        "mcpize",
+        "direct",
+        "apify"
+      ],
+      "mcpize_url": "https://mcpize.com/mcp/csreviewqa",
+      "mcpize_listing": "review_pending",
+      "mcp_endpoint": "https://cs-review-qa-mcp.onrender.com/mcp",
+      "health_url": "https://cs-review-qa-mcp.onrender.com/health",
+      "verification": {
+        "schema": "1.1",
+        "annotations": true,
+        "output_schema": true,
+        "mcp_registry": {
+          "id": "io.github.imloveleejoy-code/cs-review-qa",
+          "version": "1.0.0",
+          "status": "active",
+          "is_latest": true,
+          "published_at": "2026-12-22T23:26:49.975185Z",
+          "url": "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.imloveleejoy-code%2Fcs-review-qa/versions/1.0.0"
+        },
+        "glama": {
+          "id": "io.github.imloveleejoy-code/cs-review-qa",
+          "status": "healthy",
+          "ownership": "verified",
+          "uptime": "100.0%",
+          "tdqs": {
+            "grade": "A",
+            "score": 4.6,
+            "scale": 5.0
+          },
+          "url": "https://glama.ai/mcp/connectors/io.github.imloveleejoy-code/cs-review-qa",
+          "badge_url": "https://glama.ai/mcp/connectors/io.github.imloveleejoy-code/cs-review-qa/badges/score.svg"
+        }
+      },
+      "docs_url": null,
+      "icon": "assets/brand/icon-cs-review-256.webp",
+      "icon_96": "assets/brand/icon-cs-review-96.webp",
+      "accent": "#E879F9",
+      "apify_slot": 3,
+      "apify": {
+        "actor": "joyleestudio/cs-review-qa",
+        "actor_id": "R28dGyA6udIjg7FnW",
+        "slot": 3,
+        "status": "published",
+        "status_label": {
+          "en": "Live on Apify Store · pay per check",
+          "ko": "Apify Store 라이브 · 건당 결제"
+        },
+        "url": "https://apify.com/joyleestudio/cs-review-qa",
+        "build": "0.0.1",
+        "build_status": "Succeeded",
+        "verified_run": "Test run succeeded",
+        "endpoint": "https://joyleestudio--cs-review-qa.apify.actor/mcp",
+        "note": {
+          "en": "Pay-per-event pricing: $0.02 per single check · $0.08 per 5-check batch. Payment and billing are handled by Apify Store. Direct endpoint calls require an Apify API token.",
+          "ko": "건당 결제: 단건 점검 $0.02 · 5회 배치 $0.08. 결제·청구는 Apify Store가 처리합니다. 엔드포인트 직접 호출에는 Apify API 토큰이 필요합니다."
+        }
+      },
+      "tools": [
+        {
+          "name": "audit_cs_reply",
+          "desc": {
+            "en": "Pre-send audit of a CS reply: PII exposure (masked evidence), unauthorized refund/compensation promises, legal/medical certainty, hostile tone, missing apology / next step / contact. verdict pass | needs_fix, 0–100 score (CR-REPLY-01..05); the draft is never echoed back.",
+            "ko": "발송 전 CS 답변 감사: PII 노출(마스킹된 증거), 무단 환불·보상 약속, 법적·의료적 단정, 공격적 톤, 사과·다음 단계·연락처 누락. pass | needs_fix, 0–100 점수(CR-REPLY-01..05), 초안 원문은 반환하지 않습니다."
+          }
+        },
+        {
+          "name": "detect_spam_review",
+          "desc": {
+            "en": "Spam / fake review risk signals 0–100: shortened links, off-platform contact, promo keywords, rating–text mismatch, near-duplicate text (Jaccard), new account, unverified purchase, competitor mention. verdict likely_genuine | suspicious | likely_spam (CR-SPAM-01..08).",
+            "ko": "스팸·가짜 리뷰 위험 신호 0–100: 단축 링크, 외부 연락처, 홍보 키워드, 별점-본문 불일치, 근접 중복(Jaccard), 신규 계정, 비구매, 경쟁사 언급. likely_genuine | suspicious | likely_spam(CR-SPAM-01..08)."
+          }
+        },
+        {
+          "name": "check_refund_eligibility",
+          "desc": {
+            "en": "Refund eligibility from a store policy JSON: return window, opened / used, defect path, final sale, restocking fee, auto-refund limit. verdict eligible | partial | ineligible | manual_review (CR-REFUND-01..07).",
+            "ko": "매장 정책 JSON으로 환불 자격 판정: 반품 기한, 개봉·사용, 불량 경로, 최종 세일, 재입고 수수료, 자동 환불 한도. eligible | partial | ineligible | manual_review(CR-REFUND-01..07)."
+          }
+        },
+        {
+          "name": "redact_pii",
+          "desc": {
+            "en": "Deterministic PII redaction before logs or LLM prompts: email, phone, Luhn-valid card, national_id, account, order_id, address, ip. label | mask | redacted styles; matched values are never returned (CR-PII-01..03).",
+            "ko": "로그·LLM 프롬프트 전 결정론적 PII 마스킹: 이메일·전화·Luhn 검증 카드·주민번호·계좌·주문번호·주소·IP. label | mask | redacted 방식, 일치 값은 반환하지 않습니다(CR-PII-01..03)."
+          }
+        },
+        {
+          "name": "check_tone_brand",
+          "desc": {
+            "en": "Tone & brand rules: word count, polite vs impolite markers, forbidden / required terms, sign-off, emoji and exclamation limits, numeric response promises vs SLA hours. verdict pass | needs_fix (CR-TONE-01..06).",
+            "ko": "톤·브랜드 규칙: 단어 수, 정중·무례 표현, 금지·필수 용어, 서명, 이모지·느낌표 제한, 응답 시간 약속과 SLA 비교. pass | needs_fix(CR-TONE-01..06)."
+          }
+        }
+      ],
+      "pricing": {
+        "free_per_day": 3,
+        "currency": "USD",
+        "single_usd": "0.02",
+        "single_unit": {
+          "en": "per call",
+          "ko": "호출당"
+        },
+        "bundle_usd": "0.08",
+        "bundle_items": 5,
+        "bundle_label": {
+          "en": "5-call CS bundle",
+          "ko": "5회 CS 번들"
+        },
+        "summary": {
+          "en": "3 free calls / day → $0.02 per call · $0.08 per 5-call CS bundle",
+          "ko": "하루 무료 3회 → 호출당 $0.02 · 5회 CS 번들 $0.08"
+        },
+        "note": {
+          "en": "3 free calls a day. Need more? Pay per check on Apify Store — $0.02 single · $0.08 per 5-check batch. Billing is handled by Apify.",
+          "ko": "하루 3회 무료. 더 필요하면 Apify Store에서 건당 결제 — 단건 $0.02 · 5회 배치 $0.08. 결제는 Apify가 처리합니다."
+        }
+      },
+      "test_metrics": [
+        {
+          "value": "206/206",
+          "label": {
+            "en": "server tests passed",
+            "ko": "서버 테스트 통과"
+          }
+        },
+        {
+          "value": "30",
+          "label": {
+            "en": "rules (CR-REPLY · SPAM · REFUND · PII · TONE)",
+            "ko": "규칙 (CR-REPLY · SPAM · REFUND · PII · TONE)"
+          }
+        },
+        {
+          "value": "8 · 14",
+          "label": {
+            "en": "PII · refund categories",
+            "ko": "PII · 환불 카테고리"
+          }
+        },
+        {
+          "value": "48",
+          "label": {
+            "en": "spam ad keywords · 14 link shorteners",
+            "ko": "스팸 광고 키워드 · 단축 링크 14종"
+          }
+        }
+      ],
+      "limits": [
+        {
+          "en": "Rule-based indicators only — not proof of fraud, legal advice or a final decision on a reviewer.",
+          "ko": "규칙 기반 지표일 뿐 사기 증명, 법률 자문, 리뷰어에 대한 최종 판단이 아닙니다."
+        },
+        {
+          "en": "Draft, review and text inputs are never echoed back raw — only character count and a sha256 prefix.",
+          "ko": "초안·리뷰·본문 입력은 원문으로 반환하지 않고 글자 수와 sha256 접두사만 남깁니다."
+        },
+        {
+          "en": "English and Korean rules; other languages return partial coverage rather than an invented verdict.",
+          "ko": "영어·한국어 규칙만 제공하며 다른 언어는 지어낸 판정 대신 일부 범위만 검사합니다."
+        },
+        {
+          "en": "First call after ~15 min idle can take up to ~50 s. MCPize listing works by direct link while marketplace review is pending.",
+          "ko": "약 15분 유휴 후 첫 호출은 최대 ~50초 걸릴 수 있습니다. MCPize 리스팅은 마켓 심사 중에도 직접 링크로 동작합니다."
+        }
+      ],
+      "updated_at": "2026-12-22"
+    },
+    {
+      "id": "roblox-ugc-policy",
+      "order": 9,
+      "slug": "roblox-ugc-policy",
+      "name": {
+        "en": "Roblox UGC Policy QA MCP",
+        "ko": "로블록스 UGC 정책 QA MCP"
+      },
+      "short_name": "Roblox UGC Policy QA",
+      "tagline": {
+        "en": "Deterministic Roblox UGC pre-upload policy QA: metadata, attachment names, texture policy, rejection triage and Robux net.",
+        "ko": "업로드 전 Roblox UGC 정책 점검: 메타데이터·부착물 이름·텍스처 정책·반려 사유 분류·로벅스 순수익."
+      },
+      "description": {
+        "en": "Deterministic Roblox UGC moderation and pre-upload policy QA for AI agents and creators, complementing the Roblox GLB Spec QA server: listing metadata audit (120 prohibited IP/brand terms with leetspeak and spaced-letter obfuscation detection, Roblox impersonation, external links, promo wording, length and caps) with a safe suggested title in EN/KO; attachment-name validation against the 8 categories and 14 canonical names; texture metadata policy check (≤2,048 px, square, alpha, format and text/logo flags); rejection triage of technical upload errors vs moderation policy (20 weighted EN/KO signals, 6-step checklist); and Robux net-earnings math with creator share, upload fee, break-even and DevEx USD. Compact JSON receipts carry verdict, 0–100 score, 32 UGC-* rule ids, engine_version and pricing metadata. Text inputs are never echoed back raw. Pure Python stdlib, no LLM, no network.",
+        "ko": "AI 에이전트와 크리에이터를 위한 결정론적 Roblox UGC 정책·업로드 전 QA — Roblox GLB 규격 QA 서버의 정책 레이어입니다. 리스팅 메타데이터 감사(금지 IP·브랜드 120개, 리트스피크·띄어쓰기 우회 변형, Roblox 사칭, 외부 링크, 홍보 문구, 길이·대문자)와 영·한 안전 제목 제안, 8개 카테고리·14개 정식 이름 기준 부착물 이름 검증, 텍스처 메타데이터 정책 점검(≤2,048 px, 정사각형, 알파, 형식, 텍스트·로고 플래그), 기술 업로드 오류와 모더레이션 정책 반려 분류(영·한 가중 신호 20개, 6단계 체크리스트), 크리에이터 몫·업로드 수수료·손익분기·DevEx USD를 포함한 로벅스 순수익 계산을 제공합니다. verdict, 0–100 점수, 32개 UGC-* 규칙 ID, engine_version, 가격 메타데이터가 붙은 간결한 JSON 영수증. 입력 텍스트 원문은 반환하지 않습니다. 순수 Python 표준 라이브러리, LLM·네트워크 호출 없음."
+      },
+      "status": "live",
+      "status_note": {
+        "en": "Live MCP endpoint · 3 free calls a day",
+        "ko": "MCP 엔드포인트 라이브 · 하루 3회 무료"
+      },
+      "category": "qa-dev",
+      "channels": [
+        "direct"
+      ],
+      "mcpize_url": null,
+      "mcp_endpoint": "https://roblox-ugc-policy-mcp.onrender.com/mcp",
+      "health_url": "https://roblox-ugc-policy-mcp.onrender.com/health",
+      "verification": {
+        "schema": "1.1",
+        "annotations": true,
+        "output_schema": true,
+        "mcp_registry": {
+          "id": "io.github.imloveleejoy-code/roblox-ugc-policy",
+          "version": "1.0.0",
+          "status": "active",
+          "is_latest": true,
+          "published_at": "2026-12-22T23:37:36.69376Z",
+          "url": "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.imloveleejoy-code%2Froblox-ugc-policy/versions/1.0.0"
+        },
+        "glama": {
+          "id": "io.github.imloveleejoy-code/roblox-ugc-policy",
+          "status": "healthy",
+          "ownership": "verified",
+          "uptime": "100.0%",
+          "tdqs": {
+            "grade": "A",
+            "score": 4.5,
+            "scale": 5.0
+          },
+          "url": "https://glama.ai/mcp/connectors/io.github.imloveleejoy-code/roblox-ugc-policy",
+          "badge_url": "https://glama.ai/mcp/connectors/io.github.imloveleejoy-code/roblox-ugc-policy/badges/score.svg"
+        }
+      },
+      "docs_url": null,
+      "icon": "assets/brand/icon-roblox-ugc-256.webp",
+      "icon_96": "assets/brand/icon-roblox-ugc-96.webp",
+      "accent": "#818CF8",
+      "apify_slot": null,
+      "apify": null,
+      "tools": [
+        {
+          "name": "audit_ugc_metadata",
+          "desc": {
+            "en": "Pre-upload audit of a UGC item name + description: prohibited IP/brand terms, leetspeak and spaced-letter obfuscation, Roblox impersonation, external links and promo wording, plus a safe suggested title in EN/KO.",
+            "ko": "UGC 아이템 이름·설명 업로드 전 감사: 금지 IP·브랜드 용어, 리트스피크·띄어쓰기 우회, Roblox 사칭, 외부 링크, 홍보 문구를 검출하고 영·한 안전 제목을 제안합니다."
+          }
+        },
+        {
+          "name": "validate_attachment_category",
+          "desc": {
+            "en": "Checks an accessory category and Attachment name against the official Roblox table — 8 categories, 14 canonical names, typos, legacy and rig-only names.",
+            "ko": "액세서리 카테고리와 Attachment 이름을 공식 Roblox 표와 대조 — 8개 카테고리, 14개 정식 이름, 오타, 레거시·리그 전용 이름까지 확인합니다."
+          }
+        },
+        {
+          "name": "check_texture_policy",
+          "desc": {
+            "en": "Texture metadata policy check: ≤2,048 px per side, square, minimum 64 px, alpha thresholds, PNG/JPEG vs TGA/WebP, and text / signature / logo flags. Missing facts return unverified.",
+            "ko": "텍스처 메타데이터 정책 점검: 면당 ≤2,048 px, 정사각형, 최소 64 px, 알파 임계값, PNG/JPEG 대 TGA/WebP, 텍스트·서명·로고 플래그. 정보가 없으면 unverified로 반환합니다."
+          }
+        },
+        {
+          "name": "triage_ugc_rejection",
+          "desc": {
+            "en": "Classifies a rejection message or symptom (EN/KO) as technical_upload, moderation_policy, mixed or unknown with confidence and a 6-step prioritized checklist.",
+            "ko": "반려 메시지·증상(영·한)을 technical_upload·moderation_policy·mixed·unknown으로 분류하고 신뢰도와 6단계 우선순위 체크리스트를 제공합니다."
+          }
+        },
+        {
+          "name": "calc_ugc_robux_net",
+          "desc": {
+            "en": "Robux net estimate: price × units, creator share, upload fee and publishing advance, break-even units and DevEx USD vs the 30,000 Earned Robux minimum.",
+            "ko": "로벅스 순수익 추정: 가격 × 판매량, 크리에이터 몫, 업로드 수수료·선지급금, 손익분기 수량, 30,000 Earned Robux 기준 대비 DevEx USD."
+          }
+        }
+      ],
+      "pricing": {
+        "free_per_day": 3,
+        "currency": "USD",
+        "single_usd": "0.02",
+        "single_unit": {
+          "en": "per call",
+          "ko": "호출당"
+        },
+        "bundle_usd": "0.08",
+        "bundle_items": 5,
+        "bundle_label": {
+          "en": "5-call UGC policy bundle",
+          "ko": "5회 UGC 정책 번들"
+        },
+        "summary": {
+          "en": "3 free calls / day → $0.02 per call · $0.08 per 5-call Roblox UGC pre-upload policy bundle",
+          "ko": "하루 무료 3회 → 호출당 $0.02 · 5회 Roblox UGC 사전 정책 번들 $0.08"
+        },
+        "note": {
+          "en": "3 free calls a day. Paid per-check checkout for this tool is coming soon.",
+          "ko": "하루 3회 무료. 이 도구의 유료 건당 결제는 곧 열립니다."
+        }
+      },
+      "test_metrics": [
+        {
+          "value": "224/224",
+          "label": {
+            "en": "server tests passed",
+            "ko": "서버 테스트 통과"
+          }
+        },
+        {
+          "value": "32",
+          "label": {
+            "en": "UGC-* rule ids",
+            "ko": "UGC-* 규칙 ID"
+          }
+        },
+        {
+          "value": "120 · 14",
+          "label": {
+            "en": "IP/brand terms · canonical attachment names",
+            "ko": "IP·브랜드 용어 · 정식 부착물 이름"
+          }
+        },
+        {
+          "value": "20",
+          "label": {
+            "en": "rejection signals (11 technical · 9 moderation)",
+            "ko": "반려 신호 (기술 11 · 정책 9)"
+          }
+        }
+      ],
+      "limits": [
+        {
+          "en": "Rule-based policy signals only — not legal advice and not an official Roblox moderation decision. Verify against the current Marketplace policy and Creator Hub before uploading or pricing.",
+          "ko": "규칙 기반 정책 신호일 뿐 법률 자문이나 공식 Roblox 모더레이션 판정이 아닙니다. 업로드·가격 책정 전에 현재 Marketplace 정책과 Creator Hub에서 확인하세요."
+        },
+        {
+          "en": "Obfuscation detection is heuristic (leetspeak and spaced letters are normalized); unusual substitutions or homoglyphs can be missed. Texture checks are metadata-only and cannot read pixels — missing facts return unverified.",
+          "ko": "우회 표기 탐지는 휴리스틱이며(리트스피크·띄어쓰기 정규화), 특이한 치환이나 유사 문자는 놓칠 수 있습니다. 텍스처 점검은 메타데이터만 보며 픽셀을 읽지 않아, 정보가 없으면 unverified로 반환합니다."
+        },
+        {
+          "en": "Roblox fees, revenue share and DevEx rates change (upload fee 80 Robux, DevEx $0.0038, 30,000 Earned Robux minimum as of 2026-12-22). calc_ugc_robux_net is an estimate, not financial advice.",
+          "ko": "Roblox 수수료·수익 배분·DevEx 환율은 바뀝니다(2026-12-22 기준 업로드 수수료 80 로벅스, DevEx $0.0038, 최소 30,000 Earned Robux). calc_ugc_robux_net은 추정값이며 재무 자문이 아닙니다."
+        },
+        {
+          "en": "First call after ~15 min idle can take up to ~50 s. Not affiliated with or endorsed by Roblox Corporation.",
+          "ko": "약 15분 유휴 후 첫 호출은 최대 ~50초 걸릴 수 있습니다. Roblox Corporation과 제휴·보증 관계가 없습니다."
+        }
+      ],
+      "updated_at": "2026-12-22"
+    },
+    {
+      "id": "grain-woodworking",
+      "order": 10,
+      "slug": "grain-woodworking",
+      "name": {
+        "en": "Grain by Joy Woodworking MCP",
+        "ko": "Grain by Joy 목공 MCP"
+      },
+      "short_name": "Grain by Joy Woodworking",
+      "tagline": {
+        "en": "Deterministic woodworking calculator: lumber sizes, board feet, wood glossary, screw/pilot sizes and sandpaper grit.",
+        "ko": "목재 규격, 보드피트, 목공 용어, 나사·파일럿 구멍, 사포 입도까지 결정론적 목공 계산기."
+      },
+      "description": {
+        "en": "Deterministic woodworking calculator for AI agents wrapping the Grain by Joy v2 engine (engine.py 2.0.0): mm ↔ cm ↔ m ↔ inch ↔ fractional inch (1/16 · 1/32 · 1/64) ↔ ft+in with rounding error in mm; board feet BF = t × w × L ÷ 12 × qty × (1 + waste%) with m³, Korean 재(사이), waste 0/10/15/20 % and USD cost; lumber lookup across 17 dimensional sizes, 5 plywood thicknesses, 8 panel grades, 2 sheet sizes and 18 Korean field terms (다루끼, 투바이, 오비끼 …) with live Home Depot / Lowe's search URLs; a 60-term woodworking glossary in US / UK / Korean standard / Korean field slang / Japanese / German; and fastener M3–M12 ↔ US UNC with tap drills, wood-screw pilot holes and FEPA-P ↔ CAMI ↔ JIS ↔ micron grit tables for P40–P2000. Every number carries a WG-* rule id and the engine version. Pure Python stdlib, no LLM, no network.",
+        "ko": "Grain by Joy v2 엔진(engine.py 2.0.0)을 감싼 AI 에이전트용 결정론적 목공 계산기: mm ↔ cm ↔ m ↔ 인치 ↔ 분수 인치(1/16·1/32·1/64) ↔ ft+in 변환과 mm 오차; 보드피트 BF = t × w × L ÷ 12 × 수량 × (1 + 로스%)와 m³·한국 재(사이)·로스 0/10/15/20 %·USD 원가; 17개 규격 목재, 5개 합판 두께, 8개 패널 등급, 2개 시트 규격, 18개 한국 현장 용어(다루끼·투바이·오비끼 등) 조회와 Home Depot·Lowe's 검색 URL; 미국·영국·한국 표준·한국 현장·일본·독일 6개 열의 60개 목공 용어집; M3–M12 ↔ US UNC 나사와 탭 드릴, 목재 파일럿 구멍, P40–P2000 사포 입도 FEPA-P ↔ CAMI ↔ JIS ↔ 마이크론 변환표까지 제공합니다. 모든 수치에 WG-* 규칙 ID와 엔진 버전이 붙습니다. 순수 Python 표준 라이브러리, LLM·네트워크 호출 없음."
+      },
+      "status": "live",
+      "status_note": {
+        "en": "Live MCP endpoint · 3 free calls a day",
+        "ko": "MCP 엔드포인트 라이브 · 하루 3회 무료"
+      },
+      "category": "woodworking",
+      "channels": [
+        "direct"
+      ],
+      "mcpize_url": null,
+      "mcp_endpoint": "https://grain-woodworking-mcp.onrender.com/mcp",
+      "health_url": "https://grain-woodworking-mcp.onrender.com/health",
+      "verification": {
+        "schema": "1.1",
+        "annotations": true,
+        "output_schema": true,
+        "mcp_registry": {
+          "id": "io.github.imloveleejoy-code/grain-woodworking",
+          "version": "1.0.0",
+          "status": "active",
+          "is_latest": true,
+          "published_at": "2026-12-22T23:37:36.847631Z",
+          "url": "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.imloveleejoy-code%2Fgrain-woodworking/versions/1.0.0"
+        },
+        "glama": {
+          "id": "io.github.imloveleejoy-code/grain-woodworking",
+          "status": "healthy",
+          "ownership": "verified",
+          "uptime": "100.0%",
+          "tdqs": {
+            "grade": "A",
+            "score": 4.6,
+            "scale": 5.0
+          },
+          "url": "https://glama.ai/mcp/connectors/io.github.imloveleejoy-code/grain-woodworking",
+          "badge_url": "https://glama.ai/mcp/connectors/io.github.imloveleejoy-code/grain-woodworking/badges/score.svg"
+        }
+      },
+      "docs_url": null,
+      "icon": "assets/brand/icon-grain-woodworking-256.webp",
+      "icon_96": "assets/brand/icon-grain-woodworking-96.webp",
+      "accent": "#D6A46B",
+      "apify_slot": null,
+      "apify": null,
+      "tools": [
+        {
+          "name": "convert_wood_length",
+          "desc": {
+            "en": "mm ↔ cm ↔ m ↔ decimal inch ↔ fractional inch (1/16 · 1/32 · 1/64) ↔ ft+in — parses 2 3/8, 8' 4 1/2\", 600mm — with rounding error in mm and all three denominators.",
+            "ko": "mm ↔ cm ↔ m ↔ 소수 인치 ↔ 분수 인치(1/16·1/32·1/64) ↔ ft+in. 2 3/8, 8' 4 1/2\", 600mm 등을 파싱하고 mm 오차와 세 분모 결과를 함께 반환합니다."
+          }
+        },
+        {
+          "name": "calc_board_feet",
+          "desc": {
+            "en": "Board feet BF = t × w × L ÷ 12 × qty × (1 + waste%) with m³, Korean 재(사이), waste 0/10/15/20 %, optional $/BF cost and 평 ↔ m² ↔ ft² area mode.",
+            "ko": "보드피트 BF = t × w × L ÷ 12 × 수량 × (1 + 로스%)와 m³, 한국 재(사이), 로스 0/10/15/20 %, 선택적 $/BF 원가, 평 ↔ m² ↔ ft² 면적 모드를 계산합니다."
+          }
+        },
+        {
+          "name": "lookup_lumber_size",
+          "desc": {
+            "en": "Lumber lookup: 17 dimensional sizes (2×4 actual 1-1/2 × 3-1/2 in.), 5 plywood thicknesses, 8 grades, 2 sheet sizes and 18 Korean field terms → nearest US product + live Home Depot / Lowe's search URLs.",
+            "ko": "목재 조회: 규격 목재 17종(2×4 실제 1-1/2 × 3-1/2 in.), 합판 두께 5종, 패널 등급 8종, 시트 규격 2종, 한국 현장 용어 18종 → 가장 가까운 미국 제품과 Home Depot·Lowe's 실시간 검색 URL."
+          }
+        },
+        {
+          "name": "lookup_wood_term",
+          "desc": {
+            "en": "60-term woodworking glossary with US / UK / Korean standard / Korean field slang / Japanese / German columns in 5 categories; query any column (chisel, 대패, Hobel, のみ).",
+            "ko": "미국·영국·한국 표준·한국 현장·일본·독일 열과 5개 카테고리를 갖춘 60개 목공 용어집. 어느 열로든 검색(끌, 대패, Hobel, のみ)."
+          }
+        },
+        {
+          "name": "convert_hardware_grit",
+          "desc": {
+            "en": "M3–M12 ↔ US UNC fasteners with tap drills and wood-screw pilot holes (#4–#14), plus P40–P2000 sandpaper grit ↔ CAMI / JIS / micron with nearest-row and ambiguity flags.",
+            "ko": "M3–M12 ↔ US UNC 나사와 탭 드릴, 목재용 나사 파일럿 구멍(#4–#14), P40–P2000 사포 입도 ↔ CAMI·JIS·마이크론(근접 행·모호성 표시)."
+          }
+        }
+      ],
+      "pricing": {
+        "free_per_day": 3,
+        "currency": "USD",
+        "single_usd": "0.02",
+        "single_unit": {
+          "en": "per call",
+          "ko": "호출당"
+        },
+        "bundle_usd": "0.08",
+        "bundle_items": 5,
+        "bundle_label": {
+          "en": "5-call woodworking bundle",
+          "ko": "5회 목공 번들"
+        },
+        "summary": {
+          "en": "3 free calls / day → $0.02 per call · $0.08 per 5-call woodworking bundle",
+          "ko": "하루 무료 3회 → 호출당 $0.02 · 5회 목공 번들 $0.08"
+        },
+        "note": {
+          "en": "3 free calls a day. Paid per-check checkout for this tool is coming soon.",
+          "ko": "하루 3회 무료. 이 도구의 유료 건당 결제는 곧 열립니다."
+        }
+      },
+      "test_metrics": [
+        {
+          "value": "164/164",
+          "label": {
+            "en": "server tests passed (incl. 19/19 engine)",
+            "ko": "서버 테스트 통과 (엔진 19/19 포함)"
+          }
+        },
+        {
+          "value": "60",
+          "label": {
+            "en": "woodworking terms × 6 language columns",
+            "ko": "목공 용어 × 6개 언어 열"
+          }
+        },
+        {
+          "value": "17 · 18",
+          "label": {
+            "en": "lumber sizes · Korean field terms",
+            "ko": "규격 목재 · 한국 현장 용어"
+          }
+        },
+        {
+          "value": "9 · 20",
+          "label": {
+            "en": "fastener pairs · grit rows",
+            "ko": "나사 쌍 · 입도 행"
+          }
+        }
+      ],
+      "limits": [
+        {
+          "en": "Woodworking reference only — not a substitute for measuring your actual stock. Dimensional lumber values are standard NIST PS 20 / SFPA table sizes and plywood varies by mill, moisture and panel.",
+          "ko": "목공 참고용이며 실제 자재를 측정하는 것을 대신할 수 없습니다. 규격 목재는 NIST PS 20 / SFPA 표준값이고 합판은 제조사·함수율·패널에 따라 다릅니다."
+        },
+        {
+          "en": "Korean field names (다루끼, 투바이, 오비끼 …) are slang; the lookup gives the nearest US product and a live store search URL — not an equivalence guarantee and not a price.",
+          "ko": "한국 현장 용어(다루끼·투바이·오비끼 등)는 속어이며, 가장 가까운 미국 제품과 실시간 매장 검색 URL을 제시할 뿐 동일 규격 보장도 가격도 아닙니다."
+        },
+        {
+          "en": "No stored store prices — Home Depot / Lowe's links are live search URLs built from the stored phrase; confirm price, stock and local size at the store.",
+          "ko": "매장 가격을 저장하지 않습니다. Home Depot·Lowe's 링크는 저장 문구로 만든 실시간 검색 URL이므로 가격·재고·현지 규격은 매장에서 확인하세요."
+        },
+        {
+          "en": "First call after ~15 min idle can take up to ~50 s.",
+          "ko": "약 15분 유휴 후 첫 호출은 최대 ~50초 걸릴 수 있습니다."
+        }
+      ],
+      "updated_at": "2026-12-22"
+    },
+    {
+      "id": "review-collector-guard",
+      "order": 11,
+      "slug": "review-collector-guard",
+      "name": {
+        "en": "Review Collector Guard MCP",
+        "ko": "리뷰 수집 가드 MCP"
+      },
+      "short_name": "Review Collector Guard",
+      "tagline": {
+        "en": "Deterministic review-request compliance: 16-rule RC gate, legal sequence planner, EN/KO templates and happy-moment send-time score.",
+        "ko": "결정론적 리뷰 요청 컴플라이언스: RC-001~016 규칙 게이트, 합법 시퀀스 플래너, 영·한 문구 템플릿, 만족 피크 발송 시점 점수."
+      },
+      "description": {
+        "en": "Deterministic, rule-based compliance toolkit for review requests and review incentives, built for local businesses and AI agents: (1) check_incentive_compliance wraps the RC-001..RC-016 engine over a 4-mode x 5-channel matrix (own_site, google, yelp, amazon, shop_app) — sentiment-conditioned rewards, implied positive wording, missing disclosure badge, selective solicitation / review gating, rewards for editing or removing reviews, fake/guaranteed reviews, in-store pressure, undisclosed insiders, Korean economic disclosure, quiet hours, the 30-day 4-message frequency cap and missing opt-out — returning verdict (block / needs_fix / unverified / allow_with_disclosure / allow), a safe rewrite and required badge text in EN/KO; (2) plan_review_sequence turns an order or visit event into a legal multi-touch sequence (delay table, local 10:00-19:30 window, quiet hours 20:00-09:00, reminders T+24h / T+72h / T+7d, stop rules) with channel reward locks applied automatically; (3) get_legal_templates returns copy-paste EN/KO templates for cafe, local_service, ecommerce, salon and digital x own_site, google, yelp, amazon and shop_app with the mandatory disclosure badge and do-not-say examples (every template passes the RC engine); (4) score_send_timing scores the best send time with a 30-day 4-message frequency-cap hold. Every receipt carries receipt_hash, legal_disclaimer {en, ko} and honest_limits {en, ko}; message text and intake URLs are never echoed back. Pure Python stdlib, no LLM, no network, 3 free calls a day, no paid plans. Rule-based reference only — not legal advice.",
+        "ko": "소상공인과 AI 에이전트를 위한 결정론적 리뷰 요청·리뷰 보상 컴플라이언스 도구입니다. (1) check_incentive_compliance는 RC-001~RC-016 엔진을 4모드 × 5채널(own_site, google, yelp, amazon, shop_app) 매트릭스 위에서 실행합니다 — 별점·감정 조건 보상, 묵시적 긍정 문구, 대가 고지 배지 누락, 선택 발송·리뷰 게이팅, 수정·삭제 대가, 가짜·보장 후기, 현장 압박, 미고지 내부 관계자, 한국 경제적 이해관계 표시, 조용한 시간, 30일 4건 빈도 상한, 수신거부 누락 — 판정(block / needs_fix / unverified / allow_with_disclosure / allow), 안전한 대체 문구, 영·한 필수 배지 문구를 반환합니다. (2) plan_review_sequence는 주문·방문 이벤트를 합법 멀티터치 시퀀스(지연 표, 로컬 10:00~19:30 창, 조용한 시간 20:00~09:00, 리마인드 24시간·72시간·7일, 중단 규칙)로 바꾸고 채널별 보상 잠금을 자동 적용합니다. (3) get_legal_templates는 cafe·local_service·ecommerce·salon·digital × own_site·google·yelp·amazon·shop_app의 영·한 복붙 템플릿과 필수 고지 배지, 금지 문구 예시를 제공합니다(모든 템플릿이 RC 엔진 통과 검증). (4) score_send_timing은 30일 4건 빈도 상한 보류를 포함한 최적 발송 시점을 점수화합니다. 모든 영수증에 receipt_hash, legal_disclaimer {en, ko}, honest_limits {en, ko}가 포함되며 메시지 원문과 초대 URL은 되돌려주지 않습니다. 순수 Python 표준 라이브러리, LLM·네트워크 호출 없음, 하루 3회 무료, 유료 플랜 없음. 규칙 기반 참고 판정일 뿐 법률 자문이 아닙니다."
+      },
+      "status": "live",
+      "status_note": {
+        "en": "Live MCP endpoint · 3 free calls a day · free only (no paid plans)",
+        "ko": "MCP 엔드포인트 라이브 · 하루 3회 무료 · 무료 전용(유료 플랜 없음)"
+      },
+      "category": "commerce",
+      "channels": [
+        "direct"
+      ],
+      "mcpize_url": null,
+      "mcp_endpoint": "https://review-collector-guard-mcp.onrender.com/mcp",
+      "health_url": "https://review-collector-guard-mcp.onrender.com/health",
+      "verification": {
+        "schema": "1.1",
+        "annotations": true,
+        "output_schema": true,
+        "mcp_registry": {
+          "id": "io.github.imloveleejoy-code/review-collector-guard",
+          "version": "1.0.0",
+          "status": "active",
+          "is_latest": true,
+          "published_at": "2026-12-24T23:14:41.491646Z",
+          "url": "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.imloveleejoy-code%2Freview-collector-guard/versions/1.0.0"
+        },
+        "glama": {
+          "id": "io.github.imloveleejoy-code/review-collector-guard",
+          "status": "pending",
+          "ownership": "pending",
+          "listing": "not_imported",
+          "uptime": null,
+          "tdqs": null,
+          "url": "https://glama.ai/mcp/connectors/io.github.imloveleejoy-code/review-collector-guard",
+          "badge_url": "https://glama.ai/mcp/connectors/io.github.imloveleejoy-code/review-collector-guard/badges/score.svg"
+        },
+        "pending": [
+          "glama"
+        ],
+        "note": {
+          "en": "Live MCP endpoint (public GitHub repo imloveleejoy-code/review-collector-guard-mcp). Official MCP Registry record active since 2026-12-24 23:14 UTC; Glama auto-import pending.",
+          "ko": "MCP 엔드포인트 라이브(공개 GitHub 저장소 imloveleejoy-code/review-collector-guard-mcp). 공식 MCP Registry 레코드는 2026-12-24 23:14 UTC부터 active, Glama 자동 수입 대기 중입니다."
+        }
+      },
+      "docs_url": null,
+      "icon": "assets/brand/icon-review-collector-256.webp",
+      "icon_96": "assets/brand/icon-review-collector-96.webp",
+      "accent": "#F472B6",
+      "apify_slot": null,
+      "apify": null,
+      "tools": [
+        {
+          "name": "check_incentive_compliance",
+          "desc": {
+            "en": "Compliance gate for a review-reward message: 16-rule RC-001..RC-016 engine over the 4-mode x 5-channel matrix — verdict, violations with legal basis, safe rewrite, required badge text in EN/KO.",
+            "ko": "리뷰 보상 메시지 컴플라이언스 게이트: 4모드 × 5채널 매트릭스 위의 RC-001~RC-016 16규칙 엔진 — 판정, 근거가 붙은 위반 목록, 안전한 대체 문구, 영·한 필수 배지 문구."
+          }
+        },
+        {
+          "name": "plan_review_sequence",
+          "desc": {
+            "en": "Order/visit event → legal multi-touch review sequence: delay table, local 10:00-19:30 window, quiet hours, reminders T+24h/72h/7d, stop rules, automatic channel reward locks (EN/KO).",
+            "ko": "주문·방문 이벤트 → 합법 멀티터치 리뷰 시퀀스: 지연 표, 로컬 10:00~19:30 창, 조용한 시간, 24시간·72시간·7일 리마인드, 중단 규칙, 채널별 보상 자동 잠금(영·한)."
+          }
+        },
+        {
+          "name": "get_legal_templates",
+          "desc": {
+            "en": "Industry (cafe / local_service / ecommerce / salon / digital) x channel (own_site / google / yelp / amazon / shop_app) x EN/KO copy-paste legal templates + required disclosure badge; yelp/amazon return do-not-send notices.",
+            "ko": "업종(cafe·local_service·ecommerce·salon·digital) × 채널(own_site·google·yelp·amazon·shop_app) × 영·한 복붙 합법 템플릿과 필수 고지 배지; yelp·amazon은 발송 금지 안내를 반환합니다."
+          }
+        },
+        {
+          "name": "score_send_timing",
+          "desc": {
+            "en": "Happy-moment send-time score: deterministic delay table, 10:00-19:30 window, quiet hours 20:00-09:00 (TCPA/UX) and 30-day 4-message frequency-cap hold, with a localized explain.",
+            "ko": "만족 피크 발송 시점 점수: 결정적 지연 표, 10:00~19:30 창, 조용한 시간 20:00~09:00(TCPA·UX), 30일 4건 빈도 상한 보류와 현지어 설명."
+          }
+        }
+      ],
+      "pricing": {
+        "free_per_day": 3,
+        "currency": "USD",
+        "single_usd": "0.00",
+        "single_unit": {
+          "en": "per call (free)",
+          "ko": "호출당 (무료)"
+        },
+        "bundle_usd": "0.00",
+        "bundle_items": 0,
+        "bundle_label": null,
+        "summary": {
+          "en": "3 free calls / day per client key (UTC) · no auth, no API key · free only (no paid plans, no checkout links)",
+          "ko": "클라이언트 키당 하루 3회 무료(UTC) · 인증·API 키 없음 · 무료 전용(유료 플랜·결제 링크 없음)"
+        },
+        "note": {
+          "en": "This server is free: no paid plans and no checkout links. The quota of 3 calls resets at UTC midnight.",
+          "ko": "이 서버는 무료입니다: 유료 플랜·결제 링크 없음. 하루 3회 쿼터는 UTC 자정에 초기화됩니다."
+        }
+      },
+      "test_metrics": [
+        {
+          "value": "165/165",
+          "label": {
+            "en": "server tests passed",
+            "ko": "서버 테스트 통과"
+          }
+        },
+        {
+          "value": "16",
+          "label": {
+            "en": "RC-* rule ids (RC-001..RC-016)",
+            "ko": "RC-* 규칙 ID (RC-001~RC-016)"
+          }
+        },
+        {
+          "value": "20",
+          "label": {
+            "en": "matrix cells (4 modes x 5 channels)",
+            "ko": "매트릭스 조합 (4모드 × 5채널)"
+          }
+        },
+        {
+          "value": "600",
+          "label": {
+            "en": "template x engine compliance checks",
+            "ko": "템플릿 × 엔진 컴플라이언스 검증"
+          }
+        }
+      ],
+      "limits": [
+        {
+          "en": "Rule-based reference flags only — not legal advice and not a platform ruling. Apply current FTC/state law and platform policies before sending.",
+          "ko": "규칙 기반 참고 판정일 뿐 법률 자문이나 플랫폼의 공식 판정이 아닙니다. 발송 전 최신 FTC·주 법령과 플랫폼 정책을 확인하세요."
+        },
+        {
+          "en": "Unknown facts (audience segment, all_buyers, insider relationship) stay 'unverified' instead of being assumed; the compliance engine checks the text and facts you supply, not what is actually sent.",
+          "ko": "확인되지 않은 사실(대상 고객, 전 구매자 여부, 내부 관계)은 추정하지 않고 unverified로 남깁니다. 엔진은 입력한 문구·사실을 검사할 뿐 실제 발송 내용을 보증하지 않습니다."
+        },
+        {
+          "en": "Free quota: 3 tool calls per client key per UTC day (X-Client-Key header, else first X-Forwarded-For IP, else socket IP); 4th call returns HTTP 429 (-32030). No auth, no paid plans.",
+          "ko": "무료 쿼터: 클라이언트 키당 하루 3회 호출(UTC, X-Client-Key 헤더 → X-Forwarded-For 첫 IP → 소켓 IP 순). 4회째는 HTTP 429(-32030). 인증·유료 플랜 없음."
+        },
+        {
+          "en": "First call after ~15 min idle can take up to ~50 s. Direct MCP endpoint only (no MCPize listing yet).",
+          "ko": "약 15분 유휴 후 첫 호출은 최대 ~50초 걸릴 수 있습니다. 직접 MCP 엔드포인트만 제공합니다(MCPize 등록 없음)."
+        }
+      ],
+      "updated_at": "2026-12-24"
+    }
+  ]
+}
