@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Privacy Policy — MCPLIX</title>
+  <meta name="description" content="How MCPLIX handles data: no accounts, no cookies, no analytics. Inputs are processed in memory and not stored.">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#141236">
+  <link rel="canonical" href="https://mcplix.github.io/privacy/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="MCPLIX Tool Hub">
+  <meta property="og:title" content="Privacy Policy">
+  <meta property="og:description" content="How MCPLIX handles data: no accounts, no cookies, no analytics. Inputs are processed in memory and not stored.">
+  <meta property="og:url" content="https://mcplix.github.io/privacy/">
+  <link rel="icon" type="image/svg+xml" href="../assets/brand/favicon.svg">
+  <link rel="icon" href="../assets/brand/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="../assets/brand/apple-touch-icon.png">
+  <link rel="preload" href="../assets/fonts/Inter-Variable.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="../assets/styles.css">
+  <link rel="stylesheet" href="../assets/subpage.css">
+</head>
+<body class="sub-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header sub-header" id="top">
+    <div class="container header-inner">
+      <a class="brand" href="../" aria-label="MCPLIX Tool Hub — home">
+        <img class="brand-mark" src="../assets/brand/mcplix-mark.svg" width="34" height="34" alt="">
+        <span class="brand-name">MCPLIX</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="../#tools">Tools</a>
+        <a href="../#audit">Free audit</a>
+        <a href="../connect/">30-sec connect</a>
+        <a href="../#distribution">Distribution</a>
+        <a href="../#pricing">Pricing</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="sub-main legal-body">
+    <section class="sub-hero">
+      <div class="container">
+        <p class="sub-crumbs"><a href="../">MCPLIX Tool Hub</a> <span aria-hidden="true">/</span> Privacy Policy</p>
+        <p class="sub-eyebrow">LEGAL · PRIVACY</p>
+        <h1 class="sub-title">Privacy Policy</h1>
+        <p class="legal-updated">Effective 2026-12-24 · Last updated 2026-12-24</p>
+      </div>
+    </section>
+    <section class="sub-section">
+      <div class="container legal-body">
+        <div class="sub-card">
+          <p class="sub-p"><strong>Short version:</strong> MCPLIX has no accounts, no cookies, no analytics and no advertising. The tools are stateless: the input you send is processed in memory to compute your JSON receipt and is not stored. The hub page's free audit card sends the URL you enter to the audit server on Render (US) only to fetch that page for you.</p>
+        </div>
+
+        <h2>1. Who we are</h2>
+        <p>"MCPLIX" ("we", "us") publishes the MCPLIX Tool Hub at <a href="https://mcplix.github.io/">https://mcplix.github.io/</a> and ten stateless MCP servers hosted on Render (<code>*.onrender.com</code>). This policy covers the hub and those servers. Contact: <a href="https://github.com/imloveleejoy-code/joyleestudio-tools/issues" target="_blank" rel="noopener noreferrer">github.com/imloveleejoy-code/joyleestudio-tools/issues</a>.</p>
+
+        <h2>2. What the hub collects</h2>
+        <ul>
+          <li><strong>No accounts, no sign-up.</strong> You can use every free tool and the browser audit card without telling us who you are.</li>
+          <li><strong>No cookies, analytics or tracking pixels.</strong> The hub is a static site on GitHub Pages. If you switch the hub to Korean, that choice is kept only in your own browser's <code>localStorage</code> (<code>jth:lang</code>) and is never sent to us.</li>
+          <li><strong>Free audit card.</strong> When you paste a URL and press "Run free audit", your browser sends that URL directly to <code>https://web-seo-a11y-mcp.onrender.com/mcp</code> (Render, US) so that server can fetch the page and return the receipt. The hub page itself does not store the URL. The URL is also placed in your browser's address bar (<code>?audit=…</code>) so the result can be shared as a link — that happens locally in your browser.</li>
+          <li><strong>Hosting logs.</strong> Like almost every website, GitHub Pages (the hub's host) may keep standard request logs such as IP address, time and requested file, per GitHub's own privacy statement.</li>
+        </ul>
+
+        <h2>3. What the MCP servers process</h2>
+        <ul>
+          <li><strong>Inputs you send:</strong> public URLs, text, numbers, and (for image and GLB QA) an image or model file as a URL or base64. These are processed in memory to compute the receipt.</li>
+          <li><strong>No storage of inputs or receipts.</strong> The servers do not keep a database of requests. The Web SEO server intentionally does not log request lines that contain caller-chosen URLs. Image and GLB bytes are analysed in memory and discarded after the response.</li>
+          <li><strong>Rate limiting:</strong> a server keeps an in-memory counter per client IP (60 tool calls per minute on direct endpoints) that resets when the process restarts and is not written to disk.</li>
+          <li><strong>No LLM processing.</strong> Every tool is deterministic code (Python standard library, Pillow/OpenCV for images). Your input is not sent to any LLM provider or advertising network.</li>
+          <li><strong>Hosting infrastructure:</strong> the servers run on Render's cloud platform (United States), which may keep standard infrastructure logs (IP address, timestamp, request line) under Render's privacy policy.</li>
+        </ul>
+
+        <h2>4. What we do not do</h2>
+        <ul>
+          <li>We do not sell, rent or share personal information.</li>
+          <li>We do not run advertising, profiles or newsletters.</li>
+          <li>We do not ask for your name, email address, card number or login.</li>
+        </ul>
+
+        <h2>5. Third-party services you may choose to visit</h2>
+        <p>Paid per-check checkout (where live) is handled by <a href="https://apify.com/joyleestudio" target="_blank" rel="noopener noreferrer">Apify Store</a>, which has its own terms and privacy policy. The hub also links to the Official MCP Registry, Glama, MCPize, GitHub, Render and AI-client vendors (Anthropic, OpenAI, Google, xAI, Cursor, Windsurf). Visiting those sites is governed by their policies, not this one.</p>
+
+        <h2>6. Children</h2>
+        <p>The hub and tools are general-purpose developer utilities and are not directed to children under 13.</p>
+
+        <h2>7. Your requests</h2>
+        <p>Because we hold no stored records about you, there is normally nothing to export or delete. If you believe we hold something about you, or you want a copy of this policy in another format, open an issue at <a href="https://github.com/imloveleejoy-code/joyleestudio-tools/issues" target="_blank" rel="noopener noreferrer">GitHub Issues</a> and we will respond.</p>
+
+        <h2>8. Changes</h2>
+        <p>If this policy changes, the "Effective" date above will change. Material changes will be noted on the hub or in this page's history on GitHub.</p>
+
+        <p class="sub-note">This page is provided for transparency and for app-directory submission requirements. It describes our actual practices and is not legal advice.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer sub-footer">
+    <div class="container sub-footer-inner">
+      <div>
+        <p style="margin:0 0 4px"><strong>MCPLIX</strong> — deterministic MCP tools for AI agents · <span>© 2026</span></p>
+        <p style="margin:0" class="sub-note">Roblox is a trademark of Roblox Corporation; MCPLIX is not affiliated with or endorsed by Roblox Corporation. Product names are trademarks of their respective owners.</p>
+      </div>
+      <nav class="sub-footer-nav" aria-label="Footer">
+        <a href="../">Hub</a>
+        <a href="../#audit">Free audit</a>
+        <a href="../#tools">Tools</a>
+        <a href="../#pricing">Pricing</a>
+        <a href="../connect/">30-sec connect</a>
+        <a href="../llms.txt">llms.txt</a>
+        <a href="../llms-full.txt">llms-full.txt</a>
+        <a href="../sitemap.xml">sitemap.xml</a>
+        <a href="../privacy/">Privacy</a>
+        <a href="../support/">Support</a>
+        <a href="../terms/">Terms</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>
