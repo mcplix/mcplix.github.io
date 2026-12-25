@@ -4,10 +4,10 @@
     "brand": "MCPLIX",
     "base_url": "https://mcplix.github.io/",
     "repo": "imloveleejoy-code/joyleestudio-tools",
-    "updated_at": "2026-12-24",
+    "updated_at": "2026-12-25",
     "verification": {
-      "verified_at": "2026-12-24",
-      "verified_at_hst": "2026-12-24 13:41 HST",
+      "verified_at": "2026-12-25",
+      "verified_at_hst": "2026-12-25 09:21 HST",
       "mcp_registry": {
         "total": 11,
         "active": 11,
@@ -22,12 +22,12 @@
       },
       "glama": {
         "total": 11,
-        "healthy": 10,
-        "pending": 1,
+        "healthy": 11,
+        "pending": 0,
         "ownership": "verified",
-        "ownership_verified": 10,
+        "ownership_verified": 11,
         "uptime": "100.0%",
-        "tdqs_scored": 10,
+        "tdqs_scored": 11,
         "tdqs_grade": "A"
       },
       "mcpize": {
@@ -1835,20 +1835,21 @@
         },
         "glama": {
           "id": "io.github.imloveleejoy-code/review-collector-guard",
-          "status": "pending",
-          "ownership": "pending",
-          "listing": "not_imported",
-          "uptime": null,
-          "tdqs": null,
+          "status": "healthy",
+          "ownership": "verified",
+          "uptime": "100.0%",
+          "tdqs": {
+            "grade": "A",
+            "score": 4.4,
+            "scale": 5.0
+          },
           "url": "https://glama.ai/mcp/connectors/io.github.imloveleejoy-code/review-collector-guard",
           "badge_url": "https://glama.ai/mcp/connectors/io.github.imloveleejoy-code/review-collector-guard/badges/score.svg"
         },
-        "pending": [
-          "glama"
-        ],
+        "pending": [],
         "note": {
-          "en": "Live MCP endpoint (public GitHub repo imloveleejoy-code/review-collector-guard-mcp). Official MCP Registry record active since 2026-12-24 23:14 UTC; Glama auto-import pending.",
-          "ko": "MCP 엔드포인트 라이브(공개 GitHub 저장소 imloveleejoy-code/review-collector-guard-mcp). 공식 MCP Registry 레코드는 2026-12-24 23:14 UTC부터 active, Glama 자동 수입 대기 중입니다."
+          "en": "Live MCP endpoint (public GitHub repo imloveleejoy-code/review-collector-guard-mcp). Official MCP Registry record active since 2026-12-24 23:14 UTC; Glama listing Healthy since 2026-12-25 (ownership verified, uptime 100.0%, TDQS A 4.4/5.0).",
+          "ko": "MCP 엔드포인트 라이브(공개 GitHub 저장소 imloveleejoy-code/review-collector-guard-mcp). 공식 MCP Registry 레코드는 2026-12-24 23:14 UTC부터 active이며, Glama 리스팅은 2026-12-25부터 Healthy입니다(소유권 인증 · 가동률 100.0% · TDQS A 4.4/5.0)."
         }
       },
       "docs_url": null,
