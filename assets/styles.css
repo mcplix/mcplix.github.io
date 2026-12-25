@@ -3653,3 +3653,11 @@ html[data-lang="ko"] .crew-title {
     grid-template-columns: 78px minmax(0, 1fr) 52px;
   }
 }
+/* MCPlix v5 icons — smooth 3D-style art (smooth filtering instead of pixel-art hint) */
+.crew-item img,
+.card-icon,
+.empty-icon,
+.drawer-icon {
+     image-rendering: auto;
+}
+
