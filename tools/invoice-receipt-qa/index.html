@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>How to check an invoice&#x27;s math and duplicate charges before paying — MCPLIX</title>
+  <meta name="description" content="Audit invoice math in exact decimal arithmetic, find duplicate charges, screen fraud red flags, normalize dates and money, calculate margin — free MCP tool, 3 calls a day.">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#141236">
+  <link rel="canonical" href="https://mcplix.github.io/tools/invoice-receipt-qa/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="MCPLIX Tool Hub">
+  <meta property="og:title" content="How to check an invoice&#x27;s math and duplicate charges before paying">
+  <meta property="og:description" content="Audit invoice math in exact decimal arithmetic, find duplicate charges, screen fraud red flags, normalize dates and money, calculate margin — free MCP tool, 3 calls a day.">
+  <meta property="og:url" content="https://mcplix.github.io/tools/invoice-receipt-qa/">
+  <meta property="og:image" content="https://mcplix.github.io/assets/brand/og-image-mcplix.png?v=20261223b">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="../../assets/brand/favicon.svg">
+  <link rel="icon" href="../../assets/brand/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="../../assets/brand/apple-touch-icon.png">
+  <link rel="preload" href="../../assets/fonts/Inter-Variable.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="../../assets/fonts/Silkscreen-Bold.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="../../assets/styles.css">
+  <link rel="stylesheet" href="../../assets/subpage.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Invoice & Receipt QA MCP",
+  "alternateName": "Invoice & Receipt QA",
+  "description": "Deterministic invoice & receipt QA for AI bookkeeping agents: Decimal-exact invoice math audit (every stated value checked within one minor unit), duplicate charge detection across 1–200 transactions, rule-based invoice-fraud screening in English and Korean, ambiguity-safe normalization of dates / money / phones / post",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Any (remote MCP server over Streamable HTTP)",
+  "softwareVersion": "1.1",
+  "url": "https://mcplix.github.io/tools/invoice-receipt-qa/",
+  "sameAs": [
+    "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.imloveleejoy-code%2Finvoice-receipt-qa/versions/1.0.0",
+    "https://glama.ai/mcp/connectors/io.github.imloveleejoy-code/invoice-receipt-qa"
+  ],
+  "provider": {
+    "@type": "Organization",
+    "name": "MCPLIX",
+    "url": "https://mcplix.github.io/"
+  },
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD",
+    "description": "3 free calls per day; after that 3 free calls / day → $0.02 per call · $0.08 per 5-call invoice bundle"
+  },
+  "featureList": [
+    "audit_invoice_math",
+    "detect_duplicate_charges",
+    "screen_invoice_fraud",
+    "normalize_financial_fields",
+    "calc_margin_breakeven"
+  ],
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "MCPLIX Tool Hub",
+    "url": "https://mcplix.github.io/"
+  }
+}
+  </script>
+</head>
+<body class="sub-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header sub-header" id="top">
+    <div class="container header-inner">
+      <a class="brand" href="../../" aria-label="MCPLIX Tool Hub — home">
+        <img class="brand-mark" src="../../assets/brand/mcplix-mark.svg" width="34" height="34" alt="">
+        <span class="brand-name">MCPLIX</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="../../#tools">Tools</a>
+        <a href="../../#audit">Free audit</a>
+        <a href="../../connect/">30-sec connect</a>
+        <a href="../../#distribution">Distribution</a>
+        <a href="../../#pricing">Pricing</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="sub-main">
+    <section class="sub-hero">
+      <div class="container">
+        <p class="sub-crumbs"><a href="../../">MCPLIX Tool Hub</a> <span aria-hidden="true">/</span> <a href="../../#tools">Tools</a> <span aria-hidden="true">/</span> Invoice &amp; Receipt QA MCP</p>
+        <p class="sub-eyebrow"><span class="pulse-dot" aria-hidden="true"></span> FREE · 3 CALLS A DAY · MCP SERVER · NO API KEY</p>
+        <h1 class="sub-title">How do I check an invoice&#x27;s math and duplicate charges before paying?</h1>
+        <ul class="sub-meta" role="list">
+          <li><b>Official MCP Registry</b> Active · v1.0.0</li>
+          <li><b>Glama</b> Healthy · TDQS A 4.6/5.0</li>
+          <li><b>Endpoint</b> invoice-receipt-qa-mcp.onrender.com/mcp</li>
+          <li><b>Auth</b> none</li>
+        </ul>
+        <ul class="tool-facts" role="list">
+          <li><b>5</b><span>tools in this server</span></li>
+          <li><b>3</b><span>free calls per day</span></li>
+          <li><b>4.6</b><span>Glama TDQS A / 5.0</span></li>
+          <li><b>v1.1</b><span>MCP schema · annotations</span></li>
+        </ul>
+        <div class="tool-cta-row">
+          <a class="btn btn-primary" href="../../#tool=invoice-receipt-qa">Open Invoice &amp; Receipt QA on the hub →</a>
+          <a class="btn btn-ghost" href="../../connect/?tool=invoice-receipt-qa">Connect in 30 seconds</a>
+          <a class="btn btn-ghost" href="../../#audit">Try the free browser audit</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="sub-section">
+      <div class="container">
+        <div class="tool-answer">
+          <p class="sub-p">Send the invoice lines, discount, tax rate, shipping and stated total to <code>audit_invoice_math</code> on the Invoice &amp; Receipt QA MCP server (<code>https://invoice-receipt-qa-mcp.onrender.com/mcp</code>). It recomputes every line and total in <strong>exact decimal arithmetic</strong> — never binary floating point — checks each stated figure within one minor unit of the currency, and returns <code>pass | needs_fix | unverified</code> with a one-line fix per mismatch.</p>
+          <p class="sub-p">For card or bank statements, <code>detect_duplicate_charges</code> clusters exact, same-reference, near-date and likely duplicate charges across 1–200 transactions and reports the amount you could save. <code>screen_invoice_fraud</code> flags urgency, bank-account changes, gift-card or crypto requests, lookalike and mismatched domains; <code>normalize_financial_fields</code> turns ambiguous dates and locale money into ISO 8601 and exact decimal strings (returning both date candidates instead of guessing); <code>calc_margin_breakeven</code> handles waste-adjusted cost, fees, margin, break-even and maximum discount.</p>
+          <p class="sub-p">All five tools are rule-based Python stdlib — no LLM, no network — with 51 rule IDs (IR-MATH · IR-DUP · IR-FRAUD · IR-NORM · IR-MB) and 32 ISO 4217 currencies. 3 free calls a day; extra calls are $0.02 single · $0.08 per 5-call bundle with live checkout on Apify Store.</p>
+        </div>
+        <div class="ko-summary" lang="ko">
+          <h3>한국어 요약</h3>
+          <p>인보이스 라인·할인·세금·배송비·총액을 정확한 십진 연산으로 다시 계산해 pass / needs_fix 판정과 수정안을 돌려줍니다. 같은 서버에서 중복 청구 탐지(1–200건), 사기 위험 신호 스크리닝, 날짜·금액·전화번호·우편번호 정규화, 마진·손익분기 계산까지 제공합니다. 순수 Python 표준 라이브러리로 LLM·네트워크 호출 없이 동작하며 하루 3회 무료입니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="sub-section" id="checks">
+      <div class="container">
+        <div class="sub-section-head">
+          <p class="eyebrow">WHAT IT CHECKS</p>
+          <h2 class="sub-h2">What can the invoice and receipt QA server check?</h2>
+          <p class="sub-p">Five tools, each returning a compact receipt with verdict, 0–100 score, rule IDs and exact decimal strings:</p>
+        </div>
+        <ul class="tool-fn-list">
+          <li class="tool-fn"><code class="tool-fn-name">audit_invoice_math</code><p class="tool-fn-desc">Decimal-exact invoice math audit: line totals, subtotal, discount, tax (after/before discount base), shipping, tip and total checked within one minor unit; verdict pass | needs_fix | unverified with a one-line fix per issue (IR-MATH-01..06).</p></li>
+          <li class="tool-fn"><code class="tool-fn-name">detect_duplicate_charges</code><p class="tool-fn-desc">Finds exact, same-reference, near-date and likely duplicate charges across 1–200 transactions, clusters the pairs and reports saveable savings (duplicate risk 0–100, IR-DUP-01..07).</p></li>
+          <li class="tool-fn"><code class="tool-fn-name">screen_invoice_fraud</code><p class="tool-fn-desc">Rule-based invoice fraud screening in English and Korean: urgency, bank-account changes, gift cards / crypto, lookalike and mismatched domains, risky links and attachment types. verdict low_risk | caution | high_risk, 0–100 score (IR-FRAUD-01..17).</p></li>
+          <li class="tool-fn"><code class="tool-fn-name">normalize_financial_fields</code><p class="tool-fn-desc">Ambiguity-safe normalization: dates → ISO 8601 (both candidates returned when ambiguous), locale money and numbers → exact decimal strings, phones → E.164, postal codes validated per country (IR-NORM-01..10).</p></li>
+          <li class="tool-fn"><code class="tool-fn-name">calc_margin_breakeven</code><p class="tool-fn-desc">Waste-adjusted cost, payment / platform / delivery fees, net profit and margin, breakeven price, target-margin and floor price, max discount (IR-MB-01..09).</p></li>
+        </ul>
+        <p class="sub-note">Server: <strong>Invoice &amp; Receipt QA MCP</strong> · endpoint <code class="inline-code">https://invoice-receipt-qa-mcp.onrender.com/mcp</code> · health <code class="inline-code">https://invoice-receipt-qa-mcp.onrender.com/health</code> · schema v1.1 with tool annotations and outputSchema · <a href="https://registry.modelcontextprotocol.io/v0.1/servers/io.github.imloveleejoy-code%2Finvoice-receipt-qa/versions/1.0.0" target="_blank" rel="noopener noreferrer">Official MCP Registry record</a> · <a href="https://glama.ai/mcp/connectors/io.github.imloveleejoy-code/invoice-receipt-qa" target="_blank" rel="noopener noreferrer">Glama connector</a></p>
+      </div>
+    </section>
+
+    <section class="sub-section" id="receipt">
+      <div class="container">
+        <div class="sub-section-head">
+          <p class="eyebrow">THE RECEIPT</p>
+          <h2 class="sub-h2">What does the JSON receipt for Invoice &amp; Receipt QA look like?</h2>
+          <p class="sub-p">Every MCPLIX tool returns the same shape: one JSON receipt in <code class="inline-code">content[0].text</code> (and <code class="inline-code">structuredContent</code>) with a verdict or status, a 0–100 score where applicable, issues with exact evidence, and an explicit list of what could not be verified.</p>
+        </div>
+        <div class="sub-grid sub-grid-2" style="align-items:start">
+          <div>
+            <h3 class="sub-h3">Request — <code class="inline-code">audit_invoice_math</code></h3>
+            <div class="codeblock" data-codeblock>
+              <div class="codeblock-head"><span class="codeblock-label">JSON-RPC 2.0 · tools/call</span><button type="button" class="copy-btn" data-copy-block>Copy</button></div>
+              <pre><code>{
+  &quot;jsonrpc&quot;: &quot;2.0&quot;,
+  &quot;id&quot;: 1,
+  &quot;method&quot;: &quot;tools/call&quot;,
+  &quot;params&quot;: {
+    &quot;name&quot;: &quot;audit_invoice_math&quot;,
+    &quot;arguments&quot;: {
+      &quot;currency&quot;: &quot;USD&quot;,
+      &quot;line_items&quot;: [
+        {
+          &quot;description&quot;: &quot;Design service (10 hrs)&quot;,
+          &quot;qty&quot;: 10,
+          &quot;unit_price&quot;: &quot;125.00&quot;,
+          &quot;line_total&quot;: &quot;1250.00&quot;
+        },
+        {
+          &quot;description&quot;: &quot;Rush fee&quot;,
+          &quot;qty&quot;: 1,
+          &quot;unit_price&quot;: &quot;150&quot;,
+          &quot;line_total&quot;: &quot;150.00&quot;
+        }
+      ],
+      &quot;subtotal&quot;: &quot;1400.00&quot;,
+      &quot;discount&quot;: {
+        &quot;type&quot;: &quot;percent&quot;,
+        &quot;value&quot;: &quot;10&quot;,
+        &quot;stated_amount&quot;: &quot;140.00&quot;
+      },
+      &quot;tax_rate&quot;: &quot;8.25&quot;,
+      &quot;tax_amount&quot;: &quot;103.95&quot;,
+      &quot;shipping&quot;: &quot;0&quot;,
+      &quot;tip&quot;: &quot;0&quot;,
+      &quot;total&quot;: &quot;1363.95&quot;
+    }
+  }
+}</code></pre>
+            </div>
+            <p class="sample-caption">Live receipt — trimmed — captured 2026-12-24 HST from invoice-receipt-qa-mcp.onrender.com (audit_invoice_math on a clean USD invoice).</p>
+          </div>
+          <div>
+            <h3 class="sub-h3">Response — trimmed receipt</h3>
+            <div class="codeblock receipt-sample" data-codeblock>
+              <div class="codeblock-head"><span class="codeblock-label">response · JSON receipt (trimmed)</span><button type="button" class="copy-btn" data-copy-block>Copy</button></div>
+              <pre><code>{
+  &quot;tool&quot;: &quot;audit_invoice_math&quot;,
+  &quot;status&quot;: &quot;ok&quot;,
+  &quot;verdict&quot;: &quot;pass&quot;,
+  &quot;score&quot;: 100,
+  &quot;result&quot;: {
+    &quot;currency&quot;: &quot;USD&quot;,
+    &quot;minor_units&quot;: 2,
+    &quot;line_count&quot;: 2,
+    &quot;lines&quot;: [
+      {
+        &quot;index&quot;: 1,
+        &quot;description&quot;: &quot;Design service (10 hrs)&quot;,
+        &quot;qty&quot;: &quot;10&quot;,
+        &quot;unit_price&quot;: &quot;125&quot;,
+        &quot;computed_line_total&quot;: &quot;1250.00&quot;,
+        &quot;stated_line_total&quot;: &quot;1250.00&quot;,
+        &quot;difference&quot;: &quot;0.00&quot;,
+        &quot;status&quot;: &quot;pass&quot;
+      },
+      {
+        &quot;index&quot;: 2,
+        &quot;description&quot;: &quot;Rush fee&quot;,
+        &quot;qty&quot;: &quot;1&quot;,
+        &quot;unit_price&quot;: &quot;150&quot;,
+        &quot;computed_line_total&quot;: &quot;150.00&quot;,
+        &quot;stated_line_total&quot;: &quot;150.00&quot;,
+        &quot;difference&quot;: &quot;0.00&quot;,
+        &quot;status&quot;: &quot;pass&quot;
+      }
+    ],
+    &quot;computed_subtotal&quot;: &quot;1400.00&quot;,
+    &quot;stated_subtotal&quot;: &quot;1400.00&quot;,
+    &quot;subtotal_status&quot;: &quot;pass&quot;,
+    &quot;discount&quot;: {
+      &quot;type&quot;: &quot;percent&quot;,
+      &quot;value&quot;: &quot;10&quot;,
+      &quot;computed_amount&quot;: &quot;140.00&quot;,
+      &quot;stated_amount&quot;: &quot;140.00&quot;,
+      &quot;status&quot;: &quot;pass&quot;
+    },
+    &quot;taxable_base&quot;: &quot;1260.00&quot;,
+    &quot;expected_tax&quot;: &quot;103.95&quot;,
+    &quot;stated_tax&quot;: &quot;103.95&quot;,
+    &quot;tax_status&quot;: &quot;pass&quot;,
+    &quot;computed_total&quot;: &quot;1363.95&quot;,
+    &quot;stated_total&quot;: &quot;1363.95&quot;,
+    &quot;total_status&quot;: &quot;pass&quot;,
+    &quot;summary&quot;: &quot;All 6 checks pass — the invoice math is correct to 0.01 USD.&quot;
+  },
+  &quot;issues&quot;: [],
+  &quot;rule_ids&quot;: [
+    &quot;IR-CUR-01&quot;,
+    &quot;IR-TOL-01&quot;,
+    &quot;IR-MATH-01&quot;,
+    &quot;IR-MATH-02&quot;,
+    &quot;IR-MATH-03&quot;,
+    &quot;IR-MATH-04&quot;,
+    &quot;IR-MATH-05&quot;,
+    &quot;IR-MATH-06&quot;
+  ],
+  &quot;fix_summary&quot;: null
+}</code></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sub-section" id="call">
+      <div class="container">
+        <div class="sub-section-head">
+          <p class="eyebrow">HOW TO CALL IT</p>
+          <h2 class="sub-h2">How do I call Invoice &amp; Receipt QA from my AI or from a terminal?</h2>
+          <p class="sub-p">Two ways, same server: add the MCP URL to your AI client, or send one JSON-RPC POST yourself. No signup, no API key, no session.</p>
+        </div>
+        <div class="sub-grid sub-grid-2" style="align-items:start">
+          <div class="sub-card">
+            <h3 class="sub-h3">1 · In your AI client (30 seconds)</h3>
+            <ol class="sub-steps">
+              <li>Add a custom connector / MCP server with this URL: <code class="inline-code">https://invoice-receipt-qa-mcp.onrender.com/mcp</code></li>
+              <li><strong>Claude</strong> (Free plan included, 1 custom connector): Settings → Connectors → Add custom connector.</li>
+              <li><strong>Gemini app</strong> (US · 18+ · personal Google account): Settings → Connected apps → Custom app.</li>
+              <li><strong>Grok</strong>: Settings → Connectors → New Connector → Custom. <strong>Cursor</strong>: Settings → MCP → Add new MCP server (type http).</li>
+              <li><strong>Gemini CLI</strong>: one command installs all 11 MCPLIX servers — <a href="https://github.com/imloveleejoy-code/mcplix-gemini-extension" target="_blank" rel="noopener noreferrer">mcplix-gemini-extension</a>.</li>
+            </ol>
+            <p class="sub-note"><a href="../../connect/?tool=invoice-receipt-qa">Full client-by-client steps →</a></p>
+          </div>
+          <div class="sub-card">
+            <h3 class="sub-h3">2 · From a terminal (curl)</h3>
+            <div class="codeblock" data-codeblock>
+              <div class="codeblock-head"><span class="codeblock-label">bash · tools/call</span><button type="button" class="copy-btn" data-copy-block>Copy</button></div>
+              <pre><code>curl -sS https://invoice-receipt-qa-mcp.onrender.com/mcp \
+  -H &#x27;Content-Type: application/json&#x27; \
+  -d &#x27;{&quot;jsonrpc&quot;: &quot;2.0&quot;, &quot;id&quot;: 1, &quot;method&quot;: &quot;tools/call&quot;, &quot;params&quot;: {&quot;name&quot;: &quot;audit_invoice_math&quot;, &quot;arguments&quot;: {&quot;currency&quot;: &quot;USD&quot;, &quot;line_items&quot;: [{&quot;description&quot;: &quot;Design service (10 hrs)&quot;, &quot;qty&quot;: 10, &quot;unit_price&quot;: &quot;125.00&quot;, &quot;line_total&quot;: &quot;1250.00&quot;}, {&quot;description&quot;: &quot;Rush fee&quot;, &quot;qty&quot;: 1, &quot;unit_price&quot;: &quot;150&quot;, &quot;line_total&quot;: &quot;150.00&quot;}], &quot;subtotal&quot;: &quot;1400.00&quot;, &quot;discount&quot;: {&quot;type&quot;: &quot;percent&quot;, &quot;value&quot;: &quot;10&quot;, &quot;stated_amount&quot;: &quot;140.00&quot;}, &quot;tax_rate&quot;: &quot;8.25&quot;, &quot;tax_amount&quot;: &quot;103.95&quot;, &quot;shipping&quot;: &quot;0&quot;, &quot;tip&quot;: &quot;0&quot;, &quot;total&quot;: &quot;1363.95&quot;}}}&#x27;</code></pre>
+            </div>
+            <p class="sub-note">This server does not send browser CORS headers yet, so a web page cannot call it directly — every MCP client (Claude, Gemini, Grok, Cursor, Gemini CLI) still works normally.</p>
+          </div>
+        </div>
+        <div class="codeblock" data-codeblock style="margin-top:16px">
+          <div class="codeblock-head"><span class="codeblock-label">standard mcpServers config</span><button type="button" class="copy-btn" data-copy-block>Copy</button></div>
+          <pre><code id="mcplix-config">{
+  "mcpServers": {
+    "mcplix-invoice-receipt-qa": {
+      "type": "streamable-http",
+      "url": "https://invoice-receipt-qa-mcp.onrender.com/mcp"
+    }
+  }
+}</code></pre>
+        </div>
+        <p class="sub-note">Generic config — not a per-client certification. First call after ~15 minutes idle can take up to ~50 seconds while the free Render instance wakes.</p>
+      </div>
+    </section>
+
+    <section class="sub-section" id="limits">
+      <div class="container">
+        <div class="sub-grid sub-grid-2" style="align-items:start">
+          <div class="sub-card">
+            <p class="eyebrow">HONEST LIMITS</p>
+            <h2 class="sub-h2">What can't Invoice &amp; Receipt QA verify?</h2>
+            <p class="sub-p">Rule-based red flags only — not a legal determination or proof of fraud; ambiguous dates are never guessed; no currency conversion or live exchange rates.</p>
+            <ul class="sub-list">
+            <li>Rule-based red flags only — not a legal determination or proof of fraud.</li>
+            <li>Ambiguous dates are never guessed: both candidates are returned until date_order is set explicitly.</li>
+            <li>Decimal-exact arithmetic only — no currency conversion and no live exchange rates.</li>
+            <li>First call after ~15 min idle can take up to ~50 s. MCPize listing works by direct link while marketplace review is pending.</li>
+            </ul>
+          </div>
+          <div class="sub-card">
+            <p class="eyebrow">PRICING</p>
+            <h2 class="sub-h2">How much does Invoice &amp; Receipt QA cost?</h2>
+            <p class="sub-p"><strong>3 free calls a day</strong> on the direct endpoint — no signup, no card. After the free quota: 3 free calls / day → $0.02 per call · $0.08 per 5-call invoice bundle.</p>
+            <ul class="sub-list">
+              <li>Paid checkout is live on <a href="https://apify.com/joyleestudio/invoice-receipt-qa" target="_blank" rel="noopener noreferrer">Apify Store</a> — $0.02 per check · $0.08 per 5-check batch, billed by Apify.</li>
+              <li>Every call is deterministic and returns a compact JSON receipt — no LLM tokens are spent by the server.</li>
+              <li>Verified before publishing: 158/158 server tests passed · 51 rule ids (IR-MATH · DUP · FRAUD · NORM · MB) · 32 ISO 4217 currencies (4 zero-decimal).</li>
+            </ul>
+            <p class="sub-note"><a href="../../#pricing">See all MCPLIX pricing →</a></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sub-section" id="more">
+      <div class="container">
+        <div class="sub-section-head">
+          <p class="eyebrow">MORE FREE MCPLIX TOOLS</p>
+          <h2 class="sub-h2">Other questions MCPLIX answers with one call.</h2>
+        </div>
+        <div class="tool-siblings">
+          <a class="tool-sibling" href="../completion-receipt-qa/"><b>Completion Receipt QA</b><span>How to QA a game thumbnail or app screenshot before release</span></a>
+          <a class="tool-sibling" href="../roblox-glb-spec-qa/"><b>Roblox GLB Spec QA</b><span>How to check a Roblox .glb against UGC and prop specs before upload</span></a>
+          <a class="tool-sibling" href="../web-seo-a11y/"><b>Web SEO, OG &amp; WCAG Audit</b><span>How to check a page&#x27;s SEO, Open Graph and WCAG contrast for free</span></a>
+          <a class="tool-sibling" href="../youtube-hook-analyzer/"><b>YouTube &amp; Shorts Hook Analyzer</b><span>How to get a YouTube transcript and analyze the first 3-second hook</span></a>
+          <a class="tool-sibling" href="../global-size-converter/"><b>Global Size Converter</b><span>How to convert clothing and shoe sizes between US, UK, EU, JP and KR</span></a>
+          <a class="tool-sibling" href="../tastefullyjoy-kitchen/"><b>TastefullyJOY Kitchen MCP</b><span>How to scale a recipe and convert cups, oven temperatures and allergens</span></a>
+        </div>
+        <p class="sub-note"><a href="../../#tools">Browse all 11 tools on the MCPLIX hub →</a> · <a href="../../llms-full.txt">llms-full.txt</a> · <a href="../../.well-known/mcp/server-card.json">MCP Server Card</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer sub-footer">
+    <div class="container sub-footer-inner">
+      <div>
+        <p style="margin:0 0 4px"><strong>MCPLIX</strong> — deterministic MCP tools for AI agents · <span>© 2026</span></p>
+        <p style="margin:0" class="sub-note">Roblox is a trademark of Roblox Corporation; MCPLIX is not affiliated with or endorsed by Roblox Corporation. Product names are trademarks of their respective owners.</p>
+      </div>
+      <nav class="sub-footer-nav" aria-label="Footer">
+        <a href="../../">Hub</a>
+        <a href="../../#audit">Free audit</a>
+        <a href="../../#tools">Tools</a>
+        <a href="../../#pricing">Pricing</a>
+        <a href="../../connect/">30-sec connect</a>
+        <a href="../../llms.txt">llms.txt</a>
+        <a href="../../llms-full.txt">llms-full.txt</a>
+        <a href="../../sitemap.xml">sitemap.xml</a>
+        <a href="../../privacy/">Privacy</a>
+        <a href="../../support/">Support</a>
+        <a href="../../terms/">Terms</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="../../assets/landing.js" defer></script>
+</body>
+</html>
