@@ -1,0 +1,215 @@
+{
+  "schemaVersion": "2026-10-24",
+  "name": "mcplix-tool-hub",
+  "title": "MCPLIX Tool Hub",
+  "description": "Index card for the MCPLIX fleet: 11 stateless Streamable HTTP MCP servers (40 tools) for deterministic QA, SEO, creator, commerce, kitchen, woodworking and review-compliance receipts. No auth, 3 free calls a day on every tool.",
+  "version": "1.0.0",
+  "homepage": "https://mcplix.github.io/",
+  "documentation": "https://mcplix.github.io/llms-full.txt",
+  "icon": "https://mcplix.github.io/assets/brand/mcplix-mark-512.png",
+  "vendor": {
+    "name": "MCPLIX",
+    "url": "https://mcplix.github.io/"
+  },
+  "transport": {
+    "type": "streamable-http",
+    "protocolVersion": "2025-03-26"
+  },
+  "authentication": {
+    "required": false,
+    "schemes": []
+  },
+  "limits": {
+    "freeCallsPerDayPerTool": 3,
+    "rateLimit": "60 tools/call per client IP per 60 s on direct endpoints",
+    "coldStartSeconds": 50,
+    "unauthenticated": true
+  },
+  "isIndex": true,
+  "note": "This site is a static hub (GitHub Pages) and is not itself an MCP endpoint. Each entry in `servers` is a separate live MCP endpoint with its own /.well-known/mcp/server-card.json.",
+  "servers": [
+    {
+      "id": "completion-receipt-qa",
+      "name": "Completion Receipt QA",
+      "endpoint": "https://completion-receipt-mcp.onrender.com/mcp",
+      "health": "https://completion-receipt-mcp.onrender.com/health",
+      "landingPage": "https://mcplix.github.io/tools/completion-receipt-qa/",
+      "registryId": "io.github.imloveleejoy-code/completion-receipt-qa",
+      "glama": "https://glama.ai/mcp/connectors/io.github.imloveleejoy-code/completion-receipt-qa",
+      "tools": [
+        "audit_single_asset",
+        "audit_asset_bundle"
+      ],
+      "freeCallsPerDay": 3,
+      "serverCard": "https://completion-receipt-mcp.onrender.com/.well-known/mcp/server-card.json"
+    },
+    {
+      "id": "roblox-glb-spec-qa",
+      "name": "Roblox GLB Spec QA",
+      "endpoint": "https://roblox-glb-qa-mcp.onrender.com/mcp",
+      "health": "https://roblox-glb-qa-mcp.onrender.com/health",
+      "landingPage": "https://mcplix.github.io/tools/roblox-glb-spec-qa/",
+      "registryId": "io.github.imloveleejoy-code/roblox-glb-spec-qa",
+      "glama": "https://glama.ai/mcp/connectors/io.github.imloveleejoy-code/roblox-glb-spec-qa",
+      "tools": [
+        "validate_roblox_glb",
+        "validate_roblox_glb_batch"
+      ],
+      "freeCallsPerDay": 3,
+      "serverCard": "https://roblox-glb-qa-mcp.onrender.com/.well-known/mcp/server-card.json"
+    },
+    {
+      "id": "web-seo-a11y",
+      "name": "Web SEO, OG & WCAG Audit",
+      "endpoint": "https://web-seo-a11y-mcp.onrender.com/mcp",
+      "health": "https://web-seo-a11y-mcp.onrender.com/health",
+      "landingPage": "https://mcplix.github.io/tools/web-seo-a11y/",
+      "registryId": "io.github.imloveleejoy-code/web-seo-a11y",
+      "glama": "https://glama.ai/mcp/connectors/io.github.imloveleejoy-code/web-seo-a11y",
+      "tools": [
+        "audit_web_page",
+        "check_color_contrast"
+      ],
+      "freeCallsPerDay": 3,
+      "serverCard": "https://web-seo-a11y-mcp.onrender.com/.well-known/mcp/server-card.json"
+    },
+    {
+      "id": "youtube-hook-analyzer",
+      "name": "YouTube & Shorts Hook Analyzer",
+      "endpoint": "https://youtube-transcript-hook-mcp.onrender.com/mcp",
+      "health": "https://youtube-transcript-hook-mcp.onrender.com/health",
+      "landingPage": "https://mcplix.github.io/tools/youtube-hook-analyzer/",
+      "registryId": "io.github.imloveleejoy-code/youtube-transcript-hook",
+      "glama": "https://glama.ai/mcp/connectors/io.github.imloveleejoy-code/youtube-transcript-hook",
+      "tools": [
+        "extract_transcript_hook",
+        "extract_transcript_batch"
+      ],
+      "freeCallsPerDay": 3,
+      "serverCard": "https://youtube-transcript-hook-mcp.onrender.com/.well-known/mcp/server-card.json"
+    },
+    {
+      "id": "global-size-converter",
+      "name": "Global Size Converter",
+      "endpoint": "https://global-size-converter-mcp.onrender.com/mcp",
+      "health": "https://global-size-converter-mcp.onrender.com/health",
+      "landingPage": "https://mcplix.github.io/tools/global-size-converter/",
+      "registryId": "io.github.imloveleejoy-code/global-size-converter",
+      "glama": "https://glama.ai/mcp/connectors/io.github.imloveleejoy-code/global-size-converter",
+      "tools": [
+        "convert_single_size",
+        "convert_size_chart_bundle",
+        "list_supported_categories"
+      ],
+      "freeCallsPerDay": 3,
+      "serverCard": "https://global-size-converter-mcp.onrender.com/.well-known/mcp/server-card.json"
+    },
+    {
+      "id": "tastefullyjoy-kitchen",
+      "name": "TastefullyJOY Kitchen MCP",
+      "endpoint": "https://tastefullyjoy-kitchen-mcp.onrender.com/mcp",
+      "health": "https://tastefullyjoy-kitchen-mcp.onrender.com/health",
+      "landingPage": "https://mcplix.github.io/tools/tastefullyjoy-kitchen/",
+      "registryId": "io.github.imloveleejoy-code/tastefullyjoy-kitchen",
+      "glama": "https://glama.ai/mcp/connectors/io.github.imloveleejoy-code/tastefullyjoy-kitchen",
+      "tools": [
+        "scale_recipe",
+        "convert_cooking_unit",
+        "convert_appliance",
+        "decode_allergens",
+        "calc_kimchi_salt"
+      ],
+      "freeCallsPerDay": 3,
+      "serverCard": "https://tastefullyjoy-kitchen-mcp.onrender.com/.well-known/mcp/server-card.json"
+    },
+    {
+      "id": "invoice-receipt-qa",
+      "name": "Invoice & Receipt QA MCP",
+      "endpoint": "https://invoice-receipt-qa-mcp.onrender.com/mcp",
+      "health": "https://invoice-receipt-qa-mcp.onrender.com/health",
+      "landingPage": "https://mcplix.github.io/tools/invoice-receipt-qa/",
+      "registryId": "io.github.imloveleejoy-code/invoice-receipt-qa",
+      "glama": "https://glama.ai/mcp/connectors/io.github.imloveleejoy-code/invoice-receipt-qa",
+      "tools": [
+        "audit_invoice_math",
+        "detect_duplicate_charges",
+        "screen_invoice_fraud",
+        "normalize_financial_fields",
+        "calc_margin_breakeven"
+      ],
+      "freeCallsPerDay": 3,
+      "serverCard": "https://invoice-receipt-qa-mcp.onrender.com/.well-known/mcp/server-card.json"
+    },
+    {
+      "id": "cs-review-qa",
+      "name": "CS & Review Safety QA MCP",
+      "endpoint": "https://cs-review-qa-mcp.onrender.com/mcp",
+      "health": "https://cs-review-qa-mcp.onrender.com/health",
+      "landingPage": "https://mcplix.github.io/tools/cs-review-qa/",
+      "registryId": "io.github.imloveleejoy-code/cs-review-qa",
+      "glama": "https://glama.ai/mcp/connectors/io.github.imloveleejoy-code/cs-review-qa",
+      "tools": [
+        "audit_cs_reply",
+        "detect_spam_review",
+        "check_refund_eligibility",
+        "redact_pii",
+        "check_tone_brand"
+      ],
+      "freeCallsPerDay": 3,
+      "serverCard": "https://cs-review-qa-mcp.onrender.com/.well-known/mcp/server-card.json"
+    },
+    {
+      "id": "roblox-ugc-policy",
+      "name": "Roblox UGC Policy QA MCP",
+      "endpoint": "https://roblox-ugc-policy-mcp.onrender.com/mcp",
+      "health": "https://roblox-ugc-policy-mcp.onrender.com/health",
+      "landingPage": "https://mcplix.github.io/tools/roblox-ugc-policy/",
+      "registryId": "io.github.imloveleejoy-code/roblox-ugc-policy",
+      "glama": "https://glama.ai/mcp/connectors/io.github.imloveleejoy-code/roblox-ugc-policy",
+      "tools": [
+        "audit_ugc_metadata",
+        "validate_attachment_category",
+        "check_texture_policy",
+        "triage_ugc_rejection",
+        "calc_ugc_robux_net"
+      ],
+      "freeCallsPerDay": 3,
+      "serverCard": "https://roblox-ugc-policy-mcp.onrender.com/.well-known/mcp/server-card.json"
+    },
+    {
+      "id": "grain-woodworking",
+      "name": "Grain by Joy Woodworking MCP",
+      "endpoint": "https://grain-woodworking-mcp.onrender.com/mcp",
+      "health": "https://grain-woodworking-mcp.onrender.com/health",
+      "landingPage": "https://mcplix.github.io/tools/grain-woodworking/",
+      "registryId": "io.github.imloveleejoy-code/grain-woodworking",
+      "glama": "https://glama.ai/mcp/connectors/io.github.imloveleejoy-code/grain-woodworking",
+      "tools": [
+        "convert_wood_length",
+        "calc_board_feet",
+        "lookup_lumber_size",
+        "lookup_wood_term",
+        "convert_hardware_grit"
+      ],
+      "freeCallsPerDay": 3,
+      "serverCard": "https://grain-woodworking-mcp.onrender.com/.well-known/mcp/server-card.json"
+    },
+    {
+      "id": "review-collector-guard",
+      "name": "Review Collector Guard MCP",
+      "endpoint": "https://review-collector-guard-mcp.onrender.com/mcp",
+      "health": "https://review-collector-guard-mcp.onrender.com/health",
+      "landingPage": "https://mcplix.github.io/tools/review-collector-guard/",
+      "registryId": "io.github.imloveleejoy-code/review-collector-guard",
+      "glama": "https://glama.ai/mcp/connectors/io.github.imloveleejoy-code/review-collector-guard",
+      "tools": [
+        "check_incentive_compliance",
+        "plan_review_sequence",
+        "get_legal_templates",
+        "score_send_timing"
+      ],
+      "freeCallsPerDay": 3,
+      "serverCard": "https://review-collector-guard-mcp.onrender.com/.well-known/mcp/server-card.json"
+    }
+  ]
+}
