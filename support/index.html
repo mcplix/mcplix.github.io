@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Support — MCPLIX</title>
+  <meta name="description" content="Get help with MCPLIX MCP servers: GitHub Issues, service status, common fixes, billing support and security reporting.">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#141236">
+  <link rel="canonical" href="https://mcplix.github.io/support/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="MCPLIX Tool Hub">
+  <meta property="og:title" content="Support">
+  <meta property="og:description" content="Get help with MCPLIX MCP servers: GitHub Issues, service status, common fixes, billing support and security reporting.">
+  <meta property="og:url" content="https://mcplix.github.io/support/">
+  <link rel="icon" type="image/svg+xml" href="../assets/brand/favicon.svg">
+  <link rel="icon" href="../assets/brand/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="../assets/brand/apple-touch-icon.png">
+  <link rel="preload" href="../assets/fonts/Inter-Variable.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="../assets/styles.css">
+  <link rel="stylesheet" href="../assets/subpage.css">
+</head>
+<body class="sub-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header sub-header" id="top">
+    <div class="container header-inner">
+      <a class="brand" href="../" aria-label="MCPLIX Tool Hub — home">
+        <img class="brand-mark" src="../assets/brand/mcplix-mark.svg" width="34" height="34" alt="">
+        <span class="brand-name">MCPLIX</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="../#tools">Tools</a>
+        <a href="../#audit">Free audit</a>
+        <a href="../connect/">30-sec connect</a>
+        <a href="../#distribution">Distribution</a>
+        <a href="../#pricing">Pricing</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="sub-main legal-body">
+    <section class="sub-hero">
+      <div class="container">
+        <p class="sub-crumbs"><a href="../">MCPLIX Tool Hub</a> <span aria-hidden="true">/</span> Support</p>
+        <p class="sub-eyebrow">HELP · SUPPORT</p>
+        <h1 class="sub-title">Support</h1>
+        <p class="legal-updated">Effective 2026-12-24 · Last updated 2026-12-24</p>
+      </div>
+    </section>
+    <section class="sub-section">
+      <div class="container legal-body">
+        <div class="sub-card sub-card-accent">
+          <p class="sub-p"><strong>Fastest way to get help:</strong> open an issue at <a href="https://github.com/imloveleejoy-code/joyleestudio-tools/issues/new" target="_blank" rel="noopener noreferrer">github.com/imloveleejoy-code/joyleestudio-tools/issues/new</a>. Include the tool name (for example <code>web-seo-a11y</code>), the URL or input you sent, the <code>error_code</code> from the receipt, and the time in UTC. That one message is usually enough for us to reproduce it.</p>
+          <p class="sub-p">This is a small independent project. Support is best-effort through GitHub Issues and has no guaranteed response time (no SLA). Do not send passwords, API keys, card numbers or private customer data in an issue.</p>
+        </div>
+
+        <h2>Check service status first</h2>
+        <ul>
+          <li><strong>All 10 direct endpoints live</strong> — this is verified from live records and shown on the <a href="https://mcplix.github.io/">MCPLIX Tool Hub</a>.</li>
+          <li>Official MCP Registry: 10/10 active · Glama: 10/10 healthy · MCPize: 5 live (3 listed, 2 in review).</li>
+          <li>Each server has a health check: <code>&lt;endpoint host&gt;/health</code>, for example <a href="https://web-seo-a11y-mcp.onrender.com/health" target="_blank" rel="noopener noreferrer">web-seo-a11y-mcp.onrender.com/health</a>.</li>
+        </ul>
+
+        <h2>Common questions and quick fixes</h2>
+        <ul>
+          <li><strong>The first call is slow (up to ~50 seconds).</strong> The free Render instance goes to sleep after ~15 minutes idle. Wait for the first response; later calls answer in 0.1–1.5 s.</li>
+          <li><strong>I get "rate_limited".</strong> Direct endpoints allow 60 tool calls per minute per IP. Wait about a minute, or check whether your script is in a loop.</li>
+          <li><strong>An audit says "blocked_private_ip".</strong> Only public http(s) URLs on ports 80/443 are accepted; localhost, private IPs and other ports are refused on purpose as an SSRF guard.</li>
+          <li><strong>The browser audit card will not run on my site.</strong> The card calls the Web SEO &amp; WCAG server (which sends CORS headers). It audits any public page; a page you host privately or behind a login cannot be fetched.</li>
+          <li><strong>YouTube returns error_code: rate_limited.</strong> YouTube throttles shared cloud IP addresses. The server reports the error instead of guessing. Try again later.</li>
+          <li><strong>My AI client doesn't show the tools.</strong> Check the client-by-client steps at <a href="https://mcplix.github.io/connect/">the 30-second connect page</a>. Some clients are plan- or region-dependent (for example ChatGPT custom MCP servers and the Gemini app's Custom app).</li>
+          <li><strong>An output is marked "unverified" / "studio_unverified".</strong> That is intentional: the receipt lists what the check cannot prove (for example JS-rendered DOM, computed CSS contrast, avatar clipping in Roblox Studio).</li>
+        </ul>
+
+        <h2>Pricing and billing support</h2>
+        <p>The first 3 calls a day on every tool are free and need no signup. Paid per-check checkout, where live, is handled by Apify Store and billed by Apify — billing questions go through Apify's support for the actor run. Completion Receipt QA is priced per image ($0.90 per image · $4.50 per 5-image bundle, listed on MCPize).</p>
+
+        <h2>Reporting a security or privacy issue</h2>
+        <p>Please report it privately or without customer data at <a href="https://github.com/imloveleejoy-code/joyleestudio-tools/issues" target="_blank" rel="noopener noreferrer">GitHub Issues</a> and mention "security" in the title. See also the <a href="https://mcplix.github.io/privacy/">Privacy Policy</a> and <a href="https://mcplix.github.io/terms/">Terms of Use</a>.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer sub-footer">
+    <div class="container sub-footer-inner">
+      <div>
+        <p style="margin:0 0 4px"><strong>MCPLIX</strong> — deterministic MCP tools for AI agents · <span>© 2026</span></p>
+        <p style="margin:0" class="sub-note">Roblox is a trademark of Roblox Corporation; MCPLIX is not affiliated with or endorsed by Roblox Corporation. Product names are trademarks of their respective owners.</p>
+      </div>
+      <nav class="sub-footer-nav" aria-label="Footer">
+        <a href="../">Hub</a>
+        <a href="../#audit">Free audit</a>
+        <a href="../#tools">Tools</a>
+        <a href="../#pricing">Pricing</a>
+        <a href="../connect/">30-sec connect</a>
+        <a href="../llms.txt">llms.txt</a>
+        <a href="../llms-full.txt">llms-full.txt</a>
+        <a href="../sitemap.xml">sitemap.xml</a>
+        <a href="../privacy/">Privacy</a>
+        <a href="../support/">Support</a>
+        <a href="../terms/">Terms</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>
