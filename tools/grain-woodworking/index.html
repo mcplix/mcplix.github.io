@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>How to convert wood lengths, board feet, lumber sizes, screws and sandpaper grit — MCPLIX</title>
+  <meta name="description" content="Woodworking calculator MCP: mm ↔ fractional inch, board feet with Korean 재(사이), 17 lumber sizes + 18 Korean field terms, 60-term glossary, screw pilot holes, P40–P2000 grit.">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#141236">
+  <link rel="canonical" href="https://mcplix.github.io/tools/grain-woodworking/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="MCPLIX Tool Hub">
+  <meta property="og:title" content="How to convert wood lengths, board feet, lumber sizes, screws and sandpaper grit">
+  <meta property="og:description" content="Woodworking calculator MCP: mm ↔ fractional inch, board feet with Korean 재(사이), 17 lumber sizes + 18 Korean field terms, 60-term glossary, screw pilot holes, P40–P2000 grit.">
+  <meta property="og:url" content="https://mcplix.github.io/tools/grain-woodworking/">
+  <meta property="og:image" content="https://mcplix.github.io/assets/brand/og-image-mcplix.png?v=20261223b">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="../../assets/brand/favicon.svg">
+  <link rel="icon" href="../../assets/brand/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="../../assets/brand/apple-touch-icon.png">
+  <link rel="preload" href="../../assets/fonts/Inter-Variable.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="../../assets/fonts/Silkscreen-Bold.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="../../assets/styles.css">
+  <link rel="stylesheet" href="../../assets/subpage.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Grain by Joy Woodworking MCP",
+  "alternateName": "Grain by Joy Woodworking",
+  "description": "Deterministic woodworking calculator for AI agents wrapping the Grain by Joy v2 engine (engine.py 2.0.0): mm ↔ cm ↔ m ↔ inch ↔ fractional inch (1/16 · 1/32 · 1/64) ↔ ft+in with rounding error in mm; board feet BF = t × w × L ÷ 12 × qty × (1 + waste%) with m³, Korean 재(사이), waste 0/10/15/20 % and USD cost; lumber lookup",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any (remote MCP server over Streamable HTTP)",
+  "softwareVersion": "1.1",
+  "url": "https://mcplix.github.io/tools/grain-woodworking/",
+  "sameAs": [
+    "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.imloveleejoy-code%2Fgrain-woodworking/versions/1.0.0",
+    "https://glama.ai/mcp/connectors/io.github.imloveleejoy-code/grain-woodworking"
+  ],
+  "provider": {
+    "@type": "Organization",
+    "name": "MCPLIX",
+    "url": "https://mcplix.github.io/"
+  },
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD",
+    "description": "3 free calls per day; after that 3 free calls / day → $0.02 per call · $0.08 per 5-call woodworking bundle"
+  },
+  "featureList": [
+    "convert_wood_length",
+    "calc_board_feet",
+    "lookup_lumber_size",
+    "lookup_wood_term",
+    "convert_hardware_grit"
+  ],
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "MCPLIX Tool Hub",
+    "url": "https://mcplix.github.io/"
+  }
+}
+  </script>
+</head>
+<body class="sub-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header sub-header" id="top">
+    <div class="container header-inner">
+      <a class="brand" href="../../" aria-label="MCPLIX Tool Hub — home">
+        <img class="brand-mark" src="../../assets/brand/mcplix-mark.svg" width="34" height="34" alt="">
+        <span class="brand-name">MCPLIX</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="../../#tools">Tools</a>
+        <a href="../../#audit">Free audit</a>
+        <a href="../../connect/">30-sec connect</a>
+        <a href="../../#distribution">Distribution</a>
+        <a href="../../#pricing">Pricing</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="sub-main">
+    <section class="sub-hero">
+      <div class="container">
+        <p class="sub-crumbs"><a href="../../">MCPLIX Tool Hub</a> <span aria-hidden="true">/</span> <a href="../../#tools">Tools</a> <span aria-hidden="true">/</span> Grain by Joy Woodworking MCP</p>
+        <p class="sub-eyebrow"><span class="pulse-dot" aria-hidden="true"></span> FREE · 3 CALLS A DAY · MCP SERVER · NO API KEY</p>
+        <h1 class="sub-title">How do I convert wood lengths, board feet, screw sizes and sandpaper grit?</h1>
+        <ul class="sub-meta" role="list">
+          <li><b>Official MCP Registry</b> Active · v1.0.0</li>
+          <li><b>Glama</b> Healthy · TDQS A 4.6/5.0</li>
+          <li><b>Endpoint</b> grain-woodworking-mcp.onrender.com/mcp</li>
+          <li><b>Auth</b> none</li>
+        </ul>
+        <ul class="tool-facts" role="list">
+          <li><b>5</b><span>tools in this server</span></li>
+          <li><b>3</b><span>free calls per day</span></li>
+          <li><b>4.6</b><span>Glama TDQS A / 5.0</span></li>
+          <li><b>v1.1</b><span>MCP schema · annotations</span></li>
+        </ul>
+        <div class="tool-cta-row">
+          <a class="btn btn-primary" href="../../#tool=grain-woodworking">Open Grain by Joy Woodworking on the hub →</a>
+          <a class="btn btn-ghost" href="../../connect/?tool=grain-woodworking">Connect in 30 seconds</a>
+          <a class="btn btn-ghost" href="../../#audit">Try the free browser audit</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="sub-section">
+      <div class="container">
+        <div class="tool-answer">
+          <p class="sub-p">Call <code>calc_board_feet</code> on the Grain by Joy Woodworking MCP server (<code>https://grain-woodworking-mcp.onrender.com/mcp</code>) — for example a 2×4 × 8 ft × 10 pcs with 10% waste = <strong>38.5 BF</strong> (0.0908 m³ · 27.2154 재) and $192.50 at $5/BF — and get the formula, rule IDs and units in one receipt. Nominal sizes resolve to actual dressed dimensions (2×4 → 1-1/2 × 3-1/2 in.) per NIST PS 20 / SFPA tables.</p>
+          <p class="sub-p">The rest of the shop: <code>convert_wood_length</code> converts mm ↔ cm ↔ m ↔ decimal inch ↔ fractional inch (1/16 · 1/32 · 1/64) ↔ ft+in and parses inputs like <code>2 3/8</code> or <code>8' 4 1/2"</code>; <code>lookup_lumber_size</code> covers 17 dimensional sizes, 5 plywood thicknesses, 8 panel grades, 2 sheet sizes and 18 Korean field terms (다루끼, 투바이, 오비끼 …) with live Home Depot / Lowe's search URLs; <code>lookup_wood_term</code> is a 60-term glossary across US / UK / Korean standard / Korean field / Japanese / German columns; <code>convert_hardware_grit</code> maps M3–M12 ↔ US UNC with tap drills, wood-screw pilot holes and FEPA-P ↔ CAMI ↔ JIS ↔ micron grit for P40–P2000.</p>
+          <p class="sub-p">Pure Python stdlib, engine 2.0.0, no LLM, no network; 164/164 tests including 19/19 engine. Reference only — measure your actual stock; store links are live search URLs, not stored prices. 3 free calls a day.</p>
+        </div>
+        <div class="ko-summary" lang="ko">
+          <h3>한국어 요약</h3>
+          <p>목공 계산기 MCP입니다. 보드피트(예: 2×4 × 8ft × 10개 + 로스 10% = 38.5 BF · 0.0908 m³ · 27.2154 재), mm ↔ 분수 인치 변환, 17개 규격 목재와 18개 한국 현장 용어(다루끼·투바이·오비끼), 60개 6개 언어 목공 용어집, M3–M12 ↔ US UNC 나사·파일럿 구멍, P40–P2000 사포 입도 변환을 제공합니다. Home Depot·Lowe's 링크는 실시간 검색 URL이며 가격을 저장하지 않습니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="sub-section" id="checks">
+      <div class="container">
+        <div class="sub-section-head">
+          <p class="eyebrow">WHAT IT CHECKS</p>
+          <h2 class="sub-h2">What can the woodworking MCP server calculate?</h2>
+          <p class="sub-p">Five calculators over the Grain by Joy v2 engine; every number carries a WG-* rule ID:</p>
+        </div>
+        <ul class="tool-fn-list">
+          <li class="tool-fn"><code class="tool-fn-name">convert_wood_length</code><p class="tool-fn-desc">mm ↔ cm ↔ m ↔ decimal inch ↔ fractional inch (1/16 · 1/32 · 1/64) ↔ ft+in — parses 2 3/8, 8&#x27; 4 1/2&quot;, 600mm — with rounding error in mm and all three denominators.</p></li>
+          <li class="tool-fn"><code class="tool-fn-name">calc_board_feet</code><p class="tool-fn-desc">Board feet BF = t × w × L ÷ 12 × qty × (1 + waste%) with m³, Korean 재(사이), waste 0/10/15/20 %, optional $/BF cost and 평 ↔ m² ↔ ft² area mode.</p></li>
+          <li class="tool-fn"><code class="tool-fn-name">lookup_lumber_size</code><p class="tool-fn-desc">Lumber lookup: 17 dimensional sizes (2×4 actual 1-1/2 × 3-1/2 in.), 5 plywood thicknesses, 8 grades, 2 sheet sizes and 18 Korean field terms → nearest US product + live Home Depot / Lowe&#x27;s search URLs.</p></li>
+          <li class="tool-fn"><code class="tool-fn-name">lookup_wood_term</code><p class="tool-fn-desc">60-term woodworking glossary with US / UK / Korean standard / Korean field slang / Japanese / German columns in 5 categories; query any column (chisel, 대패, Hobel, のみ).</p></li>
+          <li class="tool-fn"><code class="tool-fn-name">convert_hardware_grit</code><p class="tool-fn-desc">M3–M12 ↔ US UNC fasteners with tap drills and wood-screw pilot holes (#4–#14), plus P40–P2000 sandpaper grit ↔ CAMI / JIS / micron with nearest-row and ambiguity flags.</p></li>
+        </ul>
+        <p class="sub-note">Server: <strong>Grain by Joy Woodworking MCP</strong> · endpoint <code class="inline-code">https://grain-woodworking-mcp.onrender.com/mcp</code> · health <code class="inline-code">https://grain-woodworking-mcp.onrender.com/health</code> · schema v1.1 with tool annotations and outputSchema · <a href="https://registry.modelcontextprotocol.io/v0.1/servers/io.github.imloveleejoy-code%2Fgrain-woodworking/versions/1.0.0" target="_blank" rel="noopener noreferrer">Official MCP Registry record</a> · <a href="https://glama.ai/mcp/connectors/io.github.imloveleejoy-code/grain-woodworking" target="_blank" rel="noopener noreferrer">Glama connector</a></p>
+      </div>
+    </section>
+
+    <section class="sub-section" id="receipt">
+      <div class="container">
+        <div class="sub-section-head">
+          <p class="eyebrow">THE RECEIPT</p>
+          <h2 class="sub-h2">What does the JSON receipt for Grain by Joy Woodworking look like?</h2>
+          <p class="sub-p">Every MCPLIX tool returns the same shape: one JSON receipt in <code class="inline-code">content[0].text</code> (and <code class="inline-code">structuredContent</code>) with a verdict or status, a 0–100 score where applicable, issues with exact evidence, and an explicit list of what could not be verified.</p>
+        </div>
+        <div class="sub-grid sub-grid-2" style="align-items:start">
+          <div>
+            <h3 class="sub-h3">Request — <code class="inline-code">calc_board_feet</code></h3>
+            <div class="codeblock" data-codeblock>
+              <div class="codeblock-head"><span class="codeblock-label">JSON-RPC 2.0 · tools/call</span><button type="button" class="copy-btn" data-copy-block>Copy</button></div>
+              <pre><code>{
+  &quot;jsonrpc&quot;: &quot;2.0&quot;,
+  &quot;id&quot;: 1,
+  &quot;method&quot;: &quot;tools/call&quot;,
+  &quot;params&quot;: {
+    &quot;name&quot;: &quot;calc_board_feet&quot;,
+    &quot;arguments&quot;: {
+      &quot;nominal&quot;: &quot;2×4&quot;,
+      &quot;length_ft&quot;: 8,
+      &quot;qty&quot;: 10,
+      &quot;waste_pct&quot;: 10,
+      &quot;price_per_bf&quot;: 5
+    }
+  }
+}</code></pre>
+            </div>
+            <p class="sample-caption">Live receipt — trimmed — captured 2026-12-24 HST from grain-woodworking-mcp.onrender.com (calc_board_feet: 2×4 × 8 ft × 10 pcs, 10% waste).</p>
+          </div>
+          <div>
+            <h3 class="sub-h3">Response — trimmed receipt</h3>
+            <div class="codeblock receipt-sample" data-codeblock>
+              <div class="codeblock-head"><span class="codeblock-label">response · JSON receipt (trimmed)</span><button type="button" class="copy-btn" data-copy-block>Copy</button></div>
+              <pre><code>{
+  &quot;tool&quot;: &quot;calc_board_feet&quot;,
+  &quot;status&quot;: &quot;ok&quot;,
+  &quot;engine_version&quot;: &quot;2.0.0&quot;,
+  &quot;input&quot;: {
+    &quot;mode&quot;: &quot;board_foot&quot;,
+    &quot;nominal&quot;: &quot;2×4&quot;,
+    &quot;thickness_in&quot;: 1.5,
+    &quot;width_in&quot;: 3.5,
+    &quot;length_ft&quot;: 8.0,
+    &quot;qty&quot;: 10,
+    &quot;waste_pct&quot;: 10,
+    &quot;price_per_bf&quot;: 5.0,
+    &quot;lang&quot;: &quot;en&quot;,
+    &quot;strict&quot;: false
+  },
+  &quot;result&quot;: {
+    &quot;mode&quot;: &quot;board_foot&quot;,
+    &quot;dimensions&quot;: {
+      &quot;thickness_in&quot;: 1.5,
+      &quot;width_in&quot;: 3.5,
+      &quot;length_ft&quot;: 8.0,
+      &quot;thickness_fraction&quot;: &quot;1 1/2\&quot;&quot;,
+      &quot;width_fraction&quot;: &quot;3 1/2\&quot;&quot;,
+      &quot;nominal&quot;: &quot;2×4&quot;,
+      &quot;source&quot;: &quot;nominal_table&quot;
+    },
+    &quot;qty&quot;: 10,
+    &quot;waste_pct&quot;: 10,
+    &quot;price_per_bf&quot;: 5.0,
+    &quot;bf_each&quot;: 3.5,
+    &quot;bf_net&quot;: 35.0,
+    &quot;bf_total&quot;: 38.5,
+    &quot;m3&quot;: 0.09084988,
+    &quot;jae&quot;: 27.2154,
+    &quot;cost&quot;: 192.5,
+    &quot;currency&quot;: &quot;USD&quot;,
+    &quot;display&quot;: &quot;1 1/2\&quot; × 3 1/2\&quot; in. × 8 ft × 10 pcs + 10% waste = 38.5 BF (0.0908499 m³ · 27.2154 jae) · $192.50&quot;,
+    &quot;formula&quot;: &quot;1.5 x 3.5 x 8 / 12 = 3.5000 BF per board; x 10 = 35.0000 BF; x (1 + 10/100) = 38.5000 BF; x 0.002359737216 = 0.09084988 m³; / 0.00333817524 = 27.2154 재; cost = 38.5000 x $5 = $192.50&quot;,
+    &quot;rule_ids&quot;: null
+  },
+  &quot;rule_ids&quot;: [
+    &quot;WG-BF-01&quot;,
+    &quot;WG-BF-02&quot;,
+    &quot;WG-LUMBER-01&quot;
+  ],
+  &quot;warnings&quot;: [
+    &quot;Nominal 2×4 uses dry dressed (S4S) table values 1-1/2 × 3-1/2 in. (38 × 89 mm); actual boards vary — measure your stock before cutting.&quot;,
+    &quot;Includes a 10% waste allowance; bf_net is the amount without waste.&quot;
+  ]
+}</code></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sub-section" id="call">
+      <div class="container">
+        <div class="sub-section-head">
+          <p class="eyebrow">HOW TO CALL IT</p>
+          <h2 class="sub-h2">How do I call Grain by Joy Woodworking from my AI or from a terminal?</h2>
+          <p class="sub-p">Two ways, same server: add the MCP URL to your AI client, or send one JSON-RPC POST yourself. No signup, no API key, no session.</p>
+        </div>
+        <div class="sub-grid sub-grid-2" style="align-items:start">
+          <div class="sub-card">
+            <h3 class="sub-h3">1 · In your AI client (30 seconds)</h3>
+            <ol class="sub-steps">
+              <li>Add a custom connector / MCP server with this URL: <code class="inline-code">https://grain-woodworking-mcp.onrender.com/mcp</code></li>
+              <li><strong>Claude</strong> (Free plan included, 1 custom connector): Settings → Connectors → Add custom connector.</li>
+              <li><strong>Gemini app</strong> (US · 18+ · personal Google account): Settings → Connected apps → Custom app.</li>
+              <li><strong>Grok</strong>: Settings → Connectors → New Connector → Custom. <strong>Cursor</strong>: Settings → MCP → Add new MCP server (type http).</li>
+              <li><strong>Gemini CLI</strong>: one command installs all 11 MCPLIX servers — <a href="https://github.com/imloveleejoy-code/mcplix-gemini-extension" target="_blank" rel="noopener noreferrer">mcplix-gemini-extension</a>.</li>
+            </ol>
+            <p class="sub-note"><a href="../../connect/?tool=grain-woodworking">Full client-by-client steps →</a></p>
+          </div>
+          <div class="sub-card">
+            <h3 class="sub-h3">2 · From a terminal (curl)</h3>
+            <div class="codeblock" data-codeblock>
+              <div class="codeblock-head"><span class="codeblock-label">bash · tools/call</span><button type="button" class="copy-btn" data-copy-block>Copy</button></div>
+              <pre><code>curl -sS https://grain-woodworking-mcp.onrender.com/mcp \
+  -H &#x27;Content-Type: application/json&#x27; \
+  -d &#x27;{&quot;jsonrpc&quot;: &quot;2.0&quot;, &quot;id&quot;: 1, &quot;method&quot;: &quot;tools/call&quot;, &quot;params&quot;: {&quot;name&quot;: &quot;calc_board_feet&quot;, &quot;arguments&quot;: {&quot;nominal&quot;: &quot;2×4&quot;, &quot;length_ft&quot;: 8, &quot;qty&quot;: 10, &quot;waste_pct&quot;: 10, &quot;price_per_bf&quot;: 5}}}&#x27;</code></pre>
+            </div>
+            <p class="sub-note">This server does not send browser CORS headers yet, so a web page cannot call it directly — every MCP client (Claude, Gemini, Grok, Cursor, Gemini CLI) still works normally.</p>
+          </div>
+        </div>
+        <div class="codeblock" data-codeblock style="margin-top:16px">
+          <div class="codeblock-head"><span class="codeblock-label">standard mcpServers config</span><button type="button" class="copy-btn" data-copy-block>Copy</button></div>
+          <pre><code id="mcplix-config">{
+  "mcpServers": {
+    "mcplix-grain-woodworking": {
+      "type": "streamable-http",
+      "url": "https://grain-woodworking-mcp.onrender.com/mcp"
+    }
+  }
+}</code></pre>
+        </div>
+        <p class="sub-note">Generic config — not a per-client certification. First call after ~15 minutes idle can take up to ~50 seconds while the free Render instance wakes.</p>
+      </div>
+    </section>
+
+    <section class="sub-section" id="limits">
+      <div class="container">
+        <div class="sub-grid sub-grid-2" style="align-items:start">
+          <div class="sub-card">
+            <p class="eyebrow">HONEST LIMITS</p>
+            <h2 class="sub-h2">What can't Grain by Joy Woodworking verify?</h2>
+            <p class="sub-p">Woodworking reference only — not a substitute for measuring your actual stock. Dimensional lumber values are standard NIST PS 20 / SFPA table sizes and plywood varies by mill, moisture and panel; Korean field names are slang (nearest US product, not an equivalence); no stored store prices.</p>
+            <ul class="sub-list">
+            <li>Woodworking reference only — not a substitute for measuring your actual stock. Dimensional lumber values are standard NIST PS 20 / SFPA table sizes and plywood varies by mill, moisture and panel.</li>
+            <li>Korean field names (다루끼, 투바이, 오비끼 …) are slang; the lookup gives the nearest US product and a live store search URL — not an equivalence guarantee and not a price.</li>
+            <li>No stored store prices — Home Depot / Lowe&#x27;s links are live search URLs built from the stored phrase; confirm price, stock and local size at the store.</li>
+            <li>First call after ~15 min idle can take up to ~50 s.</li>
+            </ul>
+          </div>
+          <div class="sub-card">
+            <p class="eyebrow">PRICING</p>
+            <h2 class="sub-h2">How much does Grain by Joy Woodworking cost?</h2>
+            <p class="sub-p"><strong>3 free calls a day</strong> on the direct endpoint — no signup, no card. After the free quota: 3 free calls / day → $0.02 per call · $0.08 per 5-call woodworking bundle.</p>
+            <ul class="sub-list">
+              <li>Paid per-check checkout for this tool is coming soon (opening on Apify Store); nothing is charged from this page.</li>
+              <li>Every call is deterministic and returns a compact JSON receipt — no LLM tokens are spent by the server.</li>
+              <li>Verified before publishing: 164/164 server tests passed (incl. 19/19 engine) · 60 woodworking terms × 6 language columns · 17 · 18 lumber sizes · Korean field terms.</li>
+            </ul>
+            <p class="sub-note"><a href="../../#pricing">See all MCPLIX pricing →</a></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sub-section" id="more">
+      <div class="container">
+        <div class="sub-section-head">
+          <p class="eyebrow">MORE FREE MCPLIX TOOLS</p>
+          <h2 class="sub-h2">Other questions MCPLIX answers with one call.</h2>
+        </div>
+        <div class="tool-siblings">
+          <a class="tool-sibling" href="../completion-receipt-qa/"><b>Completion Receipt QA</b><span>How to QA a game thumbnail or app screenshot before release</span></a>
+          <a class="tool-sibling" href="../roblox-glb-spec-qa/"><b>Roblox GLB Spec QA</b><span>How to check a Roblox .glb against UGC and prop specs before upload</span></a>
+          <a class="tool-sibling" href="../web-seo-a11y/"><b>Web SEO, OG &amp; WCAG Audit</b><span>How to check a page&#x27;s SEO, Open Graph and WCAG contrast for free</span></a>
+          <a class="tool-sibling" href="../youtube-hook-analyzer/"><b>YouTube &amp; Shorts Hook Analyzer</b><span>How to get a YouTube transcript and analyze the first 3-second hook</span></a>
+          <a class="tool-sibling" href="../global-size-converter/"><b>Global Size Converter</b><span>How to convert clothing and shoe sizes between US, UK, EU, JP and KR</span></a>
+          <a class="tool-sibling" href="../tastefullyjoy-kitchen/"><b>TastefullyJOY Kitchen MCP</b><span>How to scale a recipe and convert cups, oven temperatures and allergens</span></a>
+        </div>
+        <p class="sub-note"><a href="../../#tools">Browse all 11 tools on the MCPLIX hub →</a> · <a href="../../llms-full.txt">llms-full.txt</a> · <a href="../../.well-known/mcp/server-card.json">MCP Server Card</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer sub-footer">
+    <div class="container sub-footer-inner">
+      <div>
+        <p style="margin:0 0 4px"><strong>MCPLIX</strong> — deterministic MCP tools for AI agents · <span>© 2026</span></p>
+        <p style="margin:0" class="sub-note">Roblox is a trademark of Roblox Corporation; MCPLIX is not affiliated with or endorsed by Roblox Corporation. Product names are trademarks of their respective owners.</p>
+      </div>
+      <nav class="sub-footer-nav" aria-label="Footer">
+        <a href="../../">Hub</a>
+        <a href="../../#audit">Free audit</a>
+        <a href="../../#tools">Tools</a>
+        <a href="../../#pricing">Pricing</a>
+        <a href="../../connect/">30-sec connect</a>
+        <a href="../../llms.txt">llms.txt</a>
+        <a href="../../llms-full.txt">llms-full.txt</a>
+        <a href="../../sitemap.xml">sitemap.xml</a>
+        <a href="../../privacy/">Privacy</a>
+        <a href="../../support/">Support</a>
+        <a href="../../terms/">Terms</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="../../assets/landing.js" defer></script>
+</body>
+</html>
