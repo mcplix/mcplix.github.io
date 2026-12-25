@@ -1,0 +1,213 @@
+# MCPLIX Tool Hub
+
+> Deterministic MCP servers and compact JSON-receipt tools for AI agents — QA, SEO, creator, commerce, kitchen, woodworking and review-compliance utilities. Every server is stateless Streamable HTTP MCP (JSON-RPC 2.0), makes no LLM calls, and charges $0 for the first 3 calls per day. Status verified from live records on 2026-12-24 HST.
+
+- Site: https://mcplix.github.io/
+- Machine-readable catalog (JSON): https://mcplix.github.io/data/tools.json
+- Full specification (11 servers, 40 tools, schemas, examples): https://mcplix.github.io/llms-full.txt
+- Hub MCP Server Card: https://mcplix.github.io/.well-known/mcp/server-card.json
+- Connect in 30 seconds (Claude, ChatGPT, Gemini, Grok, Cursor, Windsurf, Gemini CLI): https://mcplix.github.io/connect/
+- Free 1-click SEO / OG / WCAG audit card (browser → /mcp, no login): https://mcplix.github.io/?audit=<url>#audit
+- Gemini CLI extension (all 11 servers in one install): https://github.com/imloveleejoy-code/mcplix-gemini-extension
+- Privacy: https://mcplix.github.io/privacy/ · Support: https://mcplix.github.io/support/ · Terms: https://mcplix.github.io/terms/
+- Sitemap: https://mcplix.github.io/sitemap.xml
+- Current totals: 11 tools — all 11 live. Every tool gives 3 free calls a day, no card required. Official MCP Registry: 11/11 Active (v1.0.0). Glama: 10 of 11 connectors Healthy (ownership verified · uptime 100.0% · TDQS grade A, 3.9–4.6 / 5.0); 1 connector (Review Collector Guard) is auto-import pending after its Dec 24 UTC Registry publish. MCPize: 5 Live — 3 listed in the marketplace (Completion Receipt QA, Roblox GLB Spec QA, Web SEO OG & WCAG Audit) and 2 working by direct link while marketplace review is pending (Invoice & Receipt QA, CS & Review Safety QA). Apify Store: 4 Paid Live — Invoice & Receipt QA, CS & Review Safety QA, Web SEO OG & WCAG Audit and Roblox GLB Spec QA at $0.02 per single check · $0.08 per 5-check batch (billed by Apify). Pricing: the 9 standard tools are $0.02 per single check · $0.08 per 5-check batch, Completion Receipt QA is priced per image at $0.90 per image · $4.50 per 5-image bundle (MCPize listing) — not the $0.02 per-call rate, and Review Collector Guard is free only (3 calls a day per client key, no paid plans or checkout links). MCP schema: v1.1 — tool annotations and outputSchema on every tool.
+
+## Registry & verification
+
+- Official MCP Registry — 11/11 Active · version 1.0.0 · isLatest true · Streamable HTTP remotes · published 2026-12-22 06:21 UTC (five tools) · TastefullyJOY Kitchen published 22:11 UTC · Invoice & Receipt QA and CS & Review Safety QA published 23:26 UTC · Roblox UGC Policy QA and Grain by Joy Woodworking published 23:37 UTC · Review Collector Guard published 2026-12-24 23:14 UTC · namespace io.github.imloveleejoy-code/*
+  - Search: https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.imloveleejoy-code
+- Glama — 10 of 11 connector listings Healthy · uptime 100.0% · ownership verified via GitHub · TDQS grade A on all ten with a score (completion-receipt-qa 3.9 · roblox-glb-spec-qa 4.3 · web-seo-a11y 4.4 · youtube-transcript-hook 4.0 · global-size-converter 4.2 · tastefullyjoy-kitchen 4.1 · invoice-receipt-qa 4.6 · cs-review-qa 4.6 · roblox-ugc-policy 4.5 · grain-woodworking 4.6 — out of 5.0). review-collector-guard is auto-import pending (no test or TDQS yet).
+  - Namespace: https://glama.ai/mcp/connectors?query=imloveleejoy-code
+- MCP server schema — v1.1 on all 11 services: tool annotations (title, readOnlyHint, destructiveHint, idempotentHint, openWorldHint), outputSchema on every tool, GET /llms.txt, GET /.well-known/mcp/server-card.json, input examples and a per-IP rate limiter.
+
+## How to connect (any Streamable HTTP MCP client)
+
+- Transport: HTTP POST to the tool’s `/mcp` URL, JSON-RPC 2.0 (`initialize`, `tools/list`, `tools/call`).
+- Protocol version: `2025-03-26`. No authentication on direct Render endpoints.
+- Health check: `GET /health` on the same host.
+- First call after ~15 min idle may take up to ~50 s.
+- Works wherever your agents do — Cursor, Claude, ChatGPT, Codex, Windsurf and n8n can all add a server from a URL using the standard Streamable HTTP `mcpServers` config (not a per-client certification). Example for Invoice & Receipt QA (`https://invoice-receipt-qa-mcp.onrender.com/mcp`):
+  {"mcpServers": {"mcplix-invoice-receipt-qa": {"type": "streamable-http", "url": "https://invoice-receipt-qa-mcp.onrender.com/mcp"}}}
+- Every tool returns a compact JSON receipt with `verdict` (pass | needs_fix | unverified), a 0–100 `score` where applicable, `error_code`s instead of guesses, and an explicit `unverified` / `studio_unverified` list for what cannot be proven.
+
+## Tools
+
+### Completion Receipt QA
+- ID: completion-receipt-qa · Slug: completionreceiptqa
+- Status: live (Render + MCPize) · Schema v1.1 (annotations + outputSchema)
+- Official MCP Registry: `io.github.imloveleejoy-code/completion-receipt-qa` — Active · v1.0.0 — https://registry.modelcontextprotocol.io/v0.1/servers/io.github.imloveleejoy-code%2Fcompletion-receipt-qa/versions/1.0.0
+- Glama connector (Healthy · Ownership verified · TDQS A 3.9/5.0): https://glama.ai/mcp/connectors/io.github.imloveleejoy-code/completion-receipt-qa
+- MCP endpoint: https://completion-receipt-mcp.onrender.com/mcp
+- MCPize listing: https://mcpize.com/mcp/completionreceiptqa
+- Functions: `audit_single_asset` (1 image → full receipt), `audit_asset_bundle` (up to 5 images → per-file verdicts, duplicates, prioritized fixes)
+- Use for: pre-release QA of game thumbnails, app UI screenshots, social images — edge clipping, alpha, focal clarity, contrast, 180px legibility, near-duplicates, request-spec mismatches.
+- Pricing: 3 free single-image checks/day → $0.90 per image · $4.50 per 5-image bundle.
+- Verified: check_assets.py v2.4 engine; 53/53 MCP server tests; 5/5 synthetic defects caught with 0/5 false positives; 10-image set in 0.50 s locally at $0.00.
+- Limits: deterministic pixel heuristics (not artistic judgment); read-only; Render cold start ~50 s.
+
+### Roblox GLB Spec QA
+- ID: roblox-glb-spec-qa · Slug: robloxglbqamcp
+- Status: live (Render + MCPize) · Paid live on Apify Store ($0.02 per check · $0.08 per 5-check batch, billed by Apify) · Schema v1.1 (annotations + outputSchema)
+- Official MCP Registry: `io.github.imloveleejoy-code/roblox-glb-spec-qa` — Active · v1.0.0 — https://registry.modelcontextprotocol.io/v0.1/servers/io.github.imloveleejoy-code%2Froblox-glb-spec-qa/versions/1.0.0
+- Glama connector (Healthy · Ownership verified · TDQS A 4.3/5.0): https://glama.ai/mcp/connectors/io.github.imloveleejoy-code/roblox-glb-spec-qa
+- Apify Store listing: https://apify.com/joyleestudio/roblox-glb-spec-qa
+- MCP endpoint: https://roblox-glb-qa-mcp.onrender.com/mcp
+- MCPize listing: https://mcpize.com/mcp/robloxglbqamcp
+- Apify Actor endpoint (requires Apify API token): https://joyleestudio--roblox-glb-spec-qa.apify.actor/mcp
+- Functions: `validate_roblox_glb` (file_url or base64 → full receipt), `validate_roblox_glb_batch` (1–5 GLBs)
+- Asset types (9): ugc_hat, ugc_hair, ugc_face, ugc_back, ugc_waist, ugc_shoulder, ugc_front, ugc_neck, generic_prop
+- Checks: 4,000-triangle rigid accessory budget (20,000 props), single mesh & material, embedded textures ≤1024×1024 MCPlix optimization target (Roblox official max 2048×2048), UVs, normals, bounding-box reference sizes, GLB integrity. Draco/meshopt GLBs are rejected as `unsupported_version`.
+- Note: the ≤1024×1024 embedded-texture ceiling is MCPlix's optimization target / recommendation, not a Roblox hard limit — Roblox's official maximum texture size is 2048×2048. Textures above 1024 are flagged as needs_fix against the MCPlix target; above 2048 they also exceed Roblox's official maximum.
+- Pricing: 3 free single checks/day → $0.02 per GLB · $0.08 per 5-GLB batch.
+- Verified: 191/191 server checks; ~2.5 ms per 4,000-triangle GLB; 24.5 MB idle RSS.
+- Limits: studio_unverified (avatar clipping, lighting, upload eligibility, watertightness, attachment points) must be checked in Roblox Studio. Not affiliated with or endorsed by Roblox Corporation.
+
+### Web SEO, OG & WCAG Audit
+- ID: web-seo-a11y · Slug: webseoa11y
+- Status: live (Render + MCPize) · Paid live on Apify Store ($0.02 per check · $0.08 per 5-check batch, billed by Apify) · Schema v1.1 (annotations + outputSchema)
+- Apify Store listing: https://apify.com/joyleestudio/web-seo-a11y
+- Official MCP Registry: `io.github.imloveleejoy-code/web-seo-a11y` — Active · v1.0.0 — https://registry.modelcontextprotocol.io/v0.1/servers/io.github.imloveleejoy-code%2Fweb-seo-a11y/versions/1.0.0
+- Glama connector (Healthy · Ownership verified · TDQS A 4.4/5.0): https://glama.ai/mcp/connectors/io.github.imloveleejoy-code/web-seo-a11y
+- MCP endpoint: https://web-seo-a11y-mcp.onrender.com/mcp
+- MCPize listing: https://mcpize.com/mcp/webseoa11y
+- Functions: `audit_web_page` (URL → SEO 40 · Social/OG 20 · A11y 25 · Links 15), `check_color_contrast` (free WCAG 2.1 calculator)
+- Use for: pre-deploy sanity checks — title/description length, canonical, lang, viewport, noindex, h1, JSON-LD, Open Graph/Twitter, img alt, form labels, literal WCAG contrast, up to 20 broken links.
+- Pricing: 3 free page audits/day → $0.02 per page · $0.08 per 5-page batch · `check_color_contrast` always free.
+- Verified: 230/230 mocked unit + E2E tests (+4/4 live); 0.09 s live fetch of example.com; ~24 MB idle RSS; 3.3 KB clean-page receipt.
+- Limits: no JavaScript execution, no external CSS fetching (JS DOM and computed contrast are listed under `unverified`); HTML-level heuristics; link probing capped at 20 links; public http(s) on ports 80/443 only.
+
+### YouTube & Shorts Hook Analyzer
+- ID: youtube-hook-analyzer · Slug: youtube-transcript-hook-analyzer
+- Status: live (direct MCP endpoint) · Schema v1.1 (annotations + outputSchema)
+- Official MCP Registry: `io.github.imloveleejoy-code/youtube-transcript-hook` — Active · v1.0.0 — https://registry.modelcontextprotocol.io/v0.1/servers/io.github.imloveleejoy-code%2Fyoutube-transcript-hook/versions/1.0.0
+- Glama connector (Healthy · Ownership verified · TDQS A 4.0/5.0): https://glama.ai/mcp/connectors/io.github.imloveleejoy-code/youtube-transcript-hook
+- MCP endpoint: https://youtube-transcript-hook-mcp.onrender.com/mcp
+- Functions: `extract_transcript_hook` (1 video → deduped transcript, hook_3s / hook_10s, EN/KO pattern tags, 0–100 hook_score, notes), `extract_transcript_batch` (up to 5 URLs)
+- Use for: finding the opening hook of a YouTube video or Short and getting a clean transcript for analysis. Accepts watch, youtu.be, shorts, live, embed, mobile URLs or an 11-char ID.
+- Pricing: 3 free single calls/day. Paid per-check checkout for this tool is coming soon.
+- Verified: 230/230 hermetic tests; 0.5–1.3 s live transcript fetch when YouTube allows; 28.3 MB idle RSS; 11 pattern tags.
+- Limits: YouTube rate-limits shared cloud IPs — the server returns structured `error_code: rate_limited` (observed on Render at deploy time). Public captioned videos only. Hook scoring is a heuristic rubric; no translation.
+
+### Global Size Converter
+- ID: global-size-converter · Slug: global-size-converter
+- Status: live (direct MCP endpoint) · Schema v1.1 (annotations + outputSchema)
+- Official MCP Registry: `io.github.imloveleejoy-code/global-size-converter` — Active · v1.0.0 — https://registry.modelcontextprotocol.io/v0.1/servers/io.github.imloveleejoy-code%2Fglobal-size-converter/versions/1.0.0
+- Glama connector (Healthy · Ownership verified · TDQS A 4.2/5.0): https://glama.ai/mcp/connectors/io.github.imloveleejoy-code/global-size-converter
+- MCP endpoint: https://global-size-converter-mcp.onrender.com/mcp
+- Health: https://global-size-converter-mcp.onrender.com/health
+- Functions: `convert_single_size`, `convert_size_chart_bundle` (1–50 SKUs + CSV), `list_supported_categories`
+- Coverage: 11 tables, 150 rows, 30 cited sources — women/men/kids shoes & apparel, rings, belts, hats, dog & cat.
+- Pricing: 3 free lookups/day → $0.02 per lookup · $0.08 per 50-SKU bundle.
+- Verified: 109/109 local tests; live /health dataset 11 tables / 150 rows / 30 sources; US women's 7 → UK 4.5 · EU 38 · JP 24 cm · KR 240 mm (200 OK, 0.087 s).
+- Limits: exact rows only (`unverified` + nearest rows instead of interpolation); brand-specific charts are variance notes; Render cold start ~50 s.
+
+### TastefullyJOY Kitchen MCP
+- ID: tastefullyjoy-kitchen · Slug: tastefullyjoy-kitchen
+- Status: live (direct MCP endpoint) · Schema v1.1 (annotations + outputSchema)
+- Official MCP Registry: `io.github.imloveleejoy-code/tastefullyjoy-kitchen` — Active · v1.0.0 — https://registry.modelcontextprotocol.io/v0.1/servers/io.github.imloveleejoy-code%2Ftastefullyjoy-kitchen/versions/1.0.0
+- Glama connector (Healthy · Ownership verified · TDQS A 4.1/5.0): https://glama.ai/mcp/connectors/io.github.imloveleejoy-code/tastefullyjoy-kitchen
+- MCP endpoint: https://tastefullyjoy-kitchen-mcp.onrender.com/mcp
+- Health: https://tastefullyjoy-kitchen-mcp.onrender.com/health
+- Functions: `scale_recipe` (non-linear kitchen scaling + 5-country cups), `convert_cooking_unit` (verified densities only), `convert_appliance` (oven ↔ °C ↔ fan ↔ gas mark ↔ air fryer, microwave, stovetop), `decode_allergens` (US FDA 9 · KR MFDS 19 · EU 14), `calc_kimchi_salt` (salt % + salting/seasoning split)
+- Bundled recipes: korean-beef-bulgogi, easy-korean-kimchi, jalape-o-cheddar-soft-pretzels; any other recipe can be passed as inline JSON.
+- Pricing: 3 free calls/day → $0.02 per call · $0.08 per 5-call kitchen bundle.
+- Verified: 110 server tests (incl. 27 engine + 18 golden vectors); 3 recipes / 31 ingredients; unverified densities return status `unverified` and value `null`, never an invented gram figure.
+- Limits: kitchen guidance only — not a packaged-food regulatory label or a food-safety measurement; air-fryer time (×0.77) is an estimate and microwave/stovetop results are approximate; Korean pantry densities are unverified; Render cold start ~50 s.
+
+### Invoice & Receipt QA MCP
+- ID: invoice-receipt-qa · Slug: invoice-receipt-qa
+- Status: live (Render + MCPize direct link · marketplace review pending) · Paid live on Apify Store ($0.02 per check · $0.08 per 5-check batch, billed by Apify) · Schema v1.1 (annotations + outputSchema)
+- Official MCP Registry: `io.github.imloveleejoy-code/invoice-receipt-qa` — Active · v1.0.0 — https://registry.modelcontextprotocol.io/v0.1/servers/io.github.imloveleejoy-code%2Finvoice-receipt-qa/versions/1.0.0
+- Glama connector (Healthy · Ownership verified · TDQS A 4.6/5.0): https://glama.ai/mcp/connectors/io.github.imloveleejoy-code/invoice-receipt-qa
+- MCP endpoint: https://invoice-receipt-qa-mcp.onrender.com/mcp
+- Apify Store listing: https://apify.com/joyleestudio/invoice-receipt-qa
+- MCPize listing (direct link · marketplace review pending, hidden from the catalogue during review): https://mcpize.com/mcp/invoicereceiptqa
+- Health: https://invoice-receipt-qa-mcp.onrender.com/health
+- Functions: `audit_invoice_math` (Decimal-exact line / subtotal / discount / tax / shipping / tip / total check), `detect_duplicate_charges` (1–200 transactions, clusters + savings), `screen_invoice_fraud` (EN/KO rule-based red flags, 0–100), `normalize_financial_fields` (dates → ISO 8601 with both candidates when ambiguous, locale money/number, phones → E.164, postal codes), `calc_margin_breakeven` (waste-adjusted cost, fees, breakeven, max discount)
+- Pricing: 3 free calls/day → $0.02 per call · $0.08 per 5-call invoice bundle.
+- Verified: 158/158 server tests; 32 ISO 4217 currencies (4 zero-decimal); 51 rule ids; 36 phone · 31 postal-code countries; money returned as exact decimal strings.
+- Limits: rule-based red flags only — not a legal determination or proof of fraud; ambiguous dates are never guessed; no currency conversion or live FX rates; Render cold start ~50 s.
+
+### CS & Review Safety QA MCP
+- ID: cs-review-qa · Slug: cs-review-qa
+- Status: live (Render + MCPize direct link · marketplace review pending) · Paid live on Apify Store ($0.02 per check · $0.08 per 5-check batch, billed by Apify) · Schema v1.1 (annotations + outputSchema)
+- Official MCP Registry: `io.github.imloveleejoy-code/cs-review-qa` — Active · v1.0.0 — https://registry.modelcontextprotocol.io/v0.1/servers/io.github.imloveleejoy-code%2Fcs-review-qa/versions/1.0.0
+- Glama connector (Healthy · Ownership verified · TDQS A 4.6/5.0): https://glama.ai/mcp/connectors/io.github.imloveleejoy-code/cs-review-qa
+- MCP endpoint: https://cs-review-qa-mcp.onrender.com/mcp
+- Apify Store listing: https://apify.com/joyleestudio/cs-review-qa
+- MCPize listing (direct link · marketplace review pending, hidden from the catalogue during review): https://mcpize.com/mcp/csreviewqa
+- Health: https://cs-review-qa-mcp.onrender.com/health
+- Functions: `audit_cs_reply` (PII exposure, refund/compensation promises, legal certainty, hostile tone, missing apology / next step / contact), `detect_spam_review` (spam / fake review risk 0–100 with evidence), `check_refund_eligibility` (store policy JSON → eligible | partial | ineligible | manual_review), `redact_pii` (label | mask | redacted; matched values never returned), `check_tone_brand` (word count, politeness, forbidden / required terms, sign-off, emoji, SLA promises)
+- Pricing: 3 free calls/day → $0.02 per call · $0.08 per 5-call CS bundle.
+- Verified: 206/206 server tests; 30 rules; 8 PII · 14 refund categories; 48 spam ad keywords · 14 link shorteners; draft / review / text inputs are never echoed back raw.
+- Limits: rule-based indicators only — not proof of fraud, legal advice or a final decision on a reviewer; English and Korean rules; Render cold start ~50 s.
+
+### Roblox UGC Policy QA MCP
+- ID: roblox-ugc-policy · Slug: roblox-ugc-policy
+- Status: live (direct MCP endpoint) · Schema v1.1 (annotations + outputSchema)
+- Official MCP Registry: `io.github.imloveleejoy-code/roblox-ugc-policy` — Active · v1.0.0 — https://registry.modelcontextprotocol.io/v0.1/servers/io.github.imloveleejoy-code%2Froblox-ugc-policy/versions/1.0.0
+- Glama connector (Healthy · Ownership verified · TDQS A 4.5/5.0): https://glama.ai/mcp/connectors/io.github.imloveleejoy-code/roblox-ugc-policy
+- MCP endpoint: https://roblox-ugc-policy-mcp.onrender.com/mcp
+- Health: https://roblox-ugc-policy-mcp.onrender.com/health
+- Functions: `audit_ugc_metadata` (prohibited IP/brand terms, leetspeak and spaced-letter obfuscation, Roblox impersonation, links and promo wording, safe suggested title EN/KO), `validate_attachment_category` (8 categories · 14 canonical names, typos, legacy and rig-only names), `check_texture_policy` (≤2,048 px, square, min 64 px, alpha thresholds, PNG/JPEG vs TGA/WebP, text / signature / logo flags — unverified when facts are missing), `triage_ugc_rejection` (technical_upload vs moderation_policy vs mixed vs unknown, 20 weighted EN/KO signals, 6-step checklist), `calc_ugc_robux_net` (creator share, upload fee, publishing advance, break-even, DevEx USD vs 30,000 Earned Robux)
+- Companion: the Roblox GLB Spec QA server checks the .glb file itself; this server checks the policy layer (metadata, attachment names, texture policy, rejection triage and Robux math).
+- Pricing: 3 free calls/day → $0.02 per call · $0.08 per 5-call Roblox UGC pre-upload policy bundle.
+- Verified: 224/224 server tests; 32 UGC-* rule ids; 120 IP/brand terms; 14 canonical attachment names; 20 rejection signals (11 technical · 9 moderation); text inputs are never echoed back raw.
+- Limits: rule-based policy signals only — not legal advice and not an official Roblox moderation decision; obfuscation detection is heuristic; texture checks are metadata-only and cannot read pixels; Roblox fees and DevEx rates change; Render cold start ~50 s; not affiliated with or endorsed by Roblox Corporation.
+
+### Grain by Joy Woodworking MCP
+- ID: grain-woodworking · Slug: grain-woodworking
+- Status: live (direct MCP endpoint) · Schema v1.1 (annotations + outputSchema) · engine 2.0.0 (Grain by Joy v2)
+- Official MCP Registry: `io.github.imloveleejoy-code/grain-woodworking` — Active · v1.0.0 — https://registry.modelcontextprotocol.io/v0.1/servers/io.github.imloveleejoy-code%2Fgrain-woodworking/versions/1.0.0
+- Glama connector (Healthy · Ownership verified · TDQS A 4.6/5.0): https://glama.ai/mcp/connectors/io.github.imloveleejoy-code/grain-woodworking
+- MCP endpoint: https://grain-woodworking-mcp.onrender.com/mcp
+- Health: https://grain-woodworking-mcp.onrender.com/health
+- Functions: `convert_wood_length` (mm ↔ cm ↔ m ↔ inch ↔ fractional inch 1/16 · 1/32 · 1/64 ↔ ft+in with rounding error in mm), `calc_board_feet` (BF = t × w × L ÷ 12 × qty × (1 + waste%), m³, Korean 재(사이), waste 0/10/15/20 %, USD cost, 평 ↔ m² ↔ ft²), `lookup_lumber_size` (17 dimensional sizes, 5 plywood thicknesses, 8 grades, 2 sheet sizes, 18 Korean field terms → live Home Depot / Lowe's search URLs), `lookup_wood_term` (60 terms × US / UK / Korean standard / Korean field slang / Japanese / German), `convert_hardware_grit` (M3–M12 ↔ US UNC, tap drills, wood-screw pilot holes #4–#14, P40–P2000 ↔ CAMI / JIS / micron)
+- Pricing: 3 free calls/day → $0.02 per call · $0.08 per 5-call woodworking bundle.
+- Verified: 164/164 server tests (incl. 19/19 source engine); 60 glossary terms × 6 language columns; 17 lumber sizes · 18 Korean field terms; 9 fastener pairs · 20 grit rows; every number carries a WG-* rule id.
+- Limits: woodworking reference only — not a substitute for measuring your actual stock; dimensional lumber values are standard NIST PS 20 / SFPA table sizes and plywood varies by mill, moisture and panel; Korean field names are slang (nearest US product, not equivalence); no stored store prices; Render cold start ~50 s.
+
+### Review Collector Guard MCP
+- ID: review-collector-guard · Slug: review-collector-guard
+- Status: live (direct MCP endpoint, free only) · Schema v1.1 (annotations + outputSchema)
+- Official MCP Registry: `io.github.imloveleejoy-code/review-collector-guard` — Active · v1.0.0 — https://registry.modelcontextprotocol.io/v0.1/servers/io.github.imloveleejoy-code%2Freview-collector-guard/versions/1.0.0
+- Glama connector (auto-import pending — no test or TDQS yet): https://glama.ai/mcp/connectors/io.github.imloveleejoy-code/review-collector-guard
+- MCP endpoint: https://review-collector-guard-mcp.onrender.com/mcp
+- Health: https://review-collector-guard-mcp.onrender.com/health
+- Server card: https://review-collector-guard-mcp.onrender.com/.well-known/mcp/server-card.json
+- Functions: `check_incentive_compliance` (16-rule RC-001..RC-016 gate over the 4-mode × 5-channel matrix → verdict, violations with legal basis, safe rewrite, required badge text EN/KO), `plan_review_sequence` (order/visit event → legal multi-touch sequence: delay table, local 10:00–19:30 window, quiet hours 20:00–09:00, reminders T+24h/72h/7d, stop rules, channel reward locks), `get_legal_templates` (5 industries × 5 channels EN/KO templates + required disclosure badge, every template verified against the RC engine), `score_send_timing` (happy-moment send-time score with the 30-day 4-message frequency-cap hold)
+- Channels: own_site, google, yelp, amazon, shop_app · matrix: 4 incentive modes × 5 channels
+- Use for: checking a review-reward or review-request message before sending — sentiment-conditioned rewards, implied positive wording, missing disclosure badge, selective solicitation / review gating, rewards for editing or removing reviews, fake or guaranteed reviews, in-store pressure, undisclosed insiders, Korean economic disclosure, quiet hours, frequency cap, missing opt-out.
+- Pricing: free only — 3 calls a day per client key (UTC), no auth, no API key, no paid plans and no checkout links.
+- Verified: 165/165 server tests; 16 RC-* rule ids; 20 matrix cells; 600 template × engine compliance checks; every receipt carries receipt_hash, legal_disclaimer and honest_limits; message text and intake URLs are never echoed back.
+- Limits: rule-based reference flags only — not legal advice and not a platform ruling; missing facts stay `unverified`; the engine checks the text and facts you supply, not what is sent; sending, opt-out handling and platform compliance stay with your system; Render cold start ~50 s.
+
+## Question-shaped tool guides (one page per tool)
+
+- How do I check a page's SEO, Open Graph and WCAG contrast for free? — https://mcplix.github.io/tools/web-seo-a11y/
+- How do I check a game thumbnail or app screenshot before releasing it? — https://mcplix.github.io/tools/completion-receipt-qa/
+- How do I check a Roblox .glb against the UGC and prop specs before uploading? — https://mcplix.github.io/tools/roblox-glb-spec-qa/
+- How do I check a Roblox UGC item name, description and attachments before uploading? — https://mcplix.github.io/tools/roblox-ugc-policy/
+- How do I check an invoice's math and duplicate charges before paying? — https://mcplix.github.io/tools/invoice-receipt-qa/
+- How do I check a customer reply for PII and refund promises before sending it? — https://mcplix.github.io/tools/cs-review-qa/
+- How do I get a YouTube or Shorts transcript and analyze the first 3-second hook? — https://mcplix.github.io/tools/youtube-hook-analyzer/
+- How do I convert clothing, shoe and ring sizes between US, UK, EU, JP and KR? — https://mcplix.github.io/tools/global-size-converter/
+- How do I scale a recipe and convert cups, oven temperatures and allergens? — https://mcplix.github.io/tools/tastefullyjoy-kitchen/
+- How do I convert wood lengths, board feet, screw sizes and sandpaper grit? — https://mcplix.github.io/tools/grain-woodworking/
+- How do I check a review-request or review-incentive message and plan a compliant sequence? — https://mcplix.github.io/tools/review-collector-guard/
+
+Each guide carries the direct answer, the tool list, a real trimmed JSON receipt, a curl example, the standard mcpServers config, honest limits and pricing.
+
+## Distribution
+
+- Official MCP Registry (Free Community Registry): 11/11 Active — https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.imloveleejoy-code
+- Glama: 10 of 11 connectors Healthy (uptime 100.0%), ownership verified via GitHub, TDQS grade A on all ten (3.9–4.6 / 5.0); 1 auto-import pending (review-collector-guard) — https://glama.ai/mcp/connectors?query=imloveleejoy-code
+- MCPize: https://mcpize.com — 5 servers live: 3 listed (completionreceiptqa, robloxglbqamcp, webseoa11y) and 2 by direct link with marketplace review pending (invoicereceiptqa, csreviewqa).
+- MCPLIX Tool Hub: this site — all 11 tools, plain pricing, live status and one-click connect configs for Claude Desktop, Cursor and any MCP client.
+- Apify Store — live pay-per-check checkout ($0.02 per single check · $0.08 per 5-check batch, billed by Apify):
+  - Invoice & Receipt QA: https://apify.com/joyleestudio/invoice-receipt-qa
+  - CS & Review Safety QA: https://apify.com/joyleestudio/cs-review-qa
+  - Web SEO, OG & WCAG Audit: https://apify.com/joyleestudio/web-seo-a11y
+  - Roblox GLB Spec QA: https://apify.com/joyleestudio/roblox-glb-spec-qa
+- Free tier: every tool gives 3 free calls a day, no card required. Paid checkout is live on Apify Store for 4 of the 9 standard-rate tools ($0.02 per single check · $0.08 per 5-check batch). Completion Receipt QA is priced per image instead — $0.90 per image · $4.50 per 5-image bundle (listed on MCPize). Review Collector Guard is free only — no paid plans and no checkout links.

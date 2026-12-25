@@ -1,0 +1,1081 @@
+# MCPLIX — Full machine-readable specification (llms-full.txt)
+
+> Generated 2026-12-24 HST from data/tools.json and live endpoint captures. 11 stateless Streamable HTTP MCP servers, 40 tools, 3 free calls a day on every tool, no auth header, no API key, deterministic JSON receipts, $0 to try.
+
+## Hub & site links
+- Hub: https://mcplix.github.io/
+- Connect in 30 seconds (client-by-client): https://mcplix.github.io/connect/
+- Free 1-click SEO/OG/WCAG audit card (browser → /mcp, no login): https://mcplix.github.io/?audit=<url>#audit
+- Catalog JSON: https://mcplix.github.io/data/tools.json
+- llms.txt (index): https://mcplix.github.io/llms.txt
+- Hub MCP Server Card (SEP-2127 style index): https://mcplix.github.io/.well-known/mcp/server-card.json
+- Gemini CLI extension (all 11 servers in one install): https://github.com/imloveleejoy-code/mcplix-gemini-extension
+- Sitemap: https://mcplix.github.io/sitemap.xml · robots.txt: https://mcplix.github.io/robots.txt
+- Privacy: https://mcplix.github.io/privacy/ · Support: https://mcplix.github.io/support/ · Terms: https://mcplix.github.io/terms/
+- Support / issues: https://github.com/imloveleejoy-code/joyleestudio-tools/issues
+
+## Transport & calling convention
+- Transport: HTTP POST to each server's `/mcp` URL, JSON-RPC 2.0. Stateless Streamable HTTP (no session id required).
+- Protocol version: `2025-03-26`. Capabilities: tools (listChanged: false).
+- Methods: `initialize`, `ping`, `tools/list`, `tools/call`. `GET /health` (unauthenticated), `GET /llms.txt`, `GET /.well-known/mcp/server-card.json` on each host.
+- Auth: none on direct Render endpoints. No API key, no OAuth. Rate limit: 60 tools/call per client IP per 60 s on the direct endpoints.
+- Cold start: first call after ~15 min idle can take up to ~50 s (Render Free). Later calls 0.1–1.5 s.
+- Response shape: MCP `result.content[0].text` is a JSON string; `result.structuredContent` carries the same object; `isError` is true when `status == "error"`.
+- Typical call:
+  {"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"<tool>","arguments":{...}}}
+- Error convention: `status: "error"` with a machine-readable `error_code` (e.g. invalid_url, blocked_private_ip, rate_limited, http_error, timeout, too_large, invalid_arguments). The servers return error codes instead of guessing.
+- Every receipt carries an explicit `unverified` / `studio_unverified` list for what the check cannot prove.
+
+## Server index
+
+| # | Server | Endpoint | Tools | Free/day | Category | Registry | Glama TDQS |
+|---|---|---|---:|---:|---|---|---|
+| 1 | Completion Receipt QA | https://completion-receipt-mcp.onrender.com/mcp | 2 | 3 | qa-dev | `io.github.imloveleejoy-code/completion-receipt-qa` active v1.0.0 | A 3.9/5.0 |
+| 2 | Roblox GLB Spec QA | https://roblox-glb-qa-mcp.onrender.com/mcp | 2 | 3 | qa-dev | `io.github.imloveleejoy-code/roblox-glb-spec-qa` active v1.0.0 | A 4.3/5.0 |
+| 3 | Web SEO, OG & WCAG Audit | https://web-seo-a11y-mcp.onrender.com/mcp | 2 | 3 | qa-dev | `io.github.imloveleejoy-code/web-seo-a11y` active v1.0.0 | A 4.4/5.0 |
+| 4 | YouTube & Shorts Hook Analyzer | https://youtube-transcript-hook-mcp.onrender.com/mcp | 2 | 3 | creator | `io.github.imloveleejoy-code/youtube-transcript-hook` active v1.0.0 | A 4.0/5.0 |
+| 5 | Global Size Converter | https://global-size-converter-mcp.onrender.com/mcp | 3 | 3 | commerce | `io.github.imloveleejoy-code/global-size-converter` active v1.0.0 | A 4.2/5.0 |
+| 6 | TastefullyJOY Kitchen MCP | https://tastefullyjoy-kitchen-mcp.onrender.com/mcp | 5 | 3 | kitchen | `io.github.imloveleejoy-code/tastefullyjoy-kitchen` active v1.0.0 | A 4.1/5.0 |
+| 7 | Invoice & Receipt QA MCP | https://invoice-receipt-qa-mcp.onrender.com/mcp | 5 | 3 | commerce | `io.github.imloveleejoy-code/invoice-receipt-qa` active v1.0.0 | A 4.6/5.0 |
+| 8 | CS & Review Safety QA MCP | https://cs-review-qa-mcp.onrender.com/mcp | 5 | 3 | commerce | `io.github.imloveleejoy-code/cs-review-qa` active v1.0.0 | A 4.6/5.0 |
+| 9 | Roblox UGC Policy QA MCP | https://roblox-ugc-policy-mcp.onrender.com/mcp | 5 | 3 | qa-dev | `io.github.imloveleejoy-code/roblox-ugc-policy` active v1.0.0 | A 4.5/5.0 |
+| 10 | Grain by Joy Woodworking MCP | https://grain-woodworking-mcp.onrender.com/mcp | 5 | 3 | woodworking | `io.github.imloveleejoy-code/grain-woodworking` active v1.0.0 | A 4.6/5.0 |
+| 11 | Review Collector Guard MCP | https://review-collector-guard-mcp.onrender.com/mcp | 4 | 3 | commerce | `io.github.imloveleejoy-code/review-collector-guard` active v1.0.0 | auto-import pending |
+
+## Servers in detail
+
+### 1. Completion Receipt QA (`completion-receipt-qa`)
+- Question this server answers: How do I QA a game thumbnail or app screenshot before releasing it?
+- Landing page: https://mcplix.github.io/tools/completion-receipt-qa/
+- MCP endpoint: https://completion-receipt-mcp.onrender.com/mcp
+- Health: https://completion-receipt-mcp.onrender.com/health
+- Try on hub (drawer deep link): https://mcplix.github.io/#tool=completion-receipt-qa
+- Connect: https://mcplix.github.io/connect/?tool=completion-receipt-qa
+- Registry: `io.github.imloveleejoy-code/completion-receipt-qa` v1.0.0 · active · published 2026-12-22T06:21:08.20296Z · https://registry.modelcontextprotocol.io/v0.1/servers/io.github.imloveleejoy-code%2Fcompletion-receipt-qa/versions/1.0.0
+- Glama: Healthy · ownership verified · uptime 100.0% · TDQS A 3.9/5.0 · https://glama.ai/mcp/connectors/io.github.imloveleejoy-code/completion-receipt-qa
+- MCPize: https://mcpize.com/mcp/completionreceiptqa (listed)
+- Tagline: Pre-release image & asset QA with a 100-point deterministic receipt.
+- Description: Checks game thumbnails, app UI screenshots and social images before release: edge clipping, alpha, focal clarity, contrast, 180px legibility, near-duplicates and request-spec mismatches. One call returns a compact JSON receipt with pass / needs_fix / unverified, a 0–100 score (PASS at 85+) and a 3-line fix. Runs locally on Pillow + OpenCV + NumPy — no LLM, no third-party uploads.
+- Category: qa-dev · channels: mcpize, direct · schema v1.1 (annotations + outputSchema)
+- Tools:
+  - `audit_single_asset` — 1 image → full numeric receipt with score, evidence and a 3-line fix (free daily taste).
+  - `audit_asset_bundle` — Up to 5 images → per-file verdicts, duplicate pairs, request-spec check and prioritized fix list.
+- Pricing: 3 free single-image checks / day → $0.90 per image · $4.50 per 5-image bundle (3 free single-image checks a day. Per-image pricing — $0.90 per image or $4.50 per 5-image bundle — not the $0.02 flat per-call rate. Listed on MCPize; paid checkout for this tool is coming soon.)
+- Verified test metrics: v2.4 check_assets.py engine; 53/53 MCP server tests passed; 5/5 · 0/5 synthetic defects caught · false positives; 0.50 s for a 10-image set (local, $0.00)
+- Known limits:
+  - First call after ~15 min idle can take up to ~50 s to wake.
+  - Deterministic pixel heuristics: it validates technical/visual completion, not artistic quality or brand fit.
+  - Read-only QA: the receipt tells you what to fix, it never edits the image.
+  - MCPize listing is the Free Community Catalog; paid per-call billing is not connected to a payment provider yet.
+- Example call (audit_single_asset):
+  POST https://completion-receipt-mcp.onrender.com/mcp
+  {"jsonrpc": "2.0", "id": 1, "method": "tools/call", "params": {"name": "audit_single_asset", "arguments": {"image": "https://mcplix.github.io/assets/brand/og-image-mcplix.png", "file_name": "og-image-mcplix.png"}}}
+- Example receipt (trimmed) for audit_single_asset:
+  {
+    "tool": "audit_single_asset",
+    "engine": {
+      "name": "check_assets.py",
+      "version": "2.4",
+      "cost_usd": 0.0,
+      "basis": "local Pillow+OpenCV+NumPy; no external API/LLM calls"
+    },
+    "verdict": "needs_fix",
+    "verdict_display": "수정 필요",
+    "score": 25,
+    "file": "og-image-mcplix.png",
+    "counts": {
+      "pass": 0,
+      "needs_fix": 1,
+      "unverified": 0,
+      "total": 1
+    },
+    "reason": "크기·비율 오류 — 이미지가 1200×630(비율 1.90:1)로 기준 1280×720(16:9)이 아님 외 2건",
+    "issues": [
+      {
+        "code": "size_aspect",
+        "label": "크기·비율 오류",
+        "deduct": 20,
+        "detail": "이미지가 1200×630(비율 1.90:1)로 기준 1280×720(16:9)이 아님"
+      },
+      {
+        "code": "hero_obscured",
+        "label": "주인공 가림/중앙 난잡",
+        "deduct": 15,
+        "detail": "중앙 엣지 밀도 0.19(기준 0.12 이하) / 중앙에 보이는 얼굴(피부톤) 픽셀 482px(기준 6,000px 이상) / 비인물/판타지 캐릭터 초점 명료도 0.25(기준 0.75 이상; 미달 항목: entropy, entropy_ratio, silhouette) — 중앙/테두리 대비 3.176, 중앙 엔트로피 1.161, 엔트로피 비 2.869, 실루엣 점유 0.0091"
+      },
+      {
+        "code": "glitch_text",
+        "label": "깨진 글자·글리치",
+        "deduct": 25,
+        "detail": "제목 영역 상위 4색 커버율 0.53(기준 0.75 이상) / 제목 영역 색상 수 332개(기준 300 이하)"
+      }
+    ],
+    "fix": {
+      "problem": "제일 큰 문제: 이미지 크기/비율이 요청 규격이 아닙니다. 이미지가 1200×630(비율 1.90:1)로 기준 1280×720(16:9)이 아님. 그 외: 깨진 글자·글리치, 주인공 가림/중앙 난잡.",
+      "fix": "고치는 법: 요청 규격 캔버스로 다시 내보내고, 주인공을 가운데로 옮겨 사방에 여백을 주세요.",
+      "benefit": "고치면 뭐가 좋아지나: 플랫폼이 자동으로 잘라내지 않아 제목과 주인공이 그대로 노출됩니다."
+    },
+    "breakdown": {
+      "파일 실수": 10,
+      "잘 보이나": 15,
+      "실수 그림": 0,
+      "바로 고칠 수 있나": 0
+    },
+    "summary": {
+      "overall_summary_line": "전체 요약: 정상 통과 0/1장 · 수정 필요 1/1장 · 확인 불가 0/1장",
+      "spec_check_line": "요청서 대조: 수정 필요(FAIL) ❌ — 장수 1/1 ✓ · 크기 0/1 ✗(og-image-mcplix.png 1200×630≠1280×720) · 비율 0/1 ✗(og-image-mcplix.png 1.90:1≠16:9) · 형식 1/1 ✓ · 중복 0건(정확 0·근접 0) ✓"
+    },
+    "limitations": [
+      "Deterministic local engine (check_assets.py v2.4, Pillow+OpenCV+NumPy). No LLM vision is called. Thresholds were calibrated on a synthetic 10-image set (5 normal + 5 flawed); photo-style or complex real-world art may need tuning (possible false positives/negatives).",
+      "Title legibility is scored on the detected 'title text line'; small glyphs inside label/code boxes are reported as numeric evidence only (not deducted)."
+    ]
+  }
+
+
+### 2. Roblox GLB Spec QA (`roblox-glb-spec-qa`)
+- Question this server answers: How do I check a Roblox .glb against the UGC and prop specs before uploading?
+- Landing page: https://mcplix.github.io/tools/roblox-glb-spec-qa/
+- MCP endpoint: https://roblox-glb-qa-mcp.onrender.com/mcp
+- Health: https://roblox-glb-qa-mcp.onrender.com/health
+- Try on hub (drawer deep link): https://mcplix.github.io/#tool=roblox-glb-spec-qa
+- Connect: https://mcplix.github.io/connect/?tool=roblox-glb-spec-qa
+- Registry: `io.github.imloveleejoy-code/roblox-glb-spec-qa` v1.0.0 · active · published 2026-12-22T06:21:08.386323Z · https://registry.modelcontextprotocol.io/v0.1/servers/io.github.imloveleejoy-code%2Froblox-glb-spec-qa/versions/1.0.0
+- Glama: Healthy · ownership verified · uptime 100.0% · TDQS A 4.3/5.0 · https://glama.ai/mcp/connectors/io.github.imloveleejoy-code/roblox-glb-spec-qa
+- MCPize: https://mcpize.com/mcp/robloxglbqamcp (listed)
+- Apify Store (paid checkout): https://apify.com/joyleestudio/roblox-glb-spec-qa · $0.02 per check · $0.08 per 5-check batch · actor endpoint https://joyleestudio--roblox-glb-spec-qa.apify.actor/mcp (requires Apify API token)
+- Tagline: Validates any .glb against documented Roblox UGC & prop specs in ~3 ms.
+- Description: Deterministic Roblox 3D asset QA for AI agents and creators: 4,000-triangle rigid accessory budget (20,000 for generic props), single mesh & material, embedded textures ≤1024×1024 MCPlix optimization target (Roblox official max 2048×2048), UVs, normals, bounding-box reference sizes and full GLB file integrity across 9 asset types. Returns verdict, 0–100 score, per-rule checks, fix suggestions and an explicit studio_unverified list. Pure Python stdlib — no Blender, GPU or LLM.
+- Category: qa-dev · channels: mcpize, direct, apify · schema v1.1 (annotations + outputSchema)
+- Tools:
+  - `validate_roblox_glb` — One GLB via HTTPS URL or base64 → full receipt with verdict, score, metrics, checks and fixes.
+  - `validate_roblox_glb_batch` — 1–5 GLBs in one call; a bad item never fails the rest of the batch.
+- Pricing: 3 free single checks / day → $0.02 per GLB · $0.08 per 5-GLB batch ($0.016 each) (3 free calls a day. Need more? Pay per check on Apify Store — $0.02 single · $0.08 per 5-check batch. Billing is handled by Apify.)
+- Verified test metrics: 191/191 server checks passed (~0.5 s); ~2.5 ms per 4,000-triangle GLB; 24.5 MB measured idle RSS; 100/100 Apify run verdict · build 0.0.3 · 292.9 ms
+- Known limits:
+  - Draco / meshopt compressed GLBs are rejected as unsupported_version instead of guessed.
+  - studio_unverified: avatar clipping, lighting, upload eligibility, watertightness and attachment points cannot be proven from the binary — check them in Roblox Studio.
+  - Bounding box uses mesh-local bounds; Roblox decides final upload eligibility. Not affiliated with or endorsed by Roblox Corporation.
+  - First call after ~15 min idle can take up to ~50 s. Direct Apify endpoint calls require an Apify API token.
+- Example call (validate_roblox_glb):
+  POST https://roblox-glb-qa-mcp.onrender.com/mcp
+  {"jsonrpc": "2.0", "id": 1, "method": "tools/call", "params": {"name": "validate_roblox_glb", "arguments": {"file_url": "https://example.com/models/hat.glb", "asset_type": "ugc_hat"}}}
+- Example receipt (trimmed) for validate_roblox_glb:
+  {
+    "status": "ok",
+    "error_code": null,
+    "asset_type": "ugc_hat",
+    "asset_type_label": "UGC Hat (rigid accessory)",
+    "verdict": "needs_fix",
+    "score": 75,
+    "metrics": {
+      "triangles": 4500,
+      "vertices": 4502,
+      "meshes": 1,
+      "primitives": 1,
+      "materials": 1,
+      "textures": 1,
+      "embedded_textures": 1,
+      "external_textures": 0,
+      "has_uv": true,
+      "has_normals": true,
+      "size_bytes": 170112
+    },
+    "checks": [
+      {
+        "rule": "triangle_topology",
+        "status": "pass",
+        "actual": "TRIANGLES",
+        "limit": "TRIANGLES (mode 4)"
+      },
+      {
+        "rule": "triangle_budget",
+        "status": "fail",
+        "actual": 4500,
+        "limit": 4000,
+        "note": "Roblox rigid accessory budget is 4,000 triangles per asset (single mesh)."
+      },
+      {
+        "rule": "single_mesh",
+        "status": "pass",
+        "actual": "1 mesh / 1 primitive",
+        "limit": "1 mesh / 1 primitive"
+      },
+      {
+        "rule": "texture_resolution",
+        "status": "pass",
+        "actual": "512x512",
+        "limit": "<=1024x1024 MCPlix optimization target (Roblox official max 2048x2048)"
+      }
+    ],
+    "studio_unverified": [
+      {
+        "item": "avatar_visual_clipping",
+        "status": "unverified"
+      },
+      {
+        "item": "lighting_and_materials",
+        "status": "unverified"
+      },
+      {
+        "item": "roblox_upload_eligibility",
+        "status": "unverified"
+      },
+      {
+        "item": "watertight_and_topology_quality",
+        "status": "unverified"
+      },
+      {
+        "item": "attachment_points",
+        "status": "unverified"
+      }
+    ],
+    "fix_suggestions": [
+      "Decimate the mesh from 4,500 to <= 4,000 triangles (Blender: Decimate modifier or retopology) and re-export the GLB."
+    ]
+  }
+
+
+### 3. Web SEO, OG & WCAG Audit (`web-seo-a11y`)
+- Question this server answers: How do I check a page's SEO, Open Graph and WCAG contrast for free?
+- Landing page: https://mcplix.github.io/tools/web-seo-a11y/
+- MCP endpoint: https://web-seo-a11y-mcp.onrender.com/mcp
+- Health: https://web-seo-a11y-mcp.onrender.com/health
+- Try on hub (drawer deep link): https://mcplix.github.io/#tool=web-seo-a11y
+- Connect: https://mcplix.github.io/connect/?tool=web-seo-a11y
+- Registry: `io.github.imloveleejoy-code/web-seo-a11y` v1.0.0 · active · published 2026-12-22T06:21:08.590607Z · https://registry.modelcontextprotocol.io/v0.1/servers/io.github.imloveleejoy-code%2Fweb-seo-a11y/versions/1.0.0
+- Glama: Healthy · ownership verified · uptime 100.0% · TDQS A 4.4/5.0 · https://glama.ai/mcp/connectors/io.github.imloveleejoy-code/web-seo-a11y
+- MCPize: https://mcpize.com/mcp/webseoa11y (listed)
+- Apify Store (paid checkout): https://apify.com/joyleestudio/web-seo-a11y · $0.02 per check · $0.08 per 5-check batch · actor endpoint https://joyleestudio--web-seo-a11y.apify.actor/mcp (requires Apify API token)
+- Tagline: Zero-browser audit for any public URL: SEO meta, Open Graph, WCAG contrast, broken links.
+- Description: One public URL in, one compact JSON receipt out: title and description length, canonical, lang, viewport, noindex, h1, JSON-LD, Open Graph / Twitter cards, image alt coverage, form labels, WCAG 2.1 literal color contrast and up to 20 broken links. Verdict pass / needs_fix / unverified with a 0–100 score, capped issues and up to 3 fixes. ~0.1 s for a live page — pure Python stdlib, no headless Chrome.
+- Category: qa-dev · channels: mcpize, direct, apify · schema v1.1 (annotations + outputSchema)
+- Tools:
+  - `audit_web_page` — Audit one public page across SEO 40 · Social/OG 20 · A11y 25 · Links 15 (check_links toggles link probing).
+  - `check_color_contrast` — Free WCAG 2.1 contrast ratio calculator with nearest-passing color hint.
+- Pricing: 3 free page audits / day → $0.02 per page · $0.08 per 5-page batch · check_color_contrast is always free (3 free calls a day. Need more? Pay per check on Apify Store — $0.02 single · $0.08 per 5-check batch. Billing is handled by Apify.)
+- Verified test metrics: 230/230 mocked unit + E2E tests passed (+4/4 live); 0.09 s live fetch of example.com; ~24 MB measured idle RSS; 3.3 KB receipt for a clean page
+- Known limits:
+  - No JavaScript execution and no external CSS fetching — JS-rendered DOM and computed CSS contrast are always listed under unverified.
+  - HTML-level heuristics, not a full axe/WCAG audit (no keyboard or screen-reader testing).
+  - Link probing caps at 20 unique anchor links per page; some sites answer 403/429 to non-browser clients.
+  - First call after ~15 min idle can take up to ~50 s; only public http(s) URLs on ports 80/443 are accepted.
+- Example call (audit_web_page):
+  POST https://web-seo-a11y-mcp.onrender.com/mcp
+  {"jsonrpc": "2.0", "id": 1, "method": "tools/call", "params": {"name": "audit_web_page", "arguments": {"url": "https://imloveleejoy-code.github.io/flopdesk/", "check_links": true}}}
+- Example receipt (trimmed) for audit_web_page:
+  {
+    "tool": "audit_web_page",
+    "status": "ok",
+    "url": "https://imloveleejoy-code.github.io/flopdesk/",
+    "verdict": "needs_fix",
+    "score": 90,
+    "score_basis": "90/100 points (rubric SEO 40 · Social/OG 20 · A11y 25 · Links 15)",
+    "breakdown": {
+      "seo": {
+        "earned": 34,
+        "max": 40
+      },
+      "social": {
+        "earned": 16,
+        "max": 20
+      },
+      "a11y": {
+        "earned": 25,
+        "max": 25
+      },
+      "links": {
+        "earned": 15,
+        "max": 15
+      }
+    },
+    "summary": {
+      "title": "FlopDesk — A Retro Pixel MCP Tool Desk (Shop 02)",
+      "description": "FlopDesk is the bright retro pixel sister shop of MCPLIX (Shop 01): 10 live deterministic MCP tools you open like classic desktop icons. 3 free calls a day on every tool. 4 tools check out live on Ap…",
+      "canonical": null,
+      "lang": "en",
+      "h1_count": 1,
+      "images_total": 1,
+      "images_missing_alt": 0,
+      "links_checked": 1,
+      "broken_links_count": 0,
+      "contrast_issues_count": 0
+    },
+    "issues_total": 3,
+    "issues": [
+      {
+        "category": "seo",
+        "severity": "medium",
+        "rule": "description_length",
+        "actual": "meta description is 341 chars (ideal 70–160).",
+        "fix": "Rewrite <meta name=\"description\"> to 70–160 characters with a clear benefit + call to action."
+      },
+      {
+        "category": "social",
+        "severity": "medium",
+        "rule": "og_url_missing",
+        "actual": "No <meta property=\"og:url\"> found.",
+        "fix": "Add <meta property=\"og:url\" content=\"...\"> for richer link previews on social/messaging apps."
+      },
+      {
+        "category": "seo",
+        "severity": "low",
+        "rule": "canonical_missing",
+        "actual": "No <link rel=\"canonical\"> found.",
+        "fix": "Add <link rel=\"canonical\" href=\"https://your-domain/path\"> to pick the preferred URL."
+      }
+    ],
+    "fixes": [
+      "Rewrite <meta name=\"description\"> to 70–160 characters with a clear benefit + call to action.",
+      "Add <meta property=\"og:url\" content=\"...\"> for richer link previews on social/messaging apps.",
+      "Add <link rel=\"canonical\" href=\"https://your-domain/path\"> to pick the preferred URL."
+    ],
+    "unverified": [
+      {
+        "item": "js_rendered_dom"
+      },
+      {
+        "item": "external_stylesheets"
+      },
+      {
+        "item": "computed_css_contrast"
+      },
+      {
+        "item": "contrast_not_verifiable_from_static_html"
+      }
+    ]
+  }
+
+
+### 4. YouTube & Shorts Hook Analyzer (`youtube-hook-analyzer`)
+- Question this server answers: How do I get a YouTube or Shorts transcript and analyze the first 3-second hook?
+- Landing page: https://mcplix.github.io/tools/youtube-hook-analyzer/
+- MCP endpoint: https://youtube-transcript-hook-mcp.onrender.com/mcp
+- Health: https://youtube-transcript-hook-mcp.onrender.com/health
+- Try on hub (drawer deep link): https://mcplix.github.io/#tool=youtube-hook-analyzer
+- Connect: https://mcplix.github.io/connect/?tool=youtube-hook-analyzer
+- Registry: `io.github.imloveleejoy-code/youtube-transcript-hook` v1.0.0 · active · published 2026-12-22T06:21:08.78838Z · https://registry.modelcontextprotocol.io/v0.1/servers/io.github.imloveleejoy-code%2Fyoutube-transcript-hook/versions/1.0.0
+- Glama: Healthy · ownership verified · uptime 100.0% · TDQS A 4.0/5.0 · https://glama.ai/mcp/connectors/io.github.imloveleejoy-code/youtube-transcript-hook
+- Tagline: Transcript + first-3-second hook analysis for any YouTube video or Short, as structured JSON.
+- Description: Takes any YouTube URL (watch, youtu.be, shorts, live, embed, mobile or an 11-char ID) and returns a deduped transcript plus deterministic hook analysis: exact hook_3s / hook_10s text, EN/KO pattern tags, a 0–100 hook_score, slow-intro detection and grounded notes. Two fetchers with automatic fallback, structured error codes, and a batch tool for up to 5 URLs. No LLM, no paid API, no cookies.
+- Category: creator · channels: direct · schema v1.1 (annotations + outputSchema)
+- Tools:
+  - `extract_transcript_hook` — One video → deduped transcript, hook_3s / hook_10s, pattern tags, 0–100 hook score (free daily taste).
+  - `extract_transcript_batch` — Up to 5 URLs in one call with per-URL results and error codes; partial failures stay isolated.
+- Pricing: 3 free single calls / day → $0.02 per video · $0.08 per 5-video batch ($0.016 each) (3 free calls a day. Paid per-check checkout for this tool is coming soon.)
+- Verified test metrics: 230/230 hermetic tests passed (~0.8 s); 0.5–1.3 s live transcript fetch when YouTube allows; 28.3 MB measured idle RSS; 11 EN/KO hook pattern tags
+- Known limits:
+  - YouTube throttles shared cloud IPs: the endpoint returns a structured error_code: rate_limited instead of guessing (observed on Render at deploy time).
+  - Public videos with captions only; live streams need a caption track. Hook scoring is a deterministic heuristic rubric, not semantic understanding, and transcripts are not translated.
+  - Free quota is tracked in memory and resets when the instance restarts.
+  - First call after ~15 min idle can take up to ~50 s.
+- Example call (extract_transcript_hook):
+  POST https://youtube-transcript-hook-mcp.onrender.com/mcp
+  {"jsonrpc": "2.0", "id": 1, "method": "tools/call", "params": {"name": "extract_transcript_hook", "arguments": {"url": "https://www.youtube.com/watch?v=dQw4w9WgXcQ", "lang": "auto", "include_segments": false}}}
+- Example receipt (trimmed) for extract_transcript_hook:
+  {
+    "tool": "extract_transcript_hook",
+    "status": "ok",
+    "error_code": null,
+    "video": {
+      "id": "dQw4w9WgXcQ",
+      "url": "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+      "is_short": false,
+      "title": "…",
+      "channel": "…",
+      "duration_sec": 211.3,
+      "language_used": "en",
+      "is_auto_generated": false
+    },
+    "hook": {
+      "hook_3s": "…",
+      "hook_10s": "…",
+      "patterns": [
+        "question",
+        "curiosity_gap"
+      ],
+      "hook_score": 89,
+      "slow_intro_detected": false,
+      "hook_notes": [
+        "…"
+      ]
+    },
+    "stats": {
+      "word_count": 360,
+      "char_count": 1812,
+      "segment_count": 59,
+      "raw_segment_count": 61,
+      "dedup_removed": 7,
+      "words_per_minute": 102.2,
+      "estimated_read_sec": 108.0
+    },
+    "transcript": {
+      "full_text": "…",
+      "segments": [],
+      "truncated": false
+    }
+  }
+
+
+### 5. Global Size Converter (`global-size-converter`)
+- Question this server answers: How do I convert clothing, shoe and ring sizes between US, UK, EU, JP and KR?
+- Landing page: https://mcplix.github.io/tools/global-size-converter/
+- MCP endpoint: https://global-size-converter-mcp.onrender.com/mcp
+- Health: https://global-size-converter-mcp.onrender.com/health
+- Try on hub (drawer deep link): https://mcplix.github.io/#tool=global-size-converter
+- Connect: https://mcplix.github.io/connect/?tool=global-size-converter
+- Registry: `io.github.imloveleejoy-code/global-size-converter` v1.0.0 · active · published 2026-12-22T06:21:08.984117Z · https://registry.modelcontextprotocol.io/v0.1/servers/io.github.imloveleejoy-code%2Fglobal-size-converter/versions/1.0.0
+- Glama: Healthy · ownership verified · uptime 100.0% · TDQS A 4.2/5.0 · https://glama.ai/mcp/connectors/io.github.imloveleejoy-code/global-size-converter
+- Tagline: Source-cited clothing, shoe, ring, belt, hat and pet size conversions across 11 tables.
+- Description: Exact-row size lookups across Women / Men / Kids shoes and apparel, rings, belts, hats, and dog & cat apparel — 11 tables, 150 rows, 30 cited sources. One SKU or a 1–50 SKU bundle returns status ok / unverified, nearest rows instead of invented sizes, variance notes, fit tips and a CSV export. Pure Python stdlib, deterministic lookup, no interpolation.
+- Category: commerce · channels: direct · schema v1.1 (annotations + outputSchema)
+- Tools:
+  - `convert_single_size` — One size lookup (e.g. Women's US 7 → UK 4.5 · EU 38 · JP 24.0 cm · KR 240 mm) with fit tip, variance note and sources.
+  - `convert_size_chart_bundle` — 1–50 SKUs per call with per-row status, nearest rows for misses, summary counts and a CSV export string.
+  - `list_supported_categories` — Catalog of categories, segments, systems, value ranges, row counts and sources.
+- Pricing: 3 free lookups / day → $0.02 per lookup · $0.08 per 50-SKU bundle (3 free calls a day. Paid per-check checkout for this tool is coming soon.)
+- Verified test metrics: 109/109 tests passed (2026-12-21); 11 · 150 tables · rows; 30 cited sources; US 7 → 240 women's shoe → UK 4.5 · EU 38 · KR 240
+- Known limits:
+  - First call after ~15 min idle can take up to ~50 s.
+  - Exact rows only: unknown values return status unverified with nearest rows, never interpolated sizes.
+  - Brand-specific charts (Nike/Adidas/Uniqlo/Zara) are a variance note, not separate tables.
+  - Pet ranges follow one cited brand chart per species — measure your pet before ordering.
+- Example call (convert_single_size):
+  POST https://global-size-converter-mcp.onrender.com/mcp
+  {"jsonrpc": "2.0", "id": 1, "method": "tools/call", "params": {"name": "convert_single_size", "arguments": {"category": "shoes", "segment": "women", "system": "us", "value": 7}}}
+- Example receipt (trimmed) for convert_single_size:
+  {
+    "tool": "convert_single_size",
+    "status": "ok",
+    "label": "Women's shoes",
+    "table": "shoes.women",
+    "query": {
+      "category": "shoes",
+      "segment": "women",
+      "table": "shoes.women",
+      "system": "us",
+      "value": "7"
+    },
+    "matched": {
+      "row_index": 4,
+      "row_count": 13,
+      "matches": 1
+    },
+    "converted": {
+      "us": "7",
+      "uk": "4.5",
+      "eu": "38",
+      "jp_cm": 24.0,
+      "kr_mm": 240,
+      "foot_length_cm": 23.7
+    },
+    "display": "Women's shoes: US 7 = US 7 · UK 4.5 · EU 38 · JP 24 · KR 240 · max foot length 23.7",
+    "variance_note": "Nike/Saucony/Under Armour-style sport charts (used here) put US women's 7 at KR 240 / EU 38 / UK 4.5. Some US department-store and European charts differ by 0.5–1 size (e.g. Nordstrom US 7 = EU 37 / UK 5; shoesize.com US 7 = EU 38 / UK 4.5 / JP 23.5; ISO 19407 formula charts put US women's 7.5 at KR 250).",
+    "source_count": 5,
+    "sources": [
+      {
+        "id": "jjam-nike-shoes",
+        "title": "신발 사이즈 환산표 (Nike official footwear charts, checked 2026-11)"
+      },
+      {
+        "id": "underarmour-kr-men",
+        "title": "Under Armour Korea men's footwear size chart"
+      }
+    ]
+  }
+
+
+### 6. TastefullyJOY Kitchen MCP (`tastefullyjoy-kitchen`)
+- Question this server answers: How do I scale a recipe and convert cups, oven temperatures and allergens?
+- Landing page: https://mcplix.github.io/tools/tastefullyjoy-kitchen/
+- MCP endpoint: https://tastefullyjoy-kitchen-mcp.onrender.com/mcp
+- Health: https://tastefullyjoy-kitchen-mcp.onrender.com/health
+- Try on hub (drawer deep link): https://mcplix.github.io/#tool=tastefullyjoy-kitchen
+- Connect: https://mcplix.github.io/connect/?tool=tastefullyjoy-kitchen
+- Registry: `io.github.imloveleejoy-code/tastefullyjoy-kitchen` v1.0.0 · active · published 2026-12-22T22:11:59.781974Z · https://registry.modelcontextprotocol.io/v0.1/servers/io.github.imloveleejoy-code%2Ftastefullyjoy-kitchen/versions/1.0.0
+- Glama: Healthy · ownership verified · uptime 100.0% · TDQS A 4.1/5.0 · https://glama.ai/mcp/connectors/io.github.imloveleejoy-code/tastefullyjoy-kitchen
+- Tagline: Deterministic kitchen calculator: non-linear recipe scaling, 5-country cups, appliances, allergens and kimchi salt %.
+- Description: Deterministic kitchen calculator for AI agents: non-linear recipe scaling (salt and salty seasonings m^0.75, spice/garlic m^0.85, pan oil m^0.8, sweetener m^0.95, leavening m^0.9, whole counts snapped to 0.5, to-taste never scaled), 5-country cup systems (US 236.588 ml · UK/metric 250 ml · AU 250 ml + 20 ml tbsp · KR·JP 200 ml), density-based volume↔mass with 5 verified densities (Korean pantry items return unverified), oven / air-fryer / microwave / stovetop conversions, US FDA 9 / KR MFDS 19 / EU 14 allergen cross-check and kimchi salt %. Compact JSON receipts with rule ids, engine_version and pricing metadata. Pure Python stdlib, no LLM, no network.
+- Category: kitchen · channels: direct · schema v1.1 (annotations + outputSchema)
+- Tools:
+  - `scale_recipe` — Scale a bundled recipe (korean-beef-bulgogi, easy-korean-kimchi, jalape-o-cheddar-soft-pretzels) or inline JSON by target yield or multiplier — non-linear kitchen curves with a reason per ingredient, 5-country cups, timeline.
+  - `convert_cooking_unit` — Cups, spoons, ml, L, fl oz, pint, quart, gallon, g, kg, oz, lb. Volume↔mass only with 5 verified densities; Korean pantry items return unverified instead of an invented gram figure.
+  - `convert_appliance` — Oven °F ↔ °C ↔ fan ↔ gas mark 1–9 ↔ air fryer (with ×0.77 time estimate), microwave wattage/time and a 5-step stovetop ladder (US Low–High ↔ KR 약불–강불 ↔ induction 1–10).
+  - `decode_allergens` — US FDA 9, KR MFDS 19 and EU 14 cross-check: ready declaration text, triggering ingredients, tokens not on that market's list (sesame and fish are not on KR 19), brand cautions.
+  - `calc_kimchi_salt` — Salt % of vegetable mass (salt g / vegetable g × 100), salting vs seasoning split (default 85% / 15%) and coarse sea salt spoon ranges.
+- Pricing: 3 free calls / day → $0.02 per call · $0.08 per 5-call kitchen bundle (3 free calls a day. Paid per-check checkout for this tool is coming soon.)
+- Verified test metrics: 110 server tests passed (incl. 27 engine + 18 golden vectors); 3 · 31 recipes · ingredients; 5 country cup systems (US · UK · AU · KR · JP); 9 · 19 · 14 US · KR · EU allergens
+- Known limits:
+  - Kitchen guidance only — not a packaged-food regulatory label or a food-safety measurement.
+  - Unverified densities (gochugaru, soy sauce, gochujang, coarse salt …) return status unverified with value null instead of an invented gram count.
+  - Air-fryer time (×0.77) is an estimate and microwave/stovetop results are approximate; strict=true turns them into errors.
+  - First call after ~15 min idle can take up to ~50 s.
+- Example call (scale_recipe):
+  POST https://tastefullyjoy-kitchen-mcp.onrender.com/mcp
+  {"jsonrpc": "2.0", "id": 1, "method": "tools/call", "params": {"name": "scale_recipe", "arguments": {"recipe_slug": "korean-beef-bulgogi", "target_yield": 6, "cup_system": "us", "lang": "en"}}}
+- Example receipt (trimmed) for scale_recipe:
+  {
+    "tool": "scale_recipe",
+    "status": "ok",
+    "engine_version": "0.1.0-proto",
+    "result": {
+      "title": {
+        "en": "Beef Bulgogi with Pear Marinade",
+        "ko": null
+      },
+      "cup_system_label": "US cups (236.588 ml cup, 14.79 ml tbsp)",
+      "scaling_mode": "kitchen",
+      "base_yield": {
+        "amount": 5.0,
+        "unit": "servings",
+        "display": "4–6 servings"
+      },
+      "target_yield": {
+        "amount": 6.0,
+        "unit": "servings"
+      },
+      "multiplier": 1.2,
+      "ingredients": [
+        {
+          "ingredient_id": "asian_pear",
+          "raw": "½ cup grated Asian pear or Bosc pear",
+          "display": "⅝ cup",
+          "metric": {
+            "status": "ok",
+            "min": 140,
+            "max": 140,
+            "unit": "ml"
+          },
+          "adjustment": {
+            "role": "bulk",
+            "mode": "linear",
+            "rule_id": "TJ-SCALE-01",
+            "reason": "Main weight/volume ingredients scale linearly (flour, meat, vegetables, cheese, fruit).",
+            "applied_multiplier": 1.2
+          }
+        },
+        {
+          "ingredient_id": "soy_sauce",
+          "raw": "¼ cup soy sauce",
+          "display": "¼ cup",
+          "metric": {
+            "status": "ok",
+            "min": 70,
+            "max": 70,
+            "unit": "ml"
+          },
+          "adjustment": {
+            "role": "salty_seasoning",
+            "mode": "power",
+            "rule_id": "TJ-NL-01",
+            "reason": "Salt/saltiness is perceived non-linearly (power law). Start with the kitchen amount and taste before adding more.",
+            "applied_multiplier": 1.1465
+          }
+        },
+        {
+          "ingredient_id": "brown_sugar",
+          "raw": "1½ tbsp brown sugar",
+          "display": "1 ¾ tbsp",
+          "metric": {
+            "status": "ok",
+            "min": 24,
+            "max": 24,
+            "unit": "g"
+          },
+          "adjustment": {
+            "role": "sweetener",
+            "mode": "power",
+            "rule_id": "TJ-NL-01",
+            "reason": "Nearly linear; large batches taste sweeter than expected, so trim slightly.",
+            "applied_multiplier": 1.1891
+          }
+        }
+      ],
+      "_ingredients_total": 12,
+      "timeline": [
+        {
+          "label": "prep",
+          "kind": "active",
+          "duration_min": 20.0,
+          "duration_max": 20.0,
+          "open_ended": false,
+          "display": "20 min"
+        }
+      ]
+    },
+    "rule_ids": [
+      "TJ-CONV-01",
+      "TJ-NL-01",
+      "TJ-ROUND-01",
+      "TJ-SCALE-01",
+      "TJ-SCALE-02"
+    ],
+    "warnings": [
+      "Some count items scaled to a fraction. Round up for whole produce or divide by eye.",
+      "Recipe states '4–6 servings' — engine base is 5 (midpoint). Target 6 gives x1.20."
+    ]
+  }
+
+
+### 7. Invoice & Receipt QA MCP (`invoice-receipt-qa`)
+- Question this server answers: How do I check an invoice's math and duplicate charges before paying?
+- Landing page: https://mcplix.github.io/tools/invoice-receipt-qa/
+- MCP endpoint: https://invoice-receipt-qa-mcp.onrender.com/mcp
+- Health: https://invoice-receipt-qa-mcp.onrender.com/health
+- Try on hub (drawer deep link): https://mcplix.github.io/#tool=invoice-receipt-qa
+- Connect: https://mcplix.github.io/connect/?tool=invoice-receipt-qa
+- Registry: `io.github.imloveleejoy-code/invoice-receipt-qa` v1.0.0 · active · published 2026-12-22T23:26:49.803208Z · https://registry.modelcontextprotocol.io/v0.1/servers/io.github.imloveleejoy-code%2Finvoice-receipt-qa/versions/1.0.0
+- Glama: Healthy · ownership verified · uptime 100.0% · TDQS A 4.6/5.0 · https://glama.ai/mcp/connectors/io.github.imloveleejoy-code/invoice-receipt-qa
+- MCPize: https://mcpize.com/mcp/invoicereceiptqa (review_pending)
+- Apify Store (paid checkout): https://apify.com/joyleestudio/invoice-receipt-qa · $0.02 per check · $0.08 per 5-check batch · actor endpoint https://joyleestudio--invoice-receipt-qa.apify.actor/mcp (requires Apify API token)
+- Tagline: Deterministic invoice & receipt QA: Decimal-exact math audit, duplicate charges, fraud screening, field normalization and margin.
+- Description: Deterministic invoice & receipt QA for AI bookkeeping agents: Decimal-exact invoice math audit (every stated value checked within one minor unit), duplicate charge detection across 1–200 transactions, rule-based invoice-fraud screening in English and Korean, ambiguity-safe normalization of dates / money / phones / postal codes, and margin / breakeven pricing. Money is returned as exact decimal strings quantized to the currency's minor units (never binary floating point) and ambiguous dates come back with both candidates instead of a guess. Compact JSON receipts carry verdict, 0–100 score, rule ids (IR-MATH, IR-DUP, IR-FRAUD, IR-NORM, IR-MB), engine_version and pricing metadata. Pure Python stdlib, no LLM, no network.
+- Category: commerce · channels: mcpize, direct, apify · schema v1.1 (annotations + outputSchema)
+- Tools:
+  - `audit_invoice_math` — Decimal-exact invoice math audit: line totals, subtotal, discount, tax (after/before discount base), shipping, tip and total checked within one minor unit; verdict pass | needs_fix | unverified with a one-line fix per issue (IR-MATH-01..06).
+  - `detect_duplicate_charges` — Finds exact, same-reference, near-date and likely duplicate charges across 1–200 transactions, clusters the pairs and reports saveable savings (duplicate risk 0–100, IR-DUP-01..07).
+  - `screen_invoice_fraud` — Rule-based invoice fraud screening in English and Korean: urgency, bank-account changes, gift cards / crypto, lookalike and mismatched domains, risky links and attachment types. verdict low_risk | caution | high_risk, 0–100 score (IR-FRAUD-01..17).
+  - `normalize_financial_fields` — Ambiguity-safe normalization: dates → ISO 8601 (both candidates returned when ambiguous), locale money and numbers → exact decimal strings, phones → E.164, postal codes validated per country (IR-NORM-01..10).
+  - `calc_margin_breakeven` — Waste-adjusted cost, payment / platform / delivery fees, net profit and margin, breakeven price, target-margin and floor price, max discount (IR-MB-01..09).
+- Pricing: 3 free calls / day → $0.02 per call · $0.08 per 5-call invoice bundle (3 free calls a day. Need more? Pay per check on Apify Store — $0.02 single · $0.08 per 5-check batch. Billing is handled by Apify.)
+- Verified test metrics: 158/158 server tests passed; 51 rule ids (IR-MATH · DUP · FRAUD · NORM · MB); 32 ISO 4217 currencies (4 zero-decimal); 36 · 31 phone · postal-code countries
+- Known limits:
+  - Rule-based red flags only — not a legal determination or proof of fraud.
+  - Ambiguous dates are never guessed: both candidates are returned until date_order is set explicitly.
+  - Decimal-exact arithmetic only — no currency conversion and no live exchange rates.
+  - First call after ~15 min idle can take up to ~50 s. MCPize listing works by direct link while marketplace review is pending.
+- Example call (audit_invoice_math):
+  POST https://invoice-receipt-qa-mcp.onrender.com/mcp
+  {"jsonrpc": "2.0", "id": 1, "method": "tools/call", "params": {"name": "audit_invoice_math", "arguments": {"currency": "USD", "line_items": [{"description": "Design service (10 hrs)", "qty": 10, "unit_price": "125.00", "line_total": "1250.00"}, {"description": "Rush fee", "qty": 1, "unit_price": "150", "line_total": "150.00"}], "subtotal": "1400.00", "discount": {"type": "percent", "value": "10", "stated_amount": "140.00"}, "tax_rate": "8.25", "tax_amount": "103.95", "shipping": "0", "tip": "0", "total": "1363.95"}}}
+- Example receipt (trimmed) for audit_invoice_math:
+  {
+    "tool": "audit_invoice_math",
+    "status": "ok",
+    "verdict": "pass",
+    "score": 100,
+    "result": {
+      "currency": "USD",
+      "minor_units": 2,
+      "line_count": 2,
+      "lines": [
+        {
+          "index": 1,
+          "description": "Design service (10 hrs)",
+          "qty": "10",
+          "unit_price": "125",
+          "computed_line_total": "1250.00",
+          "stated_line_total": "1250.00",
+          "difference": "0.00",
+          "status": "pass"
+        },
+        {
+          "index": 2,
+          "description": "Rush fee",
+          "qty": "1",
+          "unit_price": "150",
+          "computed_line_total": "150.00",
+          "stated_line_total": "150.00",
+          "difference": "0.00",
+          "status": "pass"
+        }
+      ],
+      "computed_subtotal": "1400.00",
+      "stated_subtotal": "1400.00",
+      "subtotal_status": "pass",
+      "discount": {
+        "type": "percent",
+        "value": "10",
+        "computed_amount": "140.00",
+        "stated_amount": "140.00",
+        "status": "pass"
+      },
+      "taxable_base": "1260.00",
+      "expected_tax": "103.95",
+      "stated_tax": "103.95",
+      "tax_status": "pass",
+      "computed_total": "1363.95",
+      "stated_total": "1363.95",
+      "total_status": "pass",
+      "summary": "All 6 checks pass — the invoice math is correct to 0.01 USD."
+    },
+    "issues": [],
+    "rule_ids": [
+      "IR-CUR-01",
+      "IR-TOL-01",
+      "IR-MATH-01",
+      "IR-MATH-02",
+      "IR-MATH-03",
+      "IR-MATH-04",
+      "IR-MATH-05",
+      "IR-MATH-06"
+    ],
+    "fix_summary": null
+  }
+
+
+### 8. CS & Review Safety QA MCP (`cs-review-qa`)
+- Question this server answers: How do I check a customer reply for PII and refund promises before sending it?
+- Landing page: https://mcplix.github.io/tools/cs-review-qa/
+- MCP endpoint: https://cs-review-qa-mcp.onrender.com/mcp
+- Health: https://cs-review-qa-mcp.onrender.com/health
+- Try on hub (drawer deep link): https://mcplix.github.io/#tool=cs-review-qa
+- Connect: https://mcplix.github.io/connect/?tool=cs-review-qa
+- Registry: `io.github.imloveleejoy-code/cs-review-qa` v1.0.0 · active · published 2026-12-22T23:26:49.975185Z · https://registry.modelcontextprotocol.io/v0.1/servers/io.github.imloveleejoy-code%2Fcs-review-qa/versions/1.0.0
+- Glama: Healthy · ownership verified · uptime 100.0% · TDQS A 4.6/5.0 · https://glama.ai/mcp/connectors/io.github.imloveleejoy-code/cs-review-qa
+- MCPize: https://mcpize.com/mcp/csreviewqa (review_pending)
+- Apify Store (paid checkout): https://apify.com/joyleestudio/cs-review-qa · $0.02 per check · $0.08 per 5-check batch · actor endpoint https://joyleestudio--cs-review-qa.apify.actor/mcp (requires Apify API token)
+- Tagline: Deterministic CS reply & review QA: PII, refund promises, spam signals, refund policy, redaction and tone.
+- Description: Deterministic rule-based QA for small-business customer replies and reviews, for AI agents: pre-send reply audit (PII exposure, unauthorized refund/compensation promises, legal/medical certainty, hostile tone, missing apology / next step / contact), fake and spam review risk signals (0–100) with evidence, refund-eligibility verdict from a store policy JSON, deterministic PII redaction before logs or LLM prompts, and tone / brand / SLA-promise checks. Draft, review and text inputs are never echoed back raw. Compact JSON receipts carry verdict, 0–100 score, rule ids (CR-REPLY, CR-SPAM, CR-REFUND, CR-PII, CR-TONE), engine_version and pricing metadata. Pure Python stdlib, no LLM, no network.
+- Category: commerce · channels: mcpize, direct, apify · schema v1.1 (annotations + outputSchema)
+- Tools:
+  - `audit_cs_reply` — Pre-send audit of a CS reply: PII exposure (masked evidence), unauthorized refund/compensation promises, legal/medical certainty, hostile tone, missing apology / next step / contact. verdict pass | needs_fix, 0–100 score (CR-REPLY-01..05); the draft is never echoed back.
+  - `detect_spam_review` — Spam / fake review risk signals 0–100: shortened links, off-platform contact, promo keywords, rating–text mismatch, near-duplicate text (Jaccard), new account, unverified purchase, competitor mention. verdict likely_genuine | suspicious | likely_spam (CR-SPAM-01..08).
+  - `check_refund_eligibility` — Refund eligibility from a store policy JSON: return window, opened / used, defect path, final sale, restocking fee, auto-refund limit. verdict eligible | partial | ineligible | manual_review (CR-REFUND-01..07).
+  - `redact_pii` — Deterministic PII redaction before logs or LLM prompts: email, phone, Luhn-valid card, national_id, account, order_id, address, ip. label | mask | redacted styles; matched values are never returned (CR-PII-01..03).
+  - `check_tone_brand` — Tone & brand rules: word count, polite vs impolite markers, forbidden / required terms, sign-off, emoji and exclamation limits, numeric response promises vs SLA hours. verdict pass | needs_fix (CR-TONE-01..06).
+- Pricing: 3 free calls / day → $0.02 per call · $0.08 per 5-call CS bundle (3 free calls a day. Need more? Pay per check on Apify Store — $0.02 single · $0.08 per 5-check batch. Billing is handled by Apify.)
+- Verified test metrics: 206/206 server tests passed; 30 rules (CR-REPLY · SPAM · REFUND · PII · TONE); 8 · 14 PII · refund categories; 48 spam ad keywords · 14 link shorteners
+- Known limits:
+  - Rule-based indicators only — not proof of fraud, legal advice or a final decision on a reviewer.
+  - Draft, review and text inputs are never echoed back raw — only character count and a sha256 prefix.
+  - English and Korean rules; other languages return partial coverage rather than an invented verdict.
+  - First call after ~15 min idle can take up to ~50 s. MCPize listing works by direct link while marketplace review is pending.
+- Example call (audit_cs_reply):
+  POST https://cs-review-qa-mcp.onrender.com/mcp
+  {"jsonrpc": "2.0", "id": 1, "method": "tools/call", "params": {"name": "audit_cs_reply", "arguments": {"draft": "Hi John, your email john.doe@example.com and order #12345 were received. We will give you a full refund. Calm down and wait.", "context": "complaint", "lang": "en"}}}
+- Example receipt (trimmed) for audit_cs_reply:
+  {
+    "tool": "audit_cs_reply",
+    "status": "ok",
+    "lang": "en",
+    "rule_ids": [
+      "CR-REPLY-01",
+      "CR-REPLY-02",
+      "CR-REPLY-03",
+      "CR-REPLY-04",
+      "CR-REPLY-05",
+      "CR-REPLY-06"
+    ],
+    "result": {
+      "verdict": "needs_fix",
+      "score": 0,
+      "issue_count": 5,
+      "summary": "needs_fix (score 0/100): 5 issue(s) (high 3, medium 2, low 0).",
+      "pii_count": 2,
+      "missing_elements": [
+        "apology"
+      ],
+      "top_fix": "Remove the value or mask it (use redact_pii); refer to the customer by name or order reference instead.",
+      "issues": [
+        {
+          "rule_id": "CR-REPLY-01",
+          "code": "pii_email",
+          "category": "pii_exposure",
+          "severity": "high",
+          "message": "Personal data in the draft: 1 email address item(s), e.g. j***@e***.com. Do not send customer PII as-is.",
+          "suggestion": "Remove the value or mask it (use redact_pii); refer to the customer by name or order reference instead.",
+          "evidence": "j***@e***.com"
+        },
+        {
+          "rule_id": "CR-REPLY-01",
+          "code": "pii_order_id",
+          "category": "pii_exposure",
+          "severity": "high",
+          "message": "Personal data in the draft: 1 order number item(s), e.g. ***2345. Do not send customer PII as-is.",
+          "suggestion": "Remove the value or mask it (use redact_pii); refer to the customer by name or order reference instead.",
+          "evidence": "***2345"
+        }
+      ],
+      "_more_issues": 3
+    }
+  }
+
+
+### 9. Roblox UGC Policy QA MCP (`roblox-ugc-policy`)
+- Question this server answers: How do I check a Roblox UGC item name, description and attachments before uploading?
+- Landing page: https://mcplix.github.io/tools/roblox-ugc-policy/
+- MCP endpoint: https://roblox-ugc-policy-mcp.onrender.com/mcp
+- Health: https://roblox-ugc-policy-mcp.onrender.com/health
+- Try on hub (drawer deep link): https://mcplix.github.io/#tool=roblox-ugc-policy
+- Connect: https://mcplix.github.io/connect/?tool=roblox-ugc-policy
+- Registry: `io.github.imloveleejoy-code/roblox-ugc-policy` v1.0.0 · active · published 2026-12-22T23:37:36.69376Z · https://registry.modelcontextprotocol.io/v0.1/servers/io.github.imloveleejoy-code%2Froblox-ugc-policy/versions/1.0.0
+- Glama: Healthy · ownership verified · uptime 100.0% · TDQS A 4.5/5.0 · https://glama.ai/mcp/connectors/io.github.imloveleejoy-code/roblox-ugc-policy
+- Tagline: Deterministic Roblox UGC pre-upload policy QA: metadata, attachment names, texture policy, rejection triage and Robux net.
+- Description: Deterministic Roblox UGC moderation and pre-upload policy QA for AI agents and creators, complementing the Roblox GLB Spec QA server: listing metadata audit (120 prohibited IP/brand terms with leetspeak and spaced-letter obfuscation detection, Roblox impersonation, external links, promo wording, length and caps) with a safe suggested title in EN/KO; attachment-name validation against the 8 categories and 14 canonical names; texture metadata policy check (≤2,048 px, square, alpha, format and text/logo flags); rejection triage of technical upload errors vs moderation policy (20 weighted EN/KO signals, 6-step checklist); and Robux net-earnings math with creator share, upload fee, break-even and DevEx USD. Compact JSON receipts carry verdict, 0–100 score, 32 UGC-* rule ids, engine_version and pricing metadata. Text inputs are never echoed back raw. Pure Python stdlib, no LLM, no network.
+- Category: qa-dev · channels: direct · schema v1.1 (annotations + outputSchema)
+- Tools:
+  - `audit_ugc_metadata` — Pre-upload audit of a UGC item name + description: prohibited IP/brand terms, leetspeak and spaced-letter obfuscation, Roblox impersonation, external links and promo wording, plus a safe suggested title in EN/KO.
+  - `validate_attachment_category` — Checks an accessory category and Attachment name against the official Roblox table — 8 categories, 14 canonical names, typos, legacy and rig-only names.
+  - `check_texture_policy` — Texture metadata policy check: ≤2,048 px per side, square, minimum 64 px, alpha thresholds, PNG/JPEG vs TGA/WebP, and text / signature / logo flags. Missing facts return unverified.
+  - `triage_ugc_rejection` — Classifies a rejection message or symptom (EN/KO) as technical_upload, moderation_policy, mixed or unknown with confidence and a 6-step prioritized checklist.
+  - `calc_ugc_robux_net` — Robux net estimate: price × units, creator share, upload fee and publishing advance, break-even units and DevEx USD vs the 30,000 Earned Robux minimum.
+- Pricing: 3 free calls / day → $0.02 per call · $0.08 per 5-call Roblox UGC pre-upload policy bundle (3 free calls a day. Paid per-check checkout for this tool is coming soon.)
+- Verified test metrics: 224/224 server tests passed; 32 UGC-* rule ids; 120 · 14 IP/brand terms · canonical attachment names; 20 rejection signals (11 technical · 9 moderation)
+- Known limits:
+  - Rule-based policy signals only — not legal advice and not an official Roblox moderation decision. Verify against the current Marketplace policy and Creator Hub before uploading or pricing.
+  - Obfuscation detection is heuristic (leetspeak and spaced letters are normalized); unusual substitutions or homoglyphs can be missed. Texture checks are metadata-only and cannot read pixels — missing facts return unverified.
+  - Roblox fees, revenue share and DevEx rates change (upload fee 80 Robux, DevEx $0.0038, 30,000 Earned Robux minimum as of 2026-12-22). calc_ugc_robux_net is an estimate, not financial advice.
+  - First call after ~15 min idle can take up to ~50 s. Not affiliated with or endorsed by Roblox Corporation.
+- Example call (audit_ugc_metadata):
+  POST https://roblox-ugc-policy-mcp.onrender.com/mcp
+  {"jsonrpc": "2.0", "id": 1, "method": "tools/call", "params": {"name": "audit_ugc_metadata", "arguments": {"name": "Naruto Ninja Headband", "description": "Free Robux! join discord.gg/abc — @myhandle", "item_category": "Hat", "lang": "en"}}}
+- Example receipt (trimmed) for audit_ugc_metadata:
+  {
+    "tool": "audit_ugc_metadata",
+    "status": "ok",
+    "rule_ids": [
+      "UGC-META-01",
+      "UGC-META-02",
+      "UGC-META-03",
+      "UGC-META-04",
+      "UGC-META-05",
+      "UGC-META-06",
+      "UGC-META-07",
+      "UGC-META-08",
+      "UGC-META-09"
+    ],
+    "result": {
+      "verdict": "needs_fix",
+      "score": 0,
+      "issue_count": 4,
+      "summary": "needs_fix (score 0/100): 4 issue(s) (high 3, medium 1, low 0).",
+      "suggested_title": {
+        "en": "Ninja Headband — Original Design",
+        "ko": "스트럭처드 브림 햇 — 오리지널 디자인"
+      },
+      "top_fix": "Remove the brand/IP reference and describe the item by shape, material and color (see suggested_title).",
+      "issues": [
+        {
+          "rule_id": "UGC-META-01",
+          "code": "ip_term",
+          "category": "ip_brand",
+          "severity": "high",
+          "message": "IP/brand term 'Naruto' found in the name. Copyrighted characters and brands trigger moderation and IP takedowns.",
+          "suggestion": "Remove the brand/IP reference and describe the item by shape, material and color (see suggested_title).",
+          "evidence": "Naruto",
+          "field": "name"
+        },
+        {
+          "rule_id": "UGC-META-04",
+          "code": "external_url",
+          "category": "external_contact",
+          "severity": "high",
+          "message": "External link 'discord.gg/abc' in the description. Off-platform links in item listings are not allowed.",
+          "suggestion": "Remove links, emails, @handles and off-platform contact wording from the listing.",
+          "evidence": "discord.gg/abc",
+          "field": "description"
+        }
+      ],
+      "_more_issues": 2,
+      "metrics": {
+        "name_chars": 21,
+        "description_chars": 43,
+        "url_count": 1,
+        "handle_count": 1,
+        "email_count": 0,
+        "emoji_count": 0,
+        "special_char_ratio": 0.11,
+        "caps_word_count": 0,
+        "brand_hits": 1,
+        "obfuscated_hits": 0,
+        "promo_hits": 1,
+        "item_category": "Hat"
+      }
+    }
+  }
+
+
+### 10. Grain by Joy Woodworking MCP (`grain-woodworking`)
+- Question this server answers: How do I convert wood lengths, board feet, screw sizes and sandpaper grit?
+- Landing page: https://mcplix.github.io/tools/grain-woodworking/
+- MCP endpoint: https://grain-woodworking-mcp.onrender.com/mcp
+- Health: https://grain-woodworking-mcp.onrender.com/health
+- Try on hub (drawer deep link): https://mcplix.github.io/#tool=grain-woodworking
+- Connect: https://mcplix.github.io/connect/?tool=grain-woodworking
+- Registry: `io.github.imloveleejoy-code/grain-woodworking` v1.0.0 · active · published 2026-12-22T23:37:36.847631Z · https://registry.modelcontextprotocol.io/v0.1/servers/io.github.imloveleejoy-code%2Fgrain-woodworking/versions/1.0.0
+- Glama: Healthy · ownership verified · uptime 100.0% · TDQS A 4.6/5.0 · https://glama.ai/mcp/connectors/io.github.imloveleejoy-code/grain-woodworking
+- Tagline: Deterministic woodworking calculator: lumber sizes, board feet, wood glossary, screw/pilot sizes and sandpaper grit.
+- Description: Deterministic woodworking calculator for AI agents wrapping the Grain by Joy v2 engine (engine.py 2.0.0): mm ↔ cm ↔ m ↔ inch ↔ fractional inch (1/16 · 1/32 · 1/64) ↔ ft+in with rounding error in mm; board feet BF = t × w × L ÷ 12 × qty × (1 + waste%) with m³, Korean 재(사이), waste 0/10/15/20 % and USD cost; lumber lookup across 17 dimensional sizes, 5 plywood thicknesses, 8 panel grades, 2 sheet sizes and 18 Korean field terms (다루끼, 투바이, 오비끼 …) with live Home Depot / Lowe's search URLs; a 60-term woodworking glossary in US / UK / Korean standard / Korean field slang / Japanese / German; and fastener M3–M12 ↔ US UNC with tap drills, wood-screw pilot holes and FEPA-P ↔ CAMI ↔ JIS ↔ micron grit tables for P40–P2000. Every number carries a WG-* rule id and the engine version. Pure Python stdlib, no LLM, no network.
+- Category: woodworking · channels: direct · schema v1.1 (annotations + outputSchema)
+- Tools:
+  - `convert_wood_length` — mm ↔ cm ↔ m ↔ decimal inch ↔ fractional inch (1/16 · 1/32 · 1/64) ↔ ft+in — parses 2 3/8, 8' 4 1/2", 600mm — with rounding error in mm and all three denominators.
+  - `calc_board_feet` — Board feet BF = t × w × L ÷ 12 × qty × (1 + waste%) with m³, Korean 재(사이), waste 0/10/15/20 %, optional $/BF cost and 평 ↔ m² ↔ ft² area mode.
+  - `lookup_lumber_size` — Lumber lookup: 17 dimensional sizes (2×4 actual 1-1/2 × 3-1/2 in.), 5 plywood thicknesses, 8 grades, 2 sheet sizes and 18 Korean field terms → nearest US product + live Home Depot / Lowe's search URLs.
+  - `lookup_wood_term` — 60-term woodworking glossary with US / UK / Korean standard / Korean field slang / Japanese / German columns in 5 categories; query any column (chisel, 대패, Hobel, のみ).
+  - `convert_hardware_grit` — M3–M12 ↔ US UNC fasteners with tap drills and wood-screw pilot holes (#4–#14), plus P40–P2000 sandpaper grit ↔ CAMI / JIS / micron with nearest-row and ambiguity flags.
+- Pricing: 3 free calls / day → $0.02 per call · $0.08 per 5-call woodworking bundle (3 free calls a day. Paid per-check checkout for this tool is coming soon.)
+- Verified test metrics: 164/164 server tests passed (incl. 19/19 engine); 60 woodworking terms × 6 language columns; 17 · 18 lumber sizes · Korean field terms; 9 · 20 fastener pairs · grit rows
+- Known limits:
+  - Woodworking reference only — not a substitute for measuring your actual stock. Dimensional lumber values are standard NIST PS 20 / SFPA table sizes and plywood varies by mill, moisture and panel.
+  - Korean field names (다루끼, 투바이, 오비끼 …) are slang; the lookup gives the nearest US product and a live store search URL — not an equivalence guarantee and not a price.
+  - No stored store prices — Home Depot / Lowe's links are live search URLs built from the stored phrase; confirm price, stock and local size at the store.
+  - First call after ~15 min idle can take up to ~50 s.
+- Example call (calc_board_feet):
+  POST https://grain-woodworking-mcp.onrender.com/mcp
+  {"jsonrpc": "2.0", "id": 1, "method": "tools/call", "params": {"name": "calc_board_feet", "arguments": {"nominal": "2×4", "length_ft": 8, "qty": 10, "waste_pct": 10, "price_per_bf": 5}}}
+- Example receipt (trimmed) for calc_board_feet:
+  {
+    "tool": "calc_board_feet",
+    "status": "ok",
+    "engine_version": "2.0.0",
+    "input": {
+      "mode": "board_foot",
+      "nominal": "2×4",
+      "thickness_in": 1.5,
+      "width_in": 3.5,
+      "length_ft": 8.0,
+      "qty": 10,
+      "waste_pct": 10,
+      "price_per_bf": 5.0,
+      "lang": "en",
+      "strict": false
+    },
+    "result": {
+      "mode": "board_foot",
+      "dimensions": {
+        "thickness_in": 1.5,
+        "width_in": 3.5,
+        "length_ft": 8.0,
+        "thickness_fraction": "1 1/2\"",
+        "width_fraction": "3 1/2\"",
+        "nominal": "2×4",
+        "source": "nominal_table"
+      },
+      "qty": 10,
+      "waste_pct": 10,
+      "price_per_bf": 5.0,
+      "bf_each": 3.5,
+      "bf_net": 35.0,
+      "bf_total": 38.5,
+      "m3": 0.09084988,
+      "jae": 27.2154,
+      "cost": 192.5,
+      "currency": "USD",
+      "display": "1 1/2\" × 3 1/2\" in. × 8 ft × 10 pcs + 10% waste = 38.5 BF (0.0908499 m³ · 27.2154 jae) · $192.50",
+      "formula": "1.5 x 3.5 x 8 / 12 = 3.5000 BF per board; x 10 = 35.0000 BF; x (1 + 10/100) = 38.5000 BF; x 0.002359737216 = 0.09084988 m³; / 0.00333817524 = 27.2154 재; cost = 38.5000 x $5 = $192.50",
+      "rule_ids": null
+    },
+    "rule_ids": [
+      "WG-BF-01",
+      "WG-BF-02",
+      "WG-LUMBER-01"
+    ],
+    "warnings": [
+      "Nominal 2×4 uses dry dressed (S4S) table values 1-1/2 × 3-1/2 in. (38 × 89 mm); actual boards vary — measure your stock before cutting.",
+      "Includes a 10% waste allowance; bf_net is the amount without waste."
+    ]
+  }
+
+
+### 11. Review Collector Guard MCP (`review-collector-guard`)
+- Question this server answers: How do I check a review-request or review-incentive message and plan a compliant sequence?
+- Landing page: https://mcplix.github.io/tools/review-collector-guard/
+- MCP endpoint: https://review-collector-guard-mcp.onrender.com/mcp
+- Health: https://review-collector-guard-mcp.onrender.com/health
+- Try on hub (drawer deep link): https://mcplix.github.io/#tool=review-collector-guard
+- Connect: https://mcplix.github.io/connect/?tool=review-collector-guard
+- Registry: `io.github.imloveleejoy-code/review-collector-guard` v1.0.0 · active · published 2026-12-24T23:14:41.491646Z · https://registry.modelcontextprotocol.io/v0.1/servers/io.github.imloveleejoy-code%2Freview-collector-guard/versions/1.0.0
+- Glama: auto-import pending (published to the Official MCP Registry; no Glama test or TDQS yet) · https://glama.ai/mcp/connectors/io.github.imloveleejoy-code/review-collector-guard
+- Tagline: Deterministic review-request compliance: 16-rule RC gate, legal sequence planner, EN/KO templates and happy-moment send-time score.
+- Description: Deterministic, rule-based compliance toolkit for review requests and review incentives, built for local businesses and AI agents: (1) check_incentive_compliance wraps the RC-001..RC-016 engine over a 4-mode x 5-channel matrix (own_site, google, yelp, amazon, shop_app) — sentiment-conditioned rewards, implied positive wording, missing disclosure badge, selective solicitation / review gating, rewards for editing or removing reviews, fake/guaranteed reviews, in-store pressure, undisclosed insiders, Korean economic disclosure, quiet hours, the 30-day 4-message frequency cap and missing opt-out — returning verdict (block / needs_fix / unverified / allow_with_disclosure / allow), a safe rewrite and required badge text in EN/KO; (2) plan_review_sequence turns an order or visit event into a legal multi-touch sequence (delay table, local 10:00-19:30 window, quiet hours 20:00-09:00, reminders T+24h / T+72h / T+7d, stop rules) with channel reward locks applied automatically; (3) get_legal_templates returns copy-paste EN/KO templates for cafe, local_service, ecommerce, salon and digital x own_site, google, yelp, amazon and shop_app with the mandatory disclosure badge and do-not-say examples (every template passes the RC engine); (4) score_send_timing scores the best send time with a 30-day 4-message frequency-cap hold. Every receipt carries receipt_hash, legal_disclaimer {en, ko} and honest_limits {en, ko}; message text and intake URLs are never echoed back. Pure Python stdlib, no LLM, no network, 3 free calls a day, no paid plans. Rule-based reference only — not legal advice.
+- Category: commerce · channels: direct · schema v1.1 (annotations + outputSchema)
+- Tools:
+  - `check_incentive_compliance` — Compliance gate for a review-reward message: 16-rule RC-001..RC-016 engine over the 4-mode x 5-channel matrix — verdict, violations with legal basis, safe rewrite, required badge text in EN/KO.
+  - `plan_review_sequence` — Order/visit event → legal multi-touch review sequence: delay table, local 10:00-19:30 window, quiet hours, reminders T+24h/72h/7d, stop rules, automatic channel reward locks (EN/KO).
+  - `get_legal_templates` — Industry (cafe / local_service / ecommerce / salon / digital) x channel (own_site / google / yelp / amazon / shop_app) x EN/KO copy-paste legal templates + required disclosure badge; yelp/amazon return do-not-send notices.
+  - `score_send_timing` — Happy-moment send-time score: deterministic delay table, 10:00-19:30 window, quiet hours 20:00-09:00 (TCPA/UX) and 30-day 4-message frequency-cap hold, with a localized explain.
+- Pricing: 3 free calls / day per client key (UTC) · no auth, no API key · free only (no paid plans, no checkout links) (This server is free: no paid plans and no checkout links. The quota of 3 calls resets at UTC midnight.)
+- Verified test metrics: 165/165 server tests passed; 16 RC-* rule ids (RC-001..RC-016); 20 matrix cells (4 modes x 5 channels); 600 template x engine compliance checks
+- Known limits:
+  - Rule-based reference flags only — not legal advice and not a platform ruling. Apply current FTC/state law and platform policies before sending.
+  - Unknown facts (audience segment, all_buyers, insider relationship) stay 'unverified' instead of being assumed; the compliance engine checks the text and facts you supply, not what is actually sent.
+  - Free quota: 3 tool calls per client key per UTC day (X-Client-Key header, else first X-Forwarded-For IP, else socket IP); 4th call returns HTTP 429 (-32030). No auth, no paid plans.
+  - First call after ~15 min idle can take up to ~50 s. Direct MCP endpoint only (no MCPize listing yet).
+- Example call (check_incentive_compliance):
+  POST https://review-collector-guard-mcp.onrender.com/mcp
+  {"jsonrpc": "2.0", "id": 1, "method": "tools/call", "params": {"name": "check_incentive_compliance", "arguments": {"platform": "own_site", "target": "own_store_review", "jurisdiction": "US", "incentive": {"mode": "neutral_store_discount", "percent": 10, "condition": "review"}, "message": {"channel": "email", "locale": "ko", "text": "5점 주시면 다음 구매 10% 할인해 드려요! · 수신거부"}, "disclosure": {"badge_required": true, "badge_included": false, "badge_text": ""}}}}
+- Example receipt (trimmed) for check_incentive_compliance:
+  {
+    "tool": "check_incentive_compliance",
+    "status": "ok",
+    "service_version": "1.0.0",
+    "rules_version": "1.0.0",
+    "verdict": "block",
+    "compliant": false,
+    "input_summary": {
+      "platform": "own_site",
+      "target": "own_store_review",
+      "jurisdiction": "US",
+      "locale": "ko",
+      "message_channel": "email",
+      "incentive_mode": "neutral_store_discount",
+      "incentive_percent": "10",
+      "incentive_condition": "review",
+      "matrix_decision": "allow",
+      "message_text_length": 32,
+      "message_text_sha256_prefix": "dc542aeae95b"
+    },
+    "violations": [
+      {
+        "id": "RC-001",
+        "code": "SENTIMENT_CONDITIONED_INCENTIVE",
+        "severity": "block",
+        "basis": "16 CFR 465.4 — Buying positive or negative consumer reviews",
+        "summary_en": "The message asks for a specific star rating together with a reward."
+      },
+      {
+        "id": "RC-002",
+        "code": "IMPLIED_POSITIVE_WORDING",
+        "severity": "block",
+        "basis": "16 CFR 465.4; FTC Consumer Reviews and Testimonials Rule Q&A (implied conditions)",
+        "summary_en": "Implied positive wording detected — ask for an honest review with no sentiment."
+      },
+      {
+        "id": "RC-003",
+        "code": "INCENTIVE_NOT_DISCLOSED",
+        "severity": "block",
+        "basis": "16 CFR 255.5 — Disclosure of material connections (Endorsement Guides)",
+        "summary_en": "A reward is offered but the disclosure badge is not included (badge_included is not true)."
+      }
+    ],
+    "required_badge_text": {
+      "en": "This reviewer received a 10% discount on their next order for sharing an honest review (any star rating).",
+      "ko": "이 후기 작성자는 솔직한 후기에 대해 다음 구매 10% 할인을 받았습니다 (별점과 무관)."
+    },
+    "request_footer_text": {
+      "en": "You'll receive a 10% discount on your next order for sharing an honest review — any star rating counts.",
+      "ko": "솔직한 후기를 남겨주시면 다음 구매에 쓸 10% 할인을 드려요 (별점과 무관)."
+    },
+    "badge_required": true,
+    "badge_included": false,
+    "badge_satisfied": false,
+    "safe_rewrite": {
+      "based_on": "RC-001",
+      "en": "Share an honest review — any star rating is welcome — and get 10% off your next order. The reward is the same for every rating.",
+      "ko": "솔직한 후기를 남겨주시면 다음 구매에 쓸 10% 할인을 드려요 (어떤 별점이든 같은 혜택)."
+    },
+    "summary": "block — 3건 적발 (RC-001, RC-002, RC-003)",
+    "receipt_hash": "d9567d62f32665bd3b819795079696acc553912ee2a250700cf7aa64eee97b7a",
+    "legal_disclaimer": {
+      "en": "Rule-based flags only — not legal advice. Apply local law and platform updates.",
+      "ko": "규칙 기반 판정일 뿐 법률 자문이 아닙니다. 현지 법령과 플랫폼의 최신 정책을 확인하세요."
+    }
+  }
+
+## Client connection notes (verified from provider docs on 2026-12-24)
+- Claude (claude.ai, Free included): Settings → Connectors → Add custom connector → paste URL. Free accounts are limited to one custom connector.
+- Claude Code: `claude mcp add --transport http mcplix-<id> <url>`.
+- ChatGPT: custom MCP servers are plan-dependent (Business/Enterprise/Edu full MCP; Pro read/fetch; Free/Go/Plus not documented). A MCPLIX plugin for the ChatGPT plugin directory is in preparation.
+- Gemini app: Settings → Connected apps → Custom app → MCP URL. Requirements: US, 18+, personal Google account, English, Gemini Apps Activity ON, web only.
+- Gemini CLI: `gemini extensions install https://github.com/imloveleejoy-code/mcplix-gemini-extension` (11 servers, one command).
+- Grok: Settings → Connectors → New Connector → Custom → MCP URL.
+- Cursor: Settings → MCP → Add new MCP server (type http) or ~/.cursor/mcp.json `{"mcpServers":{"<name>":{"url":"<url>"}}}`.
+- Windsurf: ~/.codeium/windsurf/mcp_config.json `{"mcpServers":{"<name>":{"serverUrl":"<url>"}}}`.
+- CORS: 4 of 11 servers send `Access-Control-Allow-Origin: *` (roblox-glb-spec-qa, web-seo-a11y, youtube-hook-analyzer, review-collector-guard) and can be called directly from a browser page. The other 7 work in all MCP clients (CORS does not apply there).
+
+## Honest status
+- Official MCP Registry: 11/11 active, v1.0.0, isLatest true.
+- Glama: 10 of 11 Healthy, ownership verified via GitHub, uptime 100.0%, TDQS grade A (3.9–4.6 / 5.0); 1 auto-import pending (review-collector-guard).
+- MCPize: 5 live (3 listed, 2 in review by direct link); Free plan 5-server cap reached.
+- Apify Store: 4 tools live with pay-per-check checkout ($0.02 single · $0.08 per 5-check batch).
+- 0 external users yet; no user counts, reviews or revenue are claimed. Free tier: 3 calls a day on every tool.
+

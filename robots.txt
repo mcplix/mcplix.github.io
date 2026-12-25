@@ -1,0 +1,8 @@
+# MCPLIX Tool Hub — all crawlers welcome (including AI agents)
+User-agent: *
+Allow: /
+
+# Machine-readable catalog for AI agents
+# https://mcplix.github.io/llms.txt
+
+Sitemap: https://mcplix.github.io/sitemap.xml
