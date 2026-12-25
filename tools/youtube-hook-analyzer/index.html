@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>How to get a YouTube transcript and analyze the first 3-second hook — MCPLIX</title>
+  <meta name="description" content="Fetch a deduped transcript and a deterministic first-3-second hook analysis: exact hook_3s / hook_10s, EN/KO pattern tags, 0–100 hook_score — free MCP server, no API key.">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#141236">
+  <link rel="canonical" href="https://mcplix.github.io/tools/youtube-hook-analyzer/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="MCPLIX Tool Hub">
+  <meta property="og:title" content="How to get a YouTube transcript and analyze the first 3-second hook">
+  <meta property="og:description" content="Fetch a deduped transcript and a deterministic first-3-second hook analysis: exact hook_3s / hook_10s, EN/KO pattern tags, 0–100 hook_score — free MCP server, no API key.">
+  <meta property="og:url" content="https://mcplix.github.io/tools/youtube-hook-analyzer/">
+  <meta property="og:image" content="https://mcplix.github.io/assets/brand/og-image-mcplix.png?v=20261223b">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="../../assets/brand/favicon.svg">
+  <link rel="icon" href="../../assets/brand/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="../../assets/brand/apple-touch-icon.png">
+  <link rel="preload" href="../../assets/fonts/Inter-Variable.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="../../assets/fonts/Silkscreen-Bold.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="../../assets/styles.css">
+  <link rel="stylesheet" href="../../assets/subpage.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "YouTube & Shorts Hook Analyzer",
+  "alternateName": "YouTube Hook Analyzer",
+  "description": "Takes any YouTube URL (watch, youtu.be, shorts, live, embed, mobile or an 11-char ID) and returns a deduped transcript plus deterministic hook analysis: exact hook_3s / hook_10s text, EN/KO pattern tags, a 0–100 hook_score, slow-intro detection and grounded notes. Two fetchers with automatic fallback, structured error ",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any (remote MCP server over Streamable HTTP)",
+  "softwareVersion": "1.1",
+  "url": "https://mcplix.github.io/tools/youtube-hook-analyzer/",
+  "sameAs": [
+    "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.imloveleejoy-code%2Fyoutube-transcript-hook/versions/1.0.0",
+    "https://glama.ai/mcp/connectors/io.github.imloveleejoy-code/youtube-transcript-hook"
+  ],
+  "provider": {
+    "@type": "Organization",
+    "name": "MCPLIX",
+    "url": "https://mcplix.github.io/"
+  },
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD",
+    "description": "3 free calls per day; after that 3 free single calls / day → $0.02 per video · $0.08 per 5-video batch ($0.016 each)"
+  },
+  "featureList": [
+    "extract_transcript_hook",
+    "extract_transcript_batch"
+  ],
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "MCPLIX Tool Hub",
+    "url": "https://mcplix.github.io/"
+  }
+}
+  </script>
+</head>
+<body class="sub-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header sub-header" id="top">
+    <div class="container header-inner">
+      <a class="brand" href="../../" aria-label="MCPLIX Tool Hub — home">
+        <img class="brand-mark" src="../../assets/brand/mcplix-mark.svg" width="34" height="34" alt="">
+        <span class="brand-name">MCPLIX</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="../../#tools">Tools</a>
+        <a href="../../#audit">Free audit</a>
+        <a href="../../connect/">30-sec connect</a>
+        <a href="../../#distribution">Distribution</a>
+        <a href="../../#pricing">Pricing</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="sub-main">
+    <section class="sub-hero">
+      <div class="container">
+        <p class="sub-crumbs"><a href="../../">MCPLIX Tool Hub</a> <span aria-hidden="true">/</span> <a href="../../#tools">Tools</a> <span aria-hidden="true">/</span> YouTube &amp; Shorts Hook Analyzer</p>
+        <p class="sub-eyebrow"><span class="pulse-dot" aria-hidden="true"></span> FREE · 3 CALLS A DAY · MCP SERVER · NO API KEY</p>
+        <h1 class="sub-title">How do I get a YouTube or Shorts transcript and analyze the first 3-second hook?</h1>
+        <ul class="sub-meta" role="list">
+          <li><b>Official MCP Registry</b> Active · v1.0.0</li>
+          <li><b>Glama</b> Healthy · TDQS A 4.0/5.0</li>
+          <li><b>Endpoint</b> youtube-transcript-hook-mcp.onrender.com/mcp</li>
+          <li><b>Auth</b> none</li>
+        </ul>
+        <ul class="tool-facts" role="list">
+          <li><b>2</b><span>tools in this server</span></li>
+          <li><b>3</b><span>free calls per day</span></li>
+          <li><b>4.0</b><span>Glama TDQS A / 5.0</span></li>
+          <li><b>v1.1</b><span>MCP schema · annotations</span></li>
+        </ul>
+        <div class="tool-cta-row">
+          <a class="btn btn-primary" href="../../#tool=youtube-hook-analyzer">Open YouTube Hook Analyzer on the hub →</a>
+          <a class="btn btn-ghost" href="../../connect/?tool=youtube-hook-analyzer">Connect in 30 seconds</a>
+          <a class="btn btn-ghost" href="../../#audit">Try the free browser audit</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="sub-section">
+      <div class="container">
+        <div class="tool-answer">
+          <p class="sub-p">Send any YouTube URL (watch, youtu.be, /shorts/, /live/, embed, m.youtube or an 11-character ID) to <code>extract_transcript_hook</code> on the YouTube &amp; Shorts Hook Analyzer MCP server (<code>https://youtube-transcript-hook-mcp.onrender.com/mcp</code>). It returns a deduped, punctuation-normalized transcript plus a deterministic hook block: exact <code>hook_3s</code> and <code>hook_10s</code> text, EN/KO pattern tags from an 11-tag list, a 0–100 <code>hook_score</code>, <code>slow_intro_detected</code> and 1–2 grounded notes.</p>
+          <p class="sub-p">The hook score is a transparent rubric: trigger words (0–45), brevity of the first 3 seconds (0–25), clarity (0–30) minus filler penalties. Two transcript engines with automatic fallback (youtube-transcript-api → stdlib InnerTube + timedtext) keep it working; <code>extract_transcript_batch</code> takes up to 5 URLs with per-URL status and error codes so one bad URL never fails the batch.</p>
+          <p class="sub-p">No LLM, no paid API, no cookies; 230 hermetic tests. 3 free calls a day. One honest limit: YouTube throttles shared cloud IP addresses, and the server then returns a structured <code>error_code: rate_limited</code> instead of guessing.</p>
+        </div>
+        <div class="ko-summary" lang="ko">
+          <h3>한국어 요약</h3>
+          <p>유튜브 영상·쇼츠 URL을 넣으면 중복 제거된 자막과 함께 첫 3초·10초 훅 텍스트, 영·한 패턴 태그, 0–100 훅 점수, 느린 도입부 감지, 근거 있는 코멘트를 JSON으로 돌려줍니다. LLM·유료 API·쿠키 없이 동작하며 최대 5개 URL 배치도 지원합니다. YouTube가 공유 클라우드 IP를 제한하면 추측 대신 error_code: rate_limited를 반환합니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="sub-section" id="checks">
+      <div class="container">
+        <div class="sub-section-head">
+          <p class="eyebrow">WHAT IT CHECKS</p>
+          <h2 class="sub-h2">What does the YouTube hook analyzer return?</h2>
+          <p class="sub-p">One receipt contains video metadata, the hook block, transcript stats and the transcript itself:</p>
+        </div>
+        <ul class="tool-fn-list">
+          <li class="tool-fn"><code class="tool-fn-name">extract_transcript_hook</code><p class="tool-fn-desc">One video → deduped transcript, hook_3s / hook_10s, pattern tags, 0–100 hook score (free daily taste).</p></li>
+          <li class="tool-fn"><code class="tool-fn-name">extract_transcript_batch</code><p class="tool-fn-desc">Up to 5 URLs in one call with per-URL results and error codes; partial failures stay isolated.</p></li>
+        </ul>
+        <p class="sub-note">Server: <strong>YouTube &amp; Shorts Hook Analyzer</strong> · endpoint <code class="inline-code">https://youtube-transcript-hook-mcp.onrender.com/mcp</code> · health <code class="inline-code">https://youtube-transcript-hook-mcp.onrender.com/health</code> · schema v1.1 with tool annotations and outputSchema · <a href="https://registry.modelcontextprotocol.io/v0.1/servers/io.github.imloveleejoy-code%2Fyoutube-transcript-hook/versions/1.0.0" target="_blank" rel="noopener noreferrer">Official MCP Registry record</a> · <a href="https://glama.ai/mcp/connectors/io.github.imloveleejoy-code/youtube-transcript-hook" target="_blank" rel="noopener noreferrer">Glama connector</a></p>
+      </div>
+    </section>
+
+    <section class="sub-section" id="receipt">
+      <div class="container">
+        <div class="sub-section-head">
+          <p class="eyebrow">THE RECEIPT</p>
+          <h2 class="sub-h2">What does the JSON receipt for YouTube Hook Analyzer look like?</h2>
+          <p class="sub-p">Every MCPLIX tool returns the same shape: one JSON receipt in <code class="inline-code">content[0].text</code> (and <code class="inline-code">structuredContent</code>) with a verdict or status, a 0–100 score where applicable, issues with exact evidence, and an explicit list of what could not be verified.</p>
+        </div>
+        <div class="sub-grid sub-grid-2" style="align-items:start">
+          <div>
+            <h3 class="sub-h3">Request — <code class="inline-code">extract_transcript_hook</code></h3>
+            <div class="codeblock" data-codeblock>
+              <div class="codeblock-head"><span class="codeblock-label">JSON-RPC 2.0 · tools/call</span><button type="button" class="copy-btn" data-copy-block>Copy</button></div>
+              <pre><code>{
+  &quot;jsonrpc&quot;: &quot;2.0&quot;,
+  &quot;id&quot;: 1,
+  &quot;method&quot;: &quot;tools/call&quot;,
+  &quot;params&quot;: {
+    &quot;name&quot;: &quot;extract_transcript_hook&quot;,
+    &quot;arguments&quot;: {
+      &quot;url&quot;: &quot;https://www.youtube.com/watch?v=dQw4w9WgXcQ&quot;,
+      &quot;lang&quot;: &quot;auto&quot;,
+      &quot;include_segments&quot;: false
+    }
+  }
+}</code></pre>
+            </div>
+            <p class="sample-caption">Documented example receipt from the server README (same shape as live extract_transcript_hook responses).</p>
+          </div>
+          <div>
+            <h3 class="sub-h3">Response — trimmed receipt</h3>
+            <div class="codeblock receipt-sample" data-codeblock>
+              <div class="codeblock-head"><span class="codeblock-label">response · JSON receipt (trimmed)</span><button type="button" class="copy-btn" data-copy-block>Copy</button></div>
+              <pre><code>{
+  &quot;tool&quot;: &quot;extract_transcript_hook&quot;,
+  &quot;status&quot;: &quot;ok&quot;,
+  &quot;error_code&quot;: null,
+  &quot;video&quot;: {
+    &quot;id&quot;: &quot;dQw4w9WgXcQ&quot;,
+    &quot;url&quot;: &quot;https://www.youtube.com/watch?v=dQw4w9WgXcQ&quot;,
+    &quot;is_short&quot;: false,
+    &quot;title&quot;: &quot;…&quot;,
+    &quot;channel&quot;: &quot;…&quot;,
+    &quot;duration_sec&quot;: 211.3,
+    &quot;language_used&quot;: &quot;en&quot;,
+    &quot;is_auto_generated&quot;: false
+  },
+  &quot;hook&quot;: {
+    &quot;hook_3s&quot;: &quot;…&quot;,
+    &quot;hook_10s&quot;: &quot;…&quot;,
+    &quot;patterns&quot;: [
+      &quot;question&quot;,
+      &quot;curiosity_gap&quot;
+    ],
+    &quot;hook_score&quot;: 89,
+    &quot;slow_intro_detected&quot;: false,
+    &quot;hook_notes&quot;: [
+      &quot;…&quot;
+    ]
+  },
+  &quot;stats&quot;: {
+    &quot;word_count&quot;: 360,
+    &quot;char_count&quot;: 1812,
+    &quot;segment_count&quot;: 59,
+    &quot;raw_segment_count&quot;: 61,
+    &quot;dedup_removed&quot;: 7,
+    &quot;words_per_minute&quot;: 102.2,
+    &quot;estimated_read_sec&quot;: 108.0
+  },
+  &quot;transcript&quot;: {
+    &quot;full_text&quot;: &quot;…&quot;,
+    &quot;segments&quot;: [],
+    &quot;truncated&quot;: false
+  }
+}</code></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sub-section" id="call">
+      <div class="container">
+        <div class="sub-section-head">
+          <p class="eyebrow">HOW TO CALL IT</p>
+          <h2 class="sub-h2">How do I call YouTube Hook Analyzer from my AI or from a terminal?</h2>
+          <p class="sub-p">Two ways, same server: add the MCP URL to your AI client, or send one JSON-RPC POST yourself. No signup, no API key, no session.</p>
+        </div>
+        <div class="sub-grid sub-grid-2" style="align-items:start">
+          <div class="sub-card">
+            <h3 class="sub-h3">1 · In your AI client (30 seconds)</h3>
+            <ol class="sub-steps">
+              <li>Add a custom connector / MCP server with this URL: <code class="inline-code">https://youtube-transcript-hook-mcp.onrender.com/mcp</code></li>
+              <li><strong>Claude</strong> (Free plan included, 1 custom connector): Settings → Connectors → Add custom connector.</li>
+              <li><strong>Gemini app</strong> (US · 18+ · personal Google account): Settings → Connected apps → Custom app.</li>
+              <li><strong>Grok</strong>: Settings → Connectors → New Connector → Custom. <strong>Cursor</strong>: Settings → MCP → Add new MCP server (type http).</li>
+              <li><strong>Gemini CLI</strong>: one command installs all 11 MCPLIX servers — <a href="https://github.com/imloveleejoy-code/mcplix-gemini-extension" target="_blank" rel="noopener noreferrer">mcplix-gemini-extension</a>.</li>
+            </ol>
+            <p class="sub-note"><a href="../../connect/?tool=youtube-hook-analyzer">Full client-by-client steps →</a></p>
+          </div>
+          <div class="sub-card">
+            <h3 class="sub-h3">2 · From a terminal (curl)</h3>
+            <div class="codeblock" data-codeblock>
+              <div class="codeblock-head"><span class="codeblock-label">bash · tools/call</span><button type="button" class="copy-btn" data-copy-block>Copy</button></div>
+              <pre><code>curl -sS https://youtube-transcript-hook-mcp.onrender.com/mcp \
+  -H &#x27;Content-Type: application/json&#x27; \
+  -d &#x27;{&quot;jsonrpc&quot;: &quot;2.0&quot;, &quot;id&quot;: 1, &quot;method&quot;: &quot;tools/call&quot;, &quot;params&quot;: {&quot;name&quot;: &quot;extract_transcript_hook&quot;, &quot;arguments&quot;: {&quot;url&quot;: &quot;https://www.youtube.com/watch?v=dQw4w9WgXcQ&quot;, &quot;lang&quot;: &quot;auto&quot;, &quot;include_segments&quot;: false}}}&#x27;</code></pre>
+            </div>
+            <p class="sub-note">This server sends <code class="inline-code">Access-Control-Allow-Origin: *</code>, so the free <a href="../../#audit">browser audit card</a> can call it directly from a web page.</p>
+          </div>
+        </div>
+        <div class="codeblock" data-codeblock style="margin-top:16px">
+          <div class="codeblock-head"><span class="codeblock-label">standard mcpServers config</span><button type="button" class="copy-btn" data-copy-block>Copy</button></div>
+          <pre><code id="mcplix-config">{
+  "mcpServers": {
+    "mcplix-youtube-hook-analyzer": {
+      "type": "streamable-http",
+      "url": "https://youtube-transcript-hook-mcp.onrender.com/mcp"
+    }
+  }
+}</code></pre>
+        </div>
+        <p class="sub-note">Generic config — not a per-client certification. First call after ~15 minutes idle can take up to ~50 seconds while the free Render instance wakes.</p>
+      </div>
+    </section>
+
+    <section class="sub-section" id="limits">
+      <div class="container">
+        <div class="sub-grid sub-grid-2" style="align-items:start">
+          <div class="sub-card">
+            <p class="eyebrow">HONEST LIMITS</p>
+            <h2 class="sub-h2">What can't YouTube Hook Analyzer verify?</h2>
+            <p class="sub-p">YouTube throttles shared cloud IPs: on Render the endpoint has returned error_code: rate_limited instead of guessing. Public videos with captions only; hook scoring is a deterministic heuristic rubric, not semantic understanding; transcripts are not translated.</p>
+            <ul class="sub-list">
+            <li>YouTube throttles shared cloud IPs: the endpoint returns a structured error_code: rate_limited instead of guessing (observed on Render at deploy time).</li>
+            <li>Public videos with captions only; live streams need a caption track. Hook scoring is a deterministic heuristic rubric, not semantic understanding, and transcripts are not translated.</li>
+            <li>Free quota is tracked in memory and resets when the instance restarts.</li>
+            <li>First call after ~15 min idle can take up to ~50 s.</li>
+            </ul>
+          </div>
+          <div class="sub-card">
+            <p class="eyebrow">PRICING</p>
+            <h2 class="sub-h2">How much does YouTube Hook Analyzer cost?</h2>
+            <p class="sub-p"><strong>3 free calls a day</strong> on the direct endpoint — no signup, no card. After the free quota: 3 free single calls / day → $0.02 per video · $0.08 per 5-video batch ($0.016 each).</p>
+            <ul class="sub-list">
+              <li>Paid per-check checkout for this tool is coming soon (opening on Apify Store); nothing is charged from this page.</li>
+              <li>Every call is deterministic and returns a compact JSON receipt — no LLM tokens are spent by the server.</li>
+              <li>Verified before publishing: 230/230 hermetic tests passed (~0.8 s) · 0.5–1.3 s live transcript fetch when YouTube allows · 28.3 MB measured idle RSS.</li>
+            </ul>
+            <p class="sub-note"><a href="../../#pricing">See all MCPLIX pricing →</a></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sub-section" id="more">
+      <div class="container">
+        <div class="sub-section-head">
+          <p class="eyebrow">MORE FREE MCPLIX TOOLS</p>
+          <h2 class="sub-h2">Other questions MCPLIX answers with one call.</h2>
+        </div>
+        <div class="tool-siblings">
+          <a class="tool-sibling" href="../completion-receipt-qa/"><b>Completion Receipt QA</b><span>How to QA a game thumbnail or app screenshot before release</span></a>
+          <a class="tool-sibling" href="../roblox-glb-spec-qa/"><b>Roblox GLB Spec QA</b><span>How to check a Roblox .glb against UGC and prop specs before upload</span></a>
+          <a class="tool-sibling" href="../web-seo-a11y/"><b>Web SEO, OG &amp; WCAG Audit</b><span>How to check a page&#x27;s SEO, Open Graph and WCAG contrast for free</span></a>
+          <a class="tool-sibling" href="../global-size-converter/"><b>Global Size Converter</b><span>How to convert clothing and shoe sizes between US, UK, EU, JP and KR</span></a>
+          <a class="tool-sibling" href="../tastefullyjoy-kitchen/"><b>TastefullyJOY Kitchen MCP</b><span>How to scale a recipe and convert cups, oven temperatures and allergens</span></a>
+          <a class="tool-sibling" href="../invoice-receipt-qa/"><b>Invoice &amp; Receipt QA MCP</b><span>How to check an invoice&#x27;s math and duplicate charges before paying</span></a>
+        </div>
+        <p class="sub-note"><a href="../../#tools">Browse all 11 tools on the MCPLIX hub →</a> · <a href="../../llms-full.txt">llms-full.txt</a> · <a href="../../.well-known/mcp/server-card.json">MCP Server Card</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer sub-footer">
+    <div class="container sub-footer-inner">
+      <div>
+        <p style="margin:0 0 4px"><strong>MCPLIX</strong> — deterministic MCP tools for AI agents · <span>© 2026</span></p>
+        <p style="margin:0" class="sub-note">Roblox is a trademark of Roblox Corporation; MCPLIX is not affiliated with or endorsed by Roblox Corporation. Product names are trademarks of their respective owners.</p>
+      </div>
+      <nav class="sub-footer-nav" aria-label="Footer">
+        <a href="../../">Hub</a>
+        <a href="../../#audit">Free audit</a>
+        <a href="../../#tools">Tools</a>
+        <a href="../../#pricing">Pricing</a>
+        <a href="../../connect/">30-sec connect</a>
+        <a href="../../llms.txt">llms.txt</a>
+        <a href="../../llms-full.txt">llms-full.txt</a>
+        <a href="../../sitemap.xml">sitemap.xml</a>
+        <a href="../../privacy/">Privacy</a>
+        <a href="../../support/">Support</a>
+        <a href="../../terms/">Terms</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="../../assets/landing.js" defer></script>
+</body>
+</html>
