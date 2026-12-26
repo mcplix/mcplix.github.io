@@ -28,12 +28,12 @@
     "web-seo-a11y": "assets/icons/web-seo-a11y.png",
     "youtube-hook-analyzer": "assets/icons/youtube-hook-analyzer.png",
     "global-size-converter": "assets/icons/global-size-converter.png",
-    "tastefullyjoy-kitchen": "assets/icons/tastefullyjoy-kitchen.png",
+    "tastefullyjoy-kitchen": "assets/icons/tastefullyjoy-kitchen.png?v=20261225",
     "invoice-receipt-qa": "assets/icons/invoice-receipt-qa.png",
     "cs-review-qa": "assets/icons/cs-review-qa.png",
     "roblox-ugc-policy": "assets/icons/roblox-ugc-policy.png",
     "grain-woodworking": "assets/icons/grain-woodworking.png",
-    "review-collector-guard": "assets/icons/review-collector-guard.png"
+    "review-collector-guard": "assets/icons/review-collector-guard.png?v=20261225"
   };
 
   function arcadeIcon(tool) {
